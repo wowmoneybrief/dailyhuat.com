@@ -79,6 +79,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 .feel-grid figcaption span{display:block;font-weight:400;color:#5A4666;font-size:13.5px}
 @media (max-width:560px){.feel-grid{grid-template-columns:1fr}}
 .luckycolor{display:flex;align-items:center;gap:.5rem;justify-content:center;margin:.6rem 0;font-weight:600}.luckycolor .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:inline-block}
+.combos{text-align:center;font-size:.85rem;opacity:.85;margin:.2rem 0}
 </style>
 </head>
 <body>
@@ -107,11 +108,25 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <option value="powerball">Powerball (5 + Powerball)</option>
       <option value="euro">EuroMillions (5 + 2 stars)</option>
     </select>
+    <div id="systemWrap">
+      <label for="system">Entry type</label>
+      <select id="system">
+        <option value="6">Standard — 6 numbers (1 combination)</option>
+        <option value="7">System 7 — 7 numbers (7 combinations)</option>
+        <option value="8">System 8 — 8 numbers (28 combinations)</option>
+        <option value="9">System 9 — 9 numbers (84 combinations)</option>
+        <option value="10">System 10 — 10 numbers (210 combinations)</option>
+        <option value="11">System 11 — 11 numbers (462 combinations)</option>
+        <option value="12">System 12 — 12 numbers (924 combinations)</option>
+      </select>
+      <p class="tiny">A system entry covers every 6-number combination inside your chosen numbers — more combinations, more chances, higher ticket cost.</p>
+    </div>
     <button class="gen-btn" id="genBtn" type="button">Make my numbers ✦</button>
     <div class="result" id="result">
       <div class="for" id="resultFor"></div>
       <div class="balls" id="balls"></div>
       <div class="luckycolor" id="luckyColor"></div>
+      <div class="combos" id="combos"></div>
       <div class="why" id="why"></div>
       <button class="share-btn" id="shareBtn" type="button">Save my luck card</button>
       <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
@@ -206,8 +221,8 @@ document.getElementById('genBtn').addEventListener('click',function(){
   const [animal,zlucky]=zodiac(yr);
   const anchors=[lp,nn,...zlucky];
   const ballsEl=document.getElementById('balls');ballsEl.innerHTML='';
-  let nums=[],specials=[],label='';
-  if(game==='lucky6'){nums=pick(rand,6,49,anchors);label='Lucky Six (1–49)'}
+  let nums=[],specials=[],label='';document.getElementById('combos').textContent='';
+  if(game==='lucky6'){const sysN=parseInt(document.getElementById('system').value,10)||6;nums=pick(rand,sysN,49,anchors);label=sysN>6?('Lucky Six System '+sysN+' (1–49)'):'Lucky Six (1–49)';const comb={7:7,8:28,9:84,10:210,11:462,12:924}[sysN];document.getElementById('combos').textContent=sysN>6?('System '+sysN+' covers '+comb+' combinations of 6 numbers.'):''}
   else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
   else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
@@ -254,6 +269,7 @@ document.getElementById('waitForm').addEventListener('submit',function(e){
       else{btn.disabled=false;btn.textContent='Join the waitlist';alert('Please check that email address and try again.');}
     }).catch(()=>{btn.disabled=false;btn.textContent='Join the waitlist';alert('Something went wrong — please try again in a moment.');});
 });
+document.getElementById('game').addEventListener('change',function(){document.getElementById('systemWrap').style.display=this.value==='lucky6'?'':'none'});
 </script>
 <script data-goatcounter="https://dailyhuat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
