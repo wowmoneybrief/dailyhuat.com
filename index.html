@@ -314,7 +314,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <details><summary>Do these numbers improve my chances?</summary><p>No — and we'll always say so plainly. Lottery draws are random; no numbers are luckier than others. Daily Huat is a feel-good ritual that makes <i>your</i> numbers personal, for fun.</p></details>
     <details><summary>How are my numbers made?</summary><p>We blend three traditions: your life-path number (one number worked out from your birthdate), your Chinese zodiac sign's lucky numbers, and your name number (from the letters of your name) — then mix them with today's date so each morning brings a fresh set.</p></details>
     <details><summary>What do I do with my numbers?</summary><p>Tap “Copy my numbers” and use them on your ticket, save the picture to share with family, or just enjoy the morning ritual. Daily Huat doesn't sell tickets — it only makes your numbers personal.</p></details>
-    <details><summary>What do System entries and “R” mean?</summary><p>System 6 is one set of 6 numbers. System 7–12 let you choose 7–12 numbers; every set of 6 inside them is one combination (System 7 = 7 combinations, System 12 = 924). Some games allow even more (Japan's Loto 7 goes to System 17). System Roll gives you 5 numbers + R — R stands for every other number, so you cover one combination for each possible 6th number. After generating, tap “See your combinations” to view every set.</p></details>
+    <details><summary>What do System entries and “R” mean?</summary><p>System 6 is one set of 6 numbers. System entries let you choose extra numbers; every set of 6 inside them is one combination (System 7 = 7 combinations, System 12 = 924). Some games sell these officially (Singapore, Malaysia, the Philippines, Australia, Canada and China do); others, like UK Lotto and most US state games, sell each combination as its own ticket — the result text tells you which. Official caps differ by game, and the dropdown only offers what each game allows. System Roll gives you 5 numbers + R — R stands for every other number, so you cover one combination for each possible 6th number. After generating, tap “See your combinations” to view every set.</p></details>
     <details><summary>Which games are supported?</summary><p>Pick your country (and your state in the USA) and we'll show your local games — from TOTO and 4D to Powerball, EuroMillions, Oz Lotto and more. “Other / Global” lists every format we support.</p></details>
     <details><summary>Are you affiliated with the lottery operators?</summary><p>No. Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p></details>
     <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery and extra games.</p></details>
@@ -360,7 +360,7 @@ const GAMES={
   lotto36:{pick:6,pool:36,specials:[],system:true,short:'Lotto 6/36'},
   lotto40:{pick:6,pool:40,specials:[],system:true,short:'Lotto 6/40'},
   lotto42:{pick:6,pool:42,specials:[],system:true,short:'Lotto 6/42'},
-  lotto43:{pick:6,pool:43,specials:[],system:true,sysMax:14,short:'Lotto 6/43'},
+  lotto43:{pick:6,pool:43,specials:[],system:true,short:'Lotto 6/43'},
   lotto44:{pick:6,pool:44,specials:[],system:true,short:'Lotto 6/44'},
   lotto45:{pick:6,pool:45,specials:[],system:true,short:'Lotto 6/45'},
   lotto46:{pick:6,pool:46,specials:[],system:true,short:'Lotto 6/46'},
@@ -371,23 +371,23 @@ const GAMES={
   lotto55:{pick:6,pool:55,specials:[],system:true,short:'Lotto 6/55'},
   lotto58:{pick:6,pool:58,specials:[],system:true,short:'Lotto 6/58'},
   lotto59:{pick:6,pool:59,specials:[],system:true,short:'Lotto 6/59'},
-  lotto7_37:{pick:7,pool:37,specials:[],system:true,sysMax:17,short:'Lotto 7/37'},
+  lotto7_37:{pick:7,pool:37,specials:[],system:true,short:'Lotto 7/37'},
   lotto7_47:{pick:7,pool:47,specials:[],system:true,short:'Lotto 7/47'},
-  lotto7_50:{pick:7,pool:50,specials:[],system:true,short:'Lotto 7/50'},
+  lotto7_52:{pick:7,pool:52,specials:[],system:true,short:'Lotto 7/52'},
   doublecolour:{pick:6,pool:33,specials:[{count:1,pool:16,name:'Blue Ball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Double Colour Ball',fmt:'6/33 + 1/16'},
   powerballau:{pick:7,pool:35,specials:[{count:1,pool:20,name:'Powerball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Powerball AU',fmt:'7/35 + 1/20'},
-  mega:{pick:5,pool:70,specials:[{count:1,pool:25,name:'Mega Ball',anchors:[],dreamAnchors:'none'}],system:false,short:'Mega Millions',fmt:'5/70 + Mega Ball 1/25'},
+  mega:{pick:5,pool:70,specials:[{count:1,pool:24,name:'Mega Ball',anchors:[],dreamAnchors:'none'}],system:false,short:'Mega Millions',fmt:'5/70 + Mega Ball 1/24'},
   powerball:{pick:5,pool:69,specials:[{count:1,pool:26,name:'Powerball',anchors:'lp',dreamAnchors:'dream'}],system:false,short:'Powerball',fmt:'5/69 + 1/26'},
   euro:{pick:5,pool:50,specials:[{count:2,pool:12,name:'Lucky Stars',anchors:'nnlp',dreamAnchors:'dream'}],system:false,short:'EuroMillions',fmt:'5/50 + 2 stars'},
   lottoamerica:{pick:5,pool:52,specials:[{count:1,pool:10,name:'Star Ball',anchors:[],dreamAnchors:'dream'}],system:false,short:'Lotto America',fmt:'5/52 + 1/10'},
   superlottoplus:{pick:5,pool:47,specials:[{count:1,pool:27,name:'Mega Number',anchors:[],dreamAnchors:'dream'}],system:false,short:'SuperLotto Plus',fmt:'5/47 + 1/27'},
   fantasy5:{pick:5,pool:42,specials:[],system:false,short:'Fantasy 5',fmt:'5/42'},
   gopher5:{pick:5,pool:47,specials:[],system:false,short:'Gopher 5',fmt:'5/47'},
-  superlottocn:{pick:5,pool:35,specials:[{count:2,pool:12,name:'Back Numbers',anchors:'nnlp',dreamAnchors:'dream'}],system:false,short:'Super Lotto',fmt:'5/35 + 2/12'},
+  superlottocn:{pick:5,pool:35,specials:[{count:2,pool:12,name:'Back Numbers',anchors:'nnlp',dreamAnchors:'dream'}],system:true,short:'Super Lotto',fmt:'5/35 + 2/12'},
   '4d':{pick:4,pool:10,specials:[],system:false,fourD:true,short:'4D'}
 };
 const LOTTO_POOLS={};Object.keys(GAMES).forEach(function(k){if(GAMES[k].pick===6&&!GAMES[k].specials.length)LOTTO_POOLS[k]=GAMES[k].pool});
-const US_MULTI=[['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/25)','Mega Millions'],['lottoamerica','Lotto America (5/52 + 1/10)','Lotto America']];
+const US_MULTI=[['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/24)','Mega Millions'],['lottoamerica','Lotto America (5/52 + 1/10)','Lotto America']];
 const US_STATES=[
   {id:'all',name:'All USA (multi-state)',games:[]},
   {id:'ca',name:'California',games:[['superlottoplus','SuperLotto Plus (5/47 + 1/27)','SuperLotto Plus']]},
@@ -399,30 +399,30 @@ const US_STATES=[
   {id:'pa',name:'Pennsylvania',games:[['lucky6','Match 6 (6/49)','Match 6']]},
   {id:'mi',name:'Michigan',games:[['lotto47','Lotto 47 (6/47)','Lotto 47']]},
   {id:'ga',name:'Georgia',games:[['fantasy5','Fantasy 5 (5/42)','Fantasy 5']]},
-  {id:'az',name:'Arizona',games:[['lotto44','The Pick (6/44)','The Pick']]},
+  {id:'az',name:'Arizona',games:[['lotto40','The Pick (6/40)','The Pick']]},
   {id:'co',name:'Colorado',games:[['lotto40','Colorado Lotto+ (6/40)','Colorado Lotto+']]},
   {id:'wa',name:'Washington',games:[['lucky6','Washington Lotto (6/49)','Washington Lotto']]},
-  {id:'ma',name:'Massachusetts',games:[['lucky6','Megabucks (6/49)','Megabucks']]},
-  {id:'nj',name:'New Jersey',games:[['lucky6','Pick-6 (6/49)','Pick-6']]},
+  {id:'ma',name:'Massachusetts',games:[['lotto44','Megabucks (6/44)','Megabucks']]},
+  {id:'nj',name:'New Jersey',games:[['lotto46','Pick-6 (6/46)','Pick-6']]},
   {id:'in',name:'Indiana',games:[['lotto46','Hoosier Lotto (6/46)','Hoosier Lotto']]},
-  {id:'mo',name:'Missouri',games:[['lotto44','Missouri Lotto (6/44)','Missouri Lotto']]},
+  {id:'mo',name:'Missouri',games:[['lotto42','MO Millions (6/42)','MO Millions']]},
   {id:'mn',name:'Minnesota',games:[['gopher5','Gopher 5 (5/47)','Gopher 5']]},
   {id:'other',name:'Other state',games:[['lucky6','Lotto 6/49','Lotto 6/49']]}
 ];
 const COUNTRIES=[
   {id:'sg',name:'Singapore',games:[['lucky6','TOTO (6/49)','TOTO'],['4d','4D (4 digits)','4D']]},
   {id:'my',name:'Malaysia',games:[['lotto58','Supreme (6/58)','Supreme'],['lotto55','Power (6/55)','Power'],['lotto50','Star (6/50)','Star'],['4d','4D (4 digits)','4D']]},
-  {id:'ph',name:'Philippines',games:[['lotto36','Lotto 6/36','Lotto 6/36'],['lotto42','Lotto 6/42','Lotto 6/42'],['lotto45','Mega Lotto 6/45','Mega Lotto 6/45'],['lucky6','Super Lotto 6/49','Super Lotto 6/49'],['lotto55','Grand Lotto 6/55','Grand Lotto 6/55'],['lotto58','Ultra Lotto 6/58','Ultra Lotto 6/58']]},
+  {id:'ph',name:'Philippines',games:[['lotto42','Lotto 6/42','Lotto 6/42'],['lotto45','Mega Lotto 6/45','Mega Lotto 6/45'],['lucky6','Super Lotto 6/49','Super Lotto 6/49'],['lotto55','Grand Lotto 6/55','Grand Lotto 6/55'],['lotto58','Ultra Lotto 6/58','Ultra Lotto 6/58']]},
   {id:'us',name:'United States',games:US_MULTI},
   {id:'uk',name:'United Kingdom',games:[['lotto59','UK Lotto (6/59)','UK Lotto']]},
   {id:'eu',name:'Europe',games:[['euro','EuroMillions (5/50 + 2 stars)','EuroMillions'],['lucky6','Lotto 6/49','Lotto 6/49']]},
   {id:'au',name:'Australia',games:[['lotto45','Saturday Lotto (6/45)','Saturday Lotto'],['lotto7_47','Oz Lotto (7/47)','Oz Lotto'],['powerballau','Powerball AU (7/35 + 1/20)','Powerball AU']]},
-  {id:'ca',name:'Canada',games:[['lucky6','Lotto 6/49','Lotto 6/49'],['lotto7_50','Lotto Max (7/50)','Lotto Max']]},
+  {id:'ca',name:'Canada',games:[['lucky6','Lotto 6/49','Lotto 6/49'],['lotto7_52','Lotto Max (7/52)','Lotto Max']]},
   {id:'jp',name:'Japan',games:[['lotto43','Loto 6 (6/43)','Loto 6'],['lotto7_37','Loto 7 (7/37)','Loto 7']]},
   {id:'kr',name:'South Korea',games:[['lotto45','Lotto 6/45','Lotto 6/45']]},
   {id:'cn',name:'China',games:[['doublecolour','Double Colour Ball (6/33 + 1/16)','Double Colour Ball'],['superlottocn','Super Lotto (5/35 + 2/12)','Super Lotto']]},
-  {id:'in',name:'India',games:[['lucky6','Lotto 6/49','Lotto 6/49']]},
-  {id:'other',name:'Other / Global',games:[['lotto36','Lotto 6/36','Lotto 6/36'],['lotto42','Lotto 6/42','Lotto 6/42'],['lotto43','Lotto 6/43','Lotto 6/43'],['lotto45','Lotto 6/45','Lotto 6/45'],['lucky6','Lotto 6/49','Lotto 6/49'],['lotto50','Lotto 6/50','Lotto 6/50'],['lotto55','Lotto 6/55','Lotto 6/55'],['lotto58','Lotto 6/58','Lotto 6/58'],['lotto59','Lotto 6/59','Lotto 6/59'],['lotto7_37','Lotto 7/37','Lotto 7/37'],['lotto7_47','Lotto 7/47','Lotto 7/47'],['lotto7_50','Lotto 7/50','Lotto 7/50'],['4d','4D (4 digits)','4D'],['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/25)','Mega Millions'],['euro','EuroMillions (5/50 + 2 stars)','EuroMillions']]}
+  {id:'in',name:'India',games:[['lucky6','Classic 6/49 (generic format)','Classic 6/49']]},
+  {id:'other',name:'Other / Global',games:[['lotto36','Lotto 6/36','Lotto 6/36'],['lotto42','Lotto 6/42','Lotto 6/42'],['lotto43','Lotto 6/43','Lotto 6/43'],['lotto45','Lotto 6/45','Lotto 6/45'],['lucky6','Lotto 6/49','Lotto 6/49'],['lotto50','Lotto 6/50','Lotto 6/50'],['lotto55','Lotto 6/55','Lotto 6/55'],['lotto58','Lotto 6/58','Lotto 6/58'],['lotto59','Lotto 6/59','Lotto 6/59'],['lotto7_37','Lotto 7/37','Lotto 7/37'],['lotto7_47','Lotto 7/47','Lotto 7/47'],['lotto7_52','Lotto 7/52','Lotto 7/52'],['4d','4D (4 digits)','4D'],['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/24)','Mega Millions'],['euro','EuroMillions (5/50 + 2 stars)','EuroMillions']]}
 ];
 function gamesFor(countryId,stateId){
   const c=COUNTRIES.find(function(x){return x.id===countryId})||COUNTRIES[0];
@@ -437,28 +437,102 @@ function specAnchors(sp,lp,nn){
   if(sp.anchors==='nnlp')return [nn,lp];
   return sp.anchors||[];
 }
-function entryPlan(g,systemN){
+
+const META={
+'sg|lucky6':{sys:true,sysName:'System Entries',sysMax:12,roll:true,rollName:'System Roll',price:{sym:'S$',amt:1,unit:'combination'},bonus:'Draws also pick 1 Additional Number — it affects prize groups only, not your entry.'},
+'sg|4d':{priceNote:'from S$1 per bet',note:'Each draw produces 23 winning numbers (1st, 2nd, 3rd + 10 Starter + 10 Consolation). System, iBet and Roll entries exist at the counter — here you get one 4-digit number.'},
+'my|lotto58':{sys:true,sysName:'System Play',sysMax:15,price:{sym:'RM',amt:2,unit:'combination'},note:'EZ-Bet also sells fractional shares of System 9–15.'},
+'my|lotto55':{sys:true,sysName:'System Play',sysMax:15,price:{sym:'RM',amt:1,unit:'combination'},note:'EZ-Bet also sells fractional shares of System 9–15.'},
+'my|lotto50':{sys:true,sysName:'System Play',sysMax:15,price:{sym:'RM',amt:1,unit:'combination'},bonus:'Draws also pick 1 bonus number — prize tiers only.',note:'EZ-Bet also sells fractional shares of System 9–15.'},
+'my|4d':{priceNote:'from RM1 per bet',note:'Each draw produces 23 winning numbers (1st, 2nd, 3rd + 10 Special + 10 Consolation). i-Perm and Roll entries exist at the counter — here you get one 4-digit number.'},
+'ph|lotto42':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'combination'}},
+'ph|lotto45':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'combination'}},
+'ph|lucky6':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'combination'}},
+'ph|lotto55':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'combination'}},
+'ph|lotto58':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'combination'}},
+'us|powerball':{price:{sym:'US$',amt:2,unit:'play'},note:'Michigan online sells Combo My Numbers (6–10 main numbers, one Powerball); elsewhere each combination is a separate play.'},
+'us|mega':{price:{sym:'US$',amt:5,unit:'play'},note:'A multiplier (2X–10X) is built into every play. Michigan online sells Combo My Numbers (6–10 main numbers); elsewhere each combination is a separate play.'},
+'us|lottoamerica':{price:{sym:'US$',amt:1,unit:'play'}},
+'us|ca|superlottoplus':{price:{sym:'US$',amt:1,unit:'play'}},
+'us|tx|lotto54':{sys:false,price:{sym:'US$',amt:1,unit:'play'}},
+'us|fl|lotto53':{sys:false,price:{sym:'US$',amt:2,unit:'play'},note:'Every play includes a multiplier assigned at purchase; Double Play re-enters your numbers in a second drawing.'},
+'us|ny|lotto59':{sys:false,priceNote:'US$1 for 2 plays',bonus:'Draws also pick a Bonus Number — 2nd prize only.'},
+'us|il|lotto50':{sys:false,price:{sym:'US$',amt:2,unit:'play'},note:'Each play is entered into 3 drawings: the Jackpot draw plus two Lotto Million draws.'},
+'us|oh|lucky6':{sys:false,price:{sym:'US$',amt:1,unit:'play'},note:'An optional KICKER number (+US$1 per ticket) is computer-generated — you never pick it.'},
+'us|pa|lucky6':{sys:false,priceNote:'US$2 per game',note:'Your chosen row is joined by 2 random rows the terminal adds — only your row is yours to choose.'},
+'us|mi|lotto47':{sys:true,sysName:'Combo My Numbers (Michigan online)',sysMax:10,price:{sym:'US$',amt:1,unit:'play'}},
+'us|ga|fantasy5':{price:{sym:'US$',amt:1,unit:'play'}},
+'us|az|lotto40':{sys:false,price:{sym:'US$',amt:2,unit:'play'},note:'Every play includes a built-in multiplier (2X–5X) assigned at purchase.'},
+'us|co|lotto40':{sys:false,price:{sym:'US$',amt:2,unit:'play'}},
+'us|wa|lucky6':{sys:false,priceNote:'US$1 for 2 plays'},
+'us|ma|lotto44':{sys:false,price:{sym:'US$',amt:2,unit:'play'}},
+'us|nj|lotto46':{sys:false,price:{sym:'US$',amt:2,unit:'play'},note:'The XTRA multiplier is included in the price and assigned per ticket.'},
+'us|in|lotto46':{sys:false,price:{sym:'US$',amt:2,unit:'play'}},
+'us|mo|lotto42':{sys:false,price:{sym:'US$',amt:2,unit:'play'},note:'Each draw designates one winning number as the Bulls-Eye — matching it boosts prizes; you never pick it.'},
+'us|mn|gopher5':{price:{sym:'US$',amt:1,unit:'play'}},
+'uk|lotto59':{sys:false,priceNote:'£2 per line',bonus:'Each draw night runs two rounds, each with its own Bonus Ball (Match 5 + Bonus prize only). Your line plays in both rounds.'},
+'eu|euro':{priceNote:'£2.50 per line in the UK',note:'The UK sells no system entries; some countries (for example France) sell multiple grids.'},
+'au|lotto45':{sys:true,sysName:'System entries',sysMax:20,price:{sym:'A$',amt:0.96,unit:'game',approx:true},bonus:'Draws also pick 2 supplementary numbers — prize divisions only.',note:'Standard entries start at 4 games; per-game price varies slightly by state/retailer.'},
+'au|lotto7_47':{sys:true,sysName:'System entries',sysMax:20,price:{sym:'A$',amt:1.5,unit:'game'},bonus:'Draws also pick 3 supplementary numbers — prize divisions only.',note:'Western Australia caps systems at 19 numbers; other states allow 20.'},
+'au|powerballau':{sys:true,sysName:'System entries',sysMax:20,price:{sym:'A$',amt:1.575,unit:'game'},note:'A plain System entry keeps one Powerball across all combinations. PowerHit plays all 20 Powerballs — not modelled here.'},
+'ca|lucky6':{sys:true,sysName:'Combination Play',sysMax:9,roll:true,rollName:'Combination Play 5',price:{sym:'CAD $',amt:3,unit:'play'},bonus:'Draws also pick a bonus number (prize tiers only), plus a separate Gold Ball Draw number assigned by the terminal.'},
+'ca|lotto7_52':{sys:true,sysName:'Combination Play',sysMax:9,priceNote:'CAD $6 per play (4 selections)',bonus:'Draws also pick 1 bonus number — prize tiers only.',note:'Only the first of the 4 selections is yours to choose; the terminal Quick Picks the rest. Combination Play covers 8–9 numbers.'},
+'jp|lotto43':{sys:false,price:{sym:'¥',amt:200,unit:'line'},bonus:'Draws also pick 1 bonus number — 2nd prize only.'},
+'jp|lotto7_37':{sys:false,price:{sym:'¥',amt:300,unit:'line'},bonus:'Draws also pick 2 bonus numbers — they affect the 2nd and 6th prize tiers only.'},
+'kr|lotto45':{sys:false,price:{sym:'₩',amt:1000,unit:'game'},bonus:'Draws also pick 1 bonus number — 2nd prize only.',note:'One slip holds 5 games; online sales cap at 5 games per draw.'},
+'cn|doublecolour':{sys:true,sysName:'compound (复式) entries',sysMax:16,price:{sym:'¥',amt:2,unit:'combination'},note:'Official compound entries can also expand blue balls — here your blue ball stays fixed. Tickets are capped at ¥20,000.'},
+'cn|superlottocn':{sys:true,sysName:'compound (复式) entries',sysMax:18,price:{sym:'¥',amt:2,unit:'combination'},note:'An optional +¥1 additional bet boosts floating prizes. Back-zone compound entries also exist — here your 2 back numbers stay fixed.'},
+'in|lucky6':{sys:false,note:'India has no national 6/49 draw — state lotteries use pre-printed tickets, not number picks. This is a generic 6/49 format, for fun.'}
+};
+function metaFor(opts,game){
+  opts=opts||{};
+  const c=opts.country||'sg';
+  if(c==='us'&&opts.state&&opts.state!=='all'){const m=META['us|'+opts.state+'|'+game];if(m)return m}
+  const m2=META[c+'|'+game];if(m2)return m2;
+  return {sys:false,generic:true,note:'Generic format — check your local operator for official entry types and prices.'};
+}
+function fmtAmt(x){if(Math.abs(x-Math.round(x))<0.005)return String(Math.round(x));return x.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}
+function entryPlan(g,systemN,meta){
   if(!g.system)return {count:g.pick,roll:false,combos:1};
-  if(systemN==='roll'&&g.pick===6&&!g.specials.length)return {count:5,roll:true,combos:g.pool-5};
+  meta=meta||{};
+  if(systemN==='roll'&&meta.roll&&g.pick===6&&!g.specials.length)return {count:5,roll:true,combos:g.pool-5};
   let n=parseInt(systemN,10);
   if(!n||n<g.pick)n=g.pick;
-  const maxN=g.sysMax||12;if(n>maxN)n=maxN;
+  const maxN=meta.sysMax||12;if(n>maxN)n=maxN;
   return {count:n,roll:false,combos:nCr(n,g.pick)};
 }
 function costLine(opts,game,c){
-  if(opts&&opts.country==='sg'&&game==='lucky6')return ' Indicative ticket cost: S$'+c+' per draw (S$1 per combination).';
+  const m=metaFor(opts,game);
+  if(m.price)return ' Indicative ticket cost: '+(m.price.approx?'about ':'')+m.price.sym+fmtAmt(m.price.amt*c)+' per draw ('+m.price.sym+fmtAmt(m.price.amt)+' per '+m.price.unit+').';
+  if(m.priceNote)return ' Ticket cost: '+c+' × your local price per combination ('+m.priceNote+').';
   return ' Ticket cost: '+c+' × your local price per combination.';
 }
-function systemLabel(g,disp,plan){
-  if(plan.roll)return disp+' · System Roll (choose 5 + R from '+g.pool+')';
+function singleCost(opts,game){
+  const m=metaFor(opts,game);
+  if(m.price)return ' Indicative ticket cost: '+(m.price.approx?'about ':'')+m.price.sym+fmtAmt(m.price.amt)+' per '+m.price.unit+'.';
+  if(m.priceNote)return ' Indicative ticket cost: '+m.priceNote+'.';
+  return '';
+}
+function gameInfo(opts,game){
+  const m=metaFor(opts,game);let t='';
+  t+=singleCost(opts,game).trim();
+  if(m.bonus)t+=(t?' ':'')+m.bonus;
+  if(m.note)t+=(t?' ':'')+m.note;
+  return t;
+}
+function systemLabel(g,disp,plan,meta){
+  if(plan.roll)return disp+' · '+((meta&&meta.rollName)||'System Roll')+' (choose 5 + R from '+g.pool+')';
   return disp+' · System '+plan.count+' (choose '+plan.count+' from '+g.pool+')';
 }
 function systemCombos(g,plan,opts,game){
+  const m=metaFor(opts,game);
   let t;
-  if(plan.roll)t='System Roll covers '+(g.pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+costLine(opts,game,g.pool-5);
-  else if(plan.count===g.pick)t='One set of '+g.pick+' numbers.'+(opts&&opts.country==='sg'&&game==='lucky6'?' Indicative ticket cost: S$1 per draw.':'');
+  if(plan.roll)t=((m.rollName)||'System Roll')+' covers '+(g.pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+costLine(opts,game,g.pool-5);
+  else if(plan.count===g.pick)t='One set of '+g.pick+' numbers.'+singleCost(opts,game);
   else t='System '+plan.count+' covers '+plan.combos+' combinations of '+g.pick+' numbers.'+costLine(opts,game,plan.combos);
-  if(opts&&opts.country==='sg'&&game==='lucky6')t+=' Draws also pick 1 Additional Number — it affects prize groups only, not your entry.';
+  if(plan.combos>1&&!m.sys&&!m.generic)t+=' This game does not sell system entries — at the counter, each combination is bought as its own ticket.';
+  if(m.bonus)t+=' '+m.bonus;
+  if(m.note)t+=' '+m.note;
   return t;
 }
 function computeSet(name,birth,dateStr,game,systemN,opts){
@@ -473,14 +547,15 @@ function computeSet(name,birth,dateStr,game,systemN,opts){
   if(g.fourD){
     nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);
     label='4D';
-    combos=(opts.country==='sg')?'Indicative ticket cost: from S$1 per bet.':'';
+    combos=gameInfo(opts,game);
   }else{
-    const plan=entryPlan(g,systemN);
+    const meta=metaFor(opts,game);
+    const plan=entryPlan(g,systemN,meta);
     nums=pick(rand,plan.count,g.pool,anchors);
     if(plan.roll){specials=['R']}
     else{g.specials.forEach(function(sp){specials=specials.concat(pick(rand,sp.count,sp.pool,specAnchors(sp,lp,nn)))})}
-    if(g.system){label=systemLabel(g,disp,plan);combos=systemCombos(g,plan,opts,game)}
-    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')'}
+    if(g.system){label=systemLabel(g,disp,plan,meta);combos=systemCombos(g,plan,opts,game)}
+    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')';combos=gameInfo(opts,game)}
   }
   const color=COLORS[Math.floor(rand()*COLORS.length)];
   return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = rolling number (every remaining number)':(g.specials[0]?g.specials[0].name:'')),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
@@ -534,12 +609,13 @@ function computeDream(name,birth,dateStr,game,systemN,dreamText){
   const disp=(arguments[6]&&arguments[6].disp)||g.short;
   const opts=arguments[6]||{};
   if(!g.fourD){
-    const plan=entryPlan(g,systemN);
+    const meta=metaFor(opts,game);
+    const plan=entryPlan(g,systemN,meta);
     nums=pick(rand,plan.count,g.pool,[...into(dnums,g.pool),lp,nn,...zlucky]);
     if(plan.roll){specials=['R']}
     else{g.specials.forEach(function(sp){specials=specials.concat(pick(rand,sp.count,sp.pool,sp.dreamAnchors==='dream'?into(dnums,sp.pool):[]))})}
-    if(g.system){label=systemLabel(g,disp,plan);combos=systemCombos(g,plan,opts,game)}
-    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')'}
+    if(g.system){label=systemLabel(g,disp,plan,meta);combos=systemCombos(g,plan,opts,game)}
+    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')';combos=gameInfo(opts,game)}
   }
   else{const digs=[];dnums.forEach(n=>{if(digs.length<4)digs.push(n%10)});if(digs.length<4)digs.push(lp%10);if(digs.length<4)digs.push(nn%10);while(digs.length<4)digs.push(Math.floor(rand()*10));nums=digs.slice(0,4);label='4D'}
   const color=COLORS[Math.floor(rand()*COLORS.length)];
@@ -581,13 +657,55 @@ function entryCopyText(r,game){
   return main;
 }
 function combosCopyText(combos){return combos.map(c=>c.join(', ')).join('\n')}
+const WHY_TEMPLATES=[
+function(c){return 'Your life-path number is <b>'+c.lp+'</b> (from your birthdate) and your name number is <b>'+c.nn+'</b> (from the letters of your name), with Year of the <b>'+c.animal+'</b> luck ('+c.zl+') woven in. '+c.mid+' Fingers crossed! ✦'},
+function(c){return 'A '+c.day+' blend, '+c.name+': life-path <b>'+c.lp+'</b>, name number <b>'+c.nn+'</b>, and '+c.animal+' luck ('+c.zl+'), stirred with today\'s date. '+c.mid+' Your lucky color today is '+c.color+' — wear a splash of it, just for fun. ✦'},
+function(c){return 'Think of it as three threads: your birthdate gives life-path <b>'+c.lp+'</b>, your name gives <b>'+c.nn+'</b>, and the Year of the <b>'+c.animal+'</b> adds '+c.zl+'. '+c.mid+' ✦'},
+function(c){return 'Made for '+c.name+' this '+c.day+': we wove your life-path <b>'+c.lp+'</b> and name number <b>'+c.nn+'</b> together with '+c.animal+' luck ('+c.zl+'). '+c.mid+' Pair it with '+c.color+' for a little extra huat — entertainment only, draws are random. ✦'},
+function(c){return 'Your numbers carry your fingerprints: life-path <b>'+c.lp+'</b> from your birthdate, name number <b>'+c.nn+'</b> from your name, and the <b>'+c.animal+'</b>\'s lucky '+c.zl+'. '+c.mid+' ✦'},
+function(c){return 'Fresh for '+c.day+', '+c.name+' — life-path <b>'+c.lp+'</b>, name number <b>'+c.nn+'</b> and Year of the <b>'+c.animal+'</b> luck ('+c.zl+') mixed with today\'s date. '+c.mid+' Today\'s lucky color: '+c.color+'. ✦'},
+function(c){return 'From your birthdate comes life-path <b>'+c.lp+'</b>; from your name, <b>'+c.nn+'</b>; from the Year of the <b>'+c.animal+'</b>, '+c.zl+'. '+c.mid+' A small morning ritual, just for fun. ✦'}
+];
+function explain(r,name,birth,dateStr,game,systemN,opts){
+  const g=GAMES[game]||GAMES.lucky6;
+  const meta=metaFor(opts,game);
+  const plan=g.fourD?null:entryPlan(g,systemN,meta);
+  const dayName=new Date(Date.UTC(+dateStr.slice(0,4),+dateStr.slice(5,7)-1,+dateStr.slice(8,10))).toLocaleDateString('en-SG',{weekday:'long',timeZone:'UTC'});
+  let anchor='';
+  if(g.fourD){
+    const digs=r.nums.map(String);
+    const hits=[];
+    if(digs.indexOf(String(r.lp))>=0)hits.push('your life-path digit '+r.lp);
+    if(digs.indexOf(String(r.nn))>=0&&r.nn!==r.lp)hits.push('your name digit '+r.nn);
+    anchor=hits.length?('Look closely — '+hits.join(' and ')+' found a place in your four digits today.'):'None of your anchor digits landed today — the date did the stirring this time.';
+  }else{
+    const inSet=function(x){return r.nums.indexOf(x)>=0};
+    const present=[];
+    if(inSet(r.lp))present.push('your life-path '+r.lp);
+    if(inSet(r.nn)&&r.nn!==r.lp)present.push('your name number '+r.nn);
+    const zlIn=r.zlucky.filter(inSet);
+    if(zlIn.length)present.push('your '+r.animal+' lucky '+zlIn.join(' and '));
+    if(present.length)anchor='In today\'s set you can spot '+present.join(', ')+' — made the cut.';
+    else anchor='None of your anchor numbers landed today, so today\'s date did the stirring.';
+  }
+  let gameClause='';
+  if(g.fourD)gameClause='Your four digits were stirred from today\'s date — order matters, and leading zeros are welcome.';
+  else if(plan&&plan.roll)gameClause='Your 5 numbers plus R cover every possible 6th number ('+plan.combos+' combinations).';
+  else if(plan&&plan.combos>1)gameClause='Your '+plan.count+' numbers cover '+plan.combos+' combinations — every set is listed below.';
+  else gameClause='One set, made fresh for '+dayName+'.';
+  const mid=anchor.replace(/\.$/,'')+'; '+gameClause.charAt(0).toLowerCase()+gameClause.slice(1);
+  const ctx={name:name,day:dayName,lp:r.lp,nn:r.nn,animal:r.animal,zl:r.zlucky.join(', '),color:r.color[0],anchor:anchor,game:gameClause,mid:mid};
+  const idx=hashStr(name.toLowerCase()+'|'+birth+'|'+dateStr+'|'+game+'|why')%WHY_TEMPLATES.length;
+  return WHY_TEMPLATES[idx](ctx);
+}
+
 /*CORE-END*/
 function $(id){return document.getElementById(id)}
 function formVals(){
   const go=$('game').selectedOptions[0];
   return {name:$('name').value.trim()||'Friend',birth:$('birth').value,country:$('country').value,state:$('state').value,game:$('game').value,disp:go?go.dataset.disp:'',systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
 }
-function optsOf(v){return {disp:v.disp,country:v.country}}
+function optsOf(v){return {disp:v.disp,country:v.country,state:v.state}}
 function renderBalls(el,r,game){
   el.innerHTML='';
   r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
@@ -654,7 +772,7 @@ $('genBtn').addEventListener('click',function(){
   $('luckyColor').innerHTML=colorHTML(r.color);
   $('combos').textContent=r.combos;
   $('resultFor').textContent=v.name+"'s "+r.label+' numbers for today';
-  $('why').innerHTML='<b>Why these numbers?</b> Your life-path number (worked out from your birthdate) is <b>'+r.lp+'</b>, your name number (from the letters of your name) is <b>'+r.nn+'</b>, and you were born in the Year of the <b>'+r.animal+'</b> (its lucky numbers: '+r.zlucky.join(', ')+'). We wove them together with today\'s date — a set that could only be yours. Fingers crossed! ✦';
+  $('why').innerHTML='<b>Why these numbers?</b> '+explain(r,v.name,v.birth,sgtToday(),v.game,v.systemN,optsOf(v));
   $('result').classList.add('show');
   buildCombosUI($('combosWrap'),r,v.game);
   lastResult={name:v.name,nums:r.nums,specials:r.specials,label:r.label,r:r,game:v.game};
@@ -761,19 +879,28 @@ function syncEntryOptions(){
   const wrap=$('systemWrap');const sel=$('system');
   if(!g||!g.system){wrap.style.display='none';return}
   wrap.style.display='';
+  const meta=metaFor({country:$('country').value,state:$('state').value},$('game').value);
+  const maxN=meta.sysMax||12;
   const prev=sel.value;
   sel.innerHTML='';
   function addOpt(val,text){const o=document.createElement('option');o.value=val;o.textContent=text;sel.appendChild(o)}
-  addOpt(String(g.pick),'System '+g.pick+' — choose '+g.pick+' numbers (1 combination)');
-  if(g.pick===6&&!g.specials.length)addOpt('roll','System Roll — choose 5 + R ('+(g.pool-5)+' combinations)');
-  for(let n=g.pick+1;n<=(g.sysMax||12);n++)addOpt(String(n),'System '+n+' — choose '+n+' numbers ('+nCr(n,g.pick)+' combinations)');
+  addOpt(String(g.pick),'System '+g.pick+' — choose '+g.pick+' numbers');
+  if(meta.roll&&g.pick===6&&!g.specials.length)addOpt('roll',(meta.rollName||'System Roll')+' — choose 5 + R');
+  for(let n=g.pick+1;n<=maxN;n++)addOpt(String(n),'System '+n+' — choose '+n+' numbers');
   let ok=false;
   for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===prev){sel.selectedIndex=i;ok=true;break}}
   if(!ok)sel.selectedIndex=0;
   const help=$('systemHelp');
-  if(g.pick===7)help.innerHTML='<b>System 7</b> = one set of 7 numbers. <b>System 8–'+(g.sysMax||12)+'</b> = choose 8–'+(g.sysMax||12)+' numbers; every set of 7 inside them counts as one combination. More combinations = more chances, higher ticket cost. New here? System 7 is the simple start.';
-  else if(g.specials.length)help.innerHTML='<b>System 6</b> = one set of 6 red numbers + your blue ball. <b>System 7–12</b> = choose 7–12 red numbers; every set of 6 inside them counts as one combination (same blue ball). More combinations = more chances, higher ticket cost.';
-  else help.innerHTML='<b>System 6</b> = one set of 6 numbers. <b>System Roll</b> = 5 numbers + R, where R covers every possible 6th number. <b>System 7–12</b> = choose 7–12 numbers; every set of 6 inside them counts as one combination. More combinations = more chances, higher ticket cost. New here? System 6 is the simple start.';
+  let base;
+  if(g.specials.length&&g.pick===5)base='<b>System 5</b> = one set of 5 front numbers + your back numbers. <b>System 6–'+maxN+'</b> = choose 6–'+maxN+' front numbers; every set of 5 inside them counts as one combination (same back numbers).';
+  else if(g.specials.length)base='<b>System '+g.pick+'</b> = one set of '+g.pick+' main numbers + your special ball. <b>System '+(g.pick+1)+'–'+maxN+'</b> = choose '+(g.pick+1)+'–'+maxN+' main numbers; every set of '+g.pick+' inside them counts as one combination (same special ball).';
+  else if(g.pick===7)base='<b>System 7</b> = one set of 7 numbers. <b>System 8–'+maxN+'</b> = choose 8–'+maxN+' numbers; every set of 7 inside them counts as one combination.';
+  else base='<b>System 6</b> = one set of 6 numbers.'+(meta.roll?' <b>'+(meta.rollName||'System Roll')+'</b> = 5 numbers + R, where R covers every possible 6th number.':'')+' <b>System 7–'+maxN+'</b> = choose 7–'+maxN+' numbers; every set of 6 inside them counts as one combination.';
+  base+=' Bigger systems cover many more combinations (System 12 = '+nCr(12,g.pick)+' sets for '+g.pick+'-number games), so ticket cost rises fast — the result shows your exact count and cost.';
+  if(meta.sys)base+=' Sold officially as <b>'+meta.sysName+'</b>.';
+  else if(!meta.generic)base+=' <b>Note:</b> this game does not sell system entries — each combination would be bought as its own ticket. We show combinations so you can see every set.';
+  base+=' New here? System '+g.pick+' is the simple start.';
+  help.innerHTML=base;
 }
 $('country').addEventListener('change',function(){
   $('stateWrap').style.display=(this.value==='us')?'':'none';
