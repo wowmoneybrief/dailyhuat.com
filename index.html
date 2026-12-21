@@ -453,7 +453,7 @@ function systemLabel(g,disp,plan){
 function systemCombos(g,plan,opts,game){
   let t;
   if(plan.roll)t='System Roll covers '+(g.pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+costLine(opts,game,g.pool-5);
-  else if(plan.count===g.pick)t='1 combination.'+costLine(opts,game,1);
+  else if(plan.count===g.pick)t='One set of '+g.pick+' numbers.'+(opts&&opts.country==='sg'&&game==='lucky6'?' Indicative ticket cost: S$1 per draw.':'');
   else t='System '+plan.count+' covers '+plan.combos+' combinations of '+g.pick+' numbers.'+costLine(opts,game,plan.combos);
   if(opts&&opts.country==='sg'&&game==='lucky6')t+=' Draws also pick 1 Additional Number — it affects prize groups only, not your entry.';
   return t;
