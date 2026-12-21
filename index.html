@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Huat — Every Day Is a Chance to HUAT!</title>
+<meta name="description" content="Your lucky numbers, made personal from your birthdate, zodiac and name — a small morning ritual for fun. Entertainment only.">
+<link rel="icon" href="assets/app-icon-512.png">
+<style>
+:root{--plum:#2B1B3D;--plum2:#3A2452;--red:#B91C2E;--amber:#F7B32B;--coral:#FF7A59;--cream:#FFF6E9;--gold:#E8B54D;--ink:#2B1B3D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.preview-bar{background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px;letter-spacing:.02em}
+header{background:linear-gradient(160deg,var(--plum) 55%,#4A1E3A 100%);color:var(--cream);text-align:center;padding:34px 18px 40px;position:relative;overflow:hidden}
+header::after{content:"✦ ✦ ✦";position:absolute;top:14px;right:18px;color:var(--gold);opacity:.55;font-size:14px;letter-spacing:6px}
+.logo{width:260px;max-width:74vw;height:auto}
+.tagline{font-size:clamp(22px,5.4vw,34px);font-weight:800;margin-top:14px;line-height:1.25}
+.sub{margin-top:10px;font-size:16px;color:#F3E3C8;max-width:560px;margin-left:auto;margin-right:auto}
+.cta{display:inline-block;margin-top:20px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:14px 28px;border-radius:999px;text-decoration:none;border:none;cursor:pointer}
+.cta:hover{background:var(--gold)}
+.huat-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.huat-strip span{border:1.5px solid var(--gold);color:var(--cream);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.huat-strip b{color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:26px 16px 10px}
+.card{background:#fff;border:2px solid #F0DFC4;border-radius:20px;padding:24px 20px;margin-bottom:22px;box-shadow:0 4px 18px rgba(43,27,61,.07)}
+h2{font-size:22px;margin-bottom:8px;color:var(--plum)}
+h2 .star{color:var(--red)}
+p.lead{color:#5A4666;margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--plum)}
+input,select{width:100%;padding:13px 14px;font-size:16px;border:2px solid #E4CFA8;border-radius:12px;background:#FFFCF5;color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber)}
+.gen-btn{width:100%;margin-top:20px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:15px;border:none;border-radius:999px;cursor:pointer}
+.gen-btn:hover{background:#9E1626}
+.result{display:none;margin-top:22px;text-align:center}
+.result.show{display:block}
+.result .for{font-weight:700;color:var(--plum);font-size:16px}
+.balls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 6px}
+.ball{width:52px;height:52px;border-radius:50%;background:var(--cream);border:3px solid var(--amber);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:var(--plum)}
+.ball.special{background:var(--red);border-color:var(--red);color:#fff}
+.ball.fourd{width:44px;height:52px;border-radius:12px}
+.why{background:#FFF6E9;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;margin-top:16px;text-align:left;font-size:15px}
+.why b{color:var(--red)}
+.share-btn{margin-top:16px;background:var(--plum);color:var(--cream);font-weight:700;font-size:15px;padding:12px 22px;border:none;border-radius:999px;cursor:pointer}
+.tiny{font-size:12.5px;color:#7A6488;margin-top:10px}
+.premium{background:linear-gradient(150deg,var(--plum),var(--plum2));color:var(--cream);border:none}
+.premium h2{color:var(--cream)}
+.premium .price{font-size:30px;font-weight:800;color:var(--amber)}
+.premium ul{margin:12px 0 4px 20px}
+.premium li{margin:6px 0}
+.pay-btn{width:100%;margin-top:16px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:15px;border:none;border-radius:999px;cursor:pointer}
+.pay-note{font-size:13px;color:#D9C6E8;margin-top:10px;text-align:center}
+.story p{margin-bottom:12px}
+.huat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.huat-grid div{background:#FFF6E9;border:1.5px solid #F0DFC4;border-radius:14px;padding:12px 14px;text-align:center}
+.huat-grid b{display:block;font-size:17px;color:var(--red)}
+.faq details{border-bottom:1.5px solid #F0DFC4;padding:12px 2px}
+.faq summary{font-weight:700;cursor:pointer;color:var(--plum)}
+.faq p{margin-top:8px;color:#5A4666}
+.waitlist .row{display:flex;gap:10px}
+.waitlist input{flex:1}
+.waitlist button{background:var(--red);color:#fff;font-weight:800;border:none;border-radius:12px;padding:0 20px;font-size:16px;cursor:pointer;white-space:nowrap}
+.ok-msg{display:none;margin-top:14px;background:#FFF6E9;border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;font-weight:600;color:var(--plum)}
+.ok-msg.show{display:block}
+footer{background:var(--plum);color:#D9C6E8;text-align:center;padding:28px 18px 36px;font-size:13.5px;margin-top:14px}
+footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:600}
+@media (max-width:430px){.ball{width:44px;height:44px;font-size:18px}.huat-grid{grid-template-columns:1fr 1fr}.waitlist .row{flex-direction:column}.waitlist button{padding:13px}}
+@media (max-width:365px){.ball{width:36px;height:36px;font-size:15px}.balls{gap:7px}}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" src="assets/lockup.jpg" alt="Daily Huat">
+  <div class="tagline">Every Day Is a Chance to HUAT!</div>
+  <img src="assets/mascot.jpg" alt="Cai Shen, the God of Wealth, laughing with a gold ingot" style="width:340px;max-width:86vw;height:auto;margin-top:16px;border-radius:18px">
+  <p class="sub">Your lucky numbers, made personal — from your birthdate, your zodiac and your name. A small morning ritual, just for fun.</p>
+  <a class="cta" href="#generator">Get today's numbers ✦</a>
+  <div class="huat-strip">
+    <span><b>H</b> Hope</span><span><b>U</b> Universe</span><span><b>A</b> Abundance</span><span><b>T</b> Timing</span>
+  </div>
+</header>
+<main>
+  <section class="card" id="generator">
+    <h2><span class="star">✦</span> Today's numbers, made for you</h2>
+    <p class="lead">Tell us a little about you, and we'll blend your life-path number, your zodiac energy and your name number into today's set.</p>
+    <label for="name">Your name (or a nickname)</label>
+    <input id="name" type="text" placeholder="e.g. Mei Ling" autocomplete="name">
+    <label for="birth">Your birthdate</label>
+    <input id="birth" type="date">
+    <label for="game">Your game</label>
+    <select id="game">
+      <option value="toto">Singapore Toto (6 from 49)</option>
+      <option value="4d">4D (4 digits)</option>
+      <option value="powerball">Powerball (5 + Powerball)</option>
+      <option value="euro">EuroMillions (5 + 2 stars)</option>
+    </select>
+    <button class="gen-btn" id="genBtn" type="button">Make my numbers ✦</button>
+    <div class="result" id="result">
+      <div class="for" id="resultFor"></div>
+      <div class="balls" id="balls"></div>
+      <div class="why" id="why"></div>
+      <button class="share-btn" id="shareBtn" type="button">Save my luck card</button>
+      <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
+    </div>
+  </section>
+
+  <section class="card premium">
+    <h2>Daily Huat Premium <span style="color:var(--amber)">✦</span></h2>
+    <p>Love the ritual? Premium makes it yours, every single morning.</p>
+    <p style="margin-top:10px"><span class="price">US$4.99</span> / month</p>
+    <ul>
+      <li>Your personal numbers every morning — all your games, one card</li>
+      <li>Dream numbers: turn last night's dream into today's set</li>
+      <li>Your lucky calendar: zodiac days, personal power days</li>
+      <li>Beautiful shareable luck cards for family &amp; friends</li>
+    </ul>
+    <button class="pay-btn" id="payBtn" type="button">I'd pay for this ✦</button>
+    <p class="pay-note" id="payNote">Premium is not on sale yet — tap to tell us you'd join. No payment, no card, nothing charged.</p>
+  </section>
+
+  <section class="card waitlist">
+    <h2><span class="star">✦</span> Be first to huat</h2>
+    <p class="lead">Daily Huat launches soon. Leave your email and we'll send your first morning numbers on launch day.</p>
+    <form id="waitForm">
+      <div class="row">
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <button type="submit">Join the waitlist</button>
+      </div>
+    </form>
+    <div class="ok-msg" id="okMsg">You're in! ✦ Watch your inbox — your first Daily Huat morning is coming.</div>
+    <p class="tiny">One launch email, then your daily numbers only if you ask. No spam, unsubscribe anytime.</p>
+  </section>
+
+  <section class="card story">
+    <h2><span class="star">✦</span> What is HUAT?</h2>
+    <p>In Hokkien, <i>huat</i> (發) is the sound of prosperity arriving — the word we shout at New Year, whisper over a Toto ticket, and wish for the people we love.</p>
+    <div class="huat-grid">
+      <div><b>Hope</b>every day begins with a chance</div>
+      <div><b>Universe</b>we move with cycles bigger than ourselves</div>
+      <div><b>Abundance</b>prosperity starts as a mindset</div>
+      <div><b>Timing</b>the right moment, noticed and honoured</div>
+    </div>
+    <p>We will never promise you a win — lottery numbers are random, and anyone who says otherwise is selling something. What we promise is smaller and truer: a moment of hope with your coffee, a little ritual to start the day.</p>
+  </section>
+
+  <section class="card faq">
+    <h2><span class="star">✦</span> Good questions</h2>
+    <details><summary>Do these numbers improve my chances?</summary><p>No — and we'll always say so plainly. Lottery draws are random; no numbers are luckier than others. Daily Huat is a feel-good ritual that makes <i>your</i> numbers personal, for fun.</p></details>
+    <details><summary>How are my numbers made?</summary><p>We blend three traditions: your numerology life-path number (from your birthdate), your Chinese zodiac's lucky numbers, and your name number — then mix them with today's date so each morning brings a fresh set.</p></details>
+    <details><summary>Which games are supported?</summary><p>Singapore Toto and 4D, Powerball, and EuroMillions at launch — more countries as we grow.</p></details>
+    <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free. Premium (US$4.99/month, coming soon) adds dream numbers, your lucky calendar and extra games.</p></details>
+  </section>
+
+<section class="card" style="text-align:center">
+  <h2><span class="star">✦</span> A little luck, every day</h2>
+  <p class="lead">Luck wears many faces. Ours waves hello, swims toward you, saves with you — and wishes with you.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <img src="assets/feel-cat.jpg" alt="Lucky cat waving in your luck" style="width:100%;border-radius:14px">
+    <img src="assets/feel-koi.jpg" alt="Koi fish swimming toward fortune" style="width:100%;border-radius:14px">
+    <img src="assets/feel-pig.jpg" alt="Golden pig saving toward a dream" style="width:100%;border-radius:14px">
+    <img src="assets/feel-wish.jpg" alt="Ladybug making a wish under a shooting star" style="width:100%;border-radius:14px">
+  </div>
+</section>
+</main>
+<footer>
+  <p class="disc">Daily Huat is for entertainment only. Lottery numbers are random — no prediction, no promises. Play responsibly. 18+.</p>
+  <p>© 2026 Daily Huat · dailyhuat.com · A little luck. A little hope. Every day.</p>
+</footer>
+<script>
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function digitalRoot(n){while(n>9){n=String(n).split('').reduce((a,c)=>a+ +c,0)}return n}
+function lifePath(dstr){return digitalRoot(dstr.replace(/-/g,'').split('').reduce((a,c)=>a+ +c,0))}
+function nameNumber(name){const map={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};let s=0;for(const ch of name.toLowerCase()){if(map[ch])s+=map[ch]}return s?digitalRoot(s):7}
+const ZODIAC=[['Rat',[2,3]],['Ox',[1,9]],['Tiger',[1,3,4]],['Rabbit',[3,4,6]],['Dragon',[1,6,7]],['Snake',[2,8,9]],['Horse',[2,3,7]],['Goat',[2,7]],['Monkey',[4,9]],['Rooster',[5,7,8]],['Dog',[3,4,9]],['Pig',[2,5,8]]];
+function zodiac(year){return ZODIAC[((year-4)%12+12)%12]}
+function pick(rand,count,max,anchors){
+  const set=new Set();
+  (anchors||[]).forEach(a=>{if(a>=1&&a<=max&&set.size<count)set.add(a)});
+  while(set.size<count){set.add(1+Math.floor(rand()*max))}
+  return [...set].sort((a,b)=>a-b);
+}
+let lastResult=null;
+document.getElementById('genBtn').addEventListener('click',function(){
+  const name=document.getElementById('name').value.trim()||'Friend';
+  const birth=document.getElementById('birth').value;
+  const game=document.getElementById('game').value;
+  if(!birth){alert('Please add your birthdate — your numbers are made from it.');return}
+  const today=new Date().toISOString().slice(0,10);
+  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+'|'+today+'|'+game));
+  const lp=lifePath(birth), nn=nameNumber(name), yr=+birth.slice(0,4);
+  const [animal,zlucky]=zodiac(yr);
+  const anchors=[lp,nn,...zlucky];
+  const ballsEl=document.getElementById('balls');ballsEl.innerHTML='';
+  let nums=[],specials=[],label='';
+  if(game==='toto'){nums=pick(rand,6,49,anchors);label='Singapore Toto'}
+  else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
+  else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
+  else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
+  nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;ballsEl.appendChild(d)});
+  specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;ballsEl.appendChild(d)});
+  document.getElementById('resultFor').textContent=name+"'s "+label+' numbers for today';
+  document.getElementById('why').innerHTML='<b>Why these numbers?</b> Your life-path number is <b>'+lp+'</b>, your name number is <b>'+nn+'</b>, and you were born in the Year of the <b>'+animal+'</b> (lucky: '+zlucky.join(', ')+'). We wove them together with today\'s date — a set that could only be yours. Fingers crossed! ✦';
+  document.getElementById('result').classList.add('show');
+  lastResult={name,nums,specials,label};
+  try{localStorage.setItem('dh_uses',(+localStorage.getItem('dh_uses')||0)+1)}catch(e){}
+});
+document.getElementById('shareBtn').addEventListener('click',function(){
+  if(!lastResult)return;
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  x.fillStyle='#2B1B3D';x.fillRect(0,0,1080,1350);
+  x.fillStyle='#F7B32B';x.font='bold 64px sans-serif';x.textAlign='center';x.fillText('Daily Huat ✦',540,150);
+  x.fillStyle='#FFF6E9';x.font='bold 44px sans-serif';x.fillText(lastResult.name+"'s "+lastResult.label+' numbers',540,240);
+  x.font='32px sans-serif';x.fillStyle='#E8B54D';x.fillText(new Date().toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),540,300);
+  const all=[...lastResult.nums,...lastResult.specials];const bw=120,gap=18;const total=all.length*bw+(all.length-1)*gap;let sx=(1080-total)/2;
+  all.forEach((n,i)=>{const special=i>=lastResult.nums.length;x.beginPath();x.arc(sx+bw/2,560,bw/2,0,7);x.fillStyle=special?'#B91C2E':'#FFF6E9';x.fill();x.lineWidth=8;x.strokeStyle='#F7B32B';x.stroke();x.fillStyle=special?'#fff':'#2B1B3D';x.font='bold 56px sans-serif';x.fillText(n,sx+bw/2,580);sx+=bw+gap});
+  x.fillStyle='#FFF6E9';x.font='bold 40px sans-serif';x.fillText('Every Day Is a Chance to HUAT!',540,820);
+  x.font='30px sans-serif';x.fillStyle='#E8B54D';x.fillText('Hope · Universe · Abundance · Timing',540,880);
+  x.font='28px sans-serif';x.fillStyle='#D9C6E8';x.fillText('dailyhuat.com',540,1180);
+  x.font='24px sans-serif';x.fillText('For entertainment only. Numbers are random. Play responsibly. 18+.',540,1240);
+  const a=document.createElement('a');a.download='daily-huat-luck-card.png';a.href=c.toDataURL('image/png');a.click();
+});
+document.getElementById('payBtn').addEventListener('click',function(){
+  try{localStorage.setItem('dh_premium_intent','1')}catch(e){}
+  document.getElementById('payNote').textContent='Thank you! ✦ You are on the Premium list — we will email you first when it opens. Nothing charged.';
+  this.textContent='Counted ✦ Thank you';
+});
+document.getElementById('waitForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const em=document.getElementById('email').value.trim();if(!em)return;
+  try{const list=JSON.parse(localStorage.getItem('dh_waitlist')||'[]');list.push({email:em,at:new Date().toISOString()});localStorage.setItem('dh_waitlist',JSON.stringify(list))}catch(err){}
+  document.getElementById('okMsg').classList.add('show');
+});
+</script>
+</body>
+</html>
