@@ -6,6 +6,13 @@
 <title>Daily Huat — Every Day Is a Chance to HUAT!</title>
 <meta name="description" content="Your lucky numbers, made personal from your birthdate, zodiac and name — a small morning ritual for fun. Entertainment only.">
 <link rel="icon" href="assets/app-icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B1B3D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily Huat">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <link rel="canonical" href="https://dailyhuat.com/">
 <meta property="og:title" content="Daily Huat — Every Day Is a Chance to HUAT!">
 <meta property="og:description" content="Your lucky numbers, made personal from your birthdate, zodiac and name — a small morning ritual for fun. Entertainment only.">
@@ -80,6 +87,37 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 @media (max-width:560px){.feel-grid{grid-template-columns:1fr}}
 .luckycolor{display:flex;align-items:center;gap:.5rem;justify-content:center;margin:.6rem 0;font-weight:600}.luckycolor .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:inline-block}
 .combos{text-align:center;font-size:.85rem;opacity:.85;margin:.2rem 0}
+
+.badge{display:inline-block;background:var(--amber);color:var(--plum);font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;margin-bottom:10px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
+.chip{background:#FFF6E9;border:1.5px solid var(--gold);color:var(--plum);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.cal-head b{font-size:18px;color:var(--plum)}
+.cal-nav{background:var(--cream);border:2px solid #E4CFA8;color:var(--plum);font-weight:800;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{text-align:center;font-size:12px;font-weight:800;color:#7A6488;padding:2px 0}
+.cal-day{position:relative;aspect-ratio:1;border:2px solid #F0DFC4;background:#FFFCF5;border-radius:12px;font-size:16px;font-weight:700;color:var(--plum);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.cal-day.empty{border:none;background:transparent;cursor:default}
+.cal-day.power{background:linear-gradient(150deg,#FCE9B8,#F7B32B);border-color:var(--amber)}
+.cal-day.zodiac::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--red)}
+.cal-day.today{outline:3px solid var(--red);outline-offset:-3px}
+.cal-day.sel{box-shadow:0 0 0 3px var(--plum) inset}
+.cal-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#5A4666}
+.cal-legend .sw2{display:inline-block;width:14px;height:14px;border-radius:4px;background:linear-gradient(150deg,#FCE9B8,#F7B32B);border:1.5px solid var(--amber);vertical-align:-2px;margin-right:5px}
+.cal-legend .dot2{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);vertical-align:1px;margin-right:5px}
+.cal-detail{margin-top:16px;text-align:center}
+.cal-tags{margin-top:8px}
+.tag{display:inline-block;background:var(--plum);color:var(--cream);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;margin:2px}
+.tag.gold{background:var(--amber);color:var(--plum)}
+.install-card{display:none;background:linear-gradient(150deg,var(--plum),var(--plum2));color:var(--cream);border:none}
+.install-card.show{display:block}
+.install-card h2{color:var(--cream)}
+.install-card .row2{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.install-btn{background:var(--amber);color:var(--plum);font-weight:800;font-size:16px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer}
+.install-dismiss{background:transparent;color:#D9C6E8;font-weight:700;font-size:15px;padding:12px 10px;border:none;cursor:pointer;text-decoration:underline}
+@media (max-width:430px){.cal-day{font-size:14px;border-radius:9px}.cal-grid{gap:4px}}
+@media (max-width:365px){.cal-day{font-size:13px}}
+.luckycolor{flex-wrap:wrap;text-align:center}
 </style>
 </head>
 <body>
@@ -94,6 +132,14 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
   </div>
 </header>
 <main>
+  <section class="card install-card" id="installCard">
+    <h2><span style="color:var(--amber)">✦</span> Keep Daily Huat on your home screen</h2>
+    <p id="installText">Install the app for your morning ritual — your numbers, one tap away, even offline.</p>
+    <div class="row2">
+      <button class="install-btn" id="installBtn" type="button">Install Daily Huat</button>
+      <button class="install-dismiss" id="installDismiss" type="button">Not now</button>
+    </div>
+  </section>
   <section class="card" id="generator">
     <h2><span class="star">✦</span> Today's numbers, made for you</h2>
     <p class="lead">Tell us a little about you, and we'll blend your life-path number, your zodiac energy and your name number into today's set.</p>
@@ -133,18 +179,60 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     </div>
   </section>
 
+  <section class="card" id="dreamSection">
+    <span class="badge">Premium preview — free during launch</span>
+    <h2><span class="star">✦</span> Dream numbers</h2>
+    <p class="lead">Woke up with a dream still in your head? Type a word or two from it — a snake, a wedding, flying over water — and we'll turn it into today's set, blended with your own numbers.</p>
+    <label for="dream">What did you dream about?</label>
+    <input id="dream" type="text" placeholder="e.g. flying over the sea with a gold fish" autocomplete="off">
+    <button class="gen-btn" id="dreamBtn" type="button">Make my dream numbers ✦</button>
+    <div class="result" id="dreamResult">
+      <div class="for" id="dreamFor"></div>
+      <div class="chips" id="dreamChips"></div>
+      <div class="balls" id="dreamBalls"></div>
+      <div class="luckycolor" id="dreamColor"></div>
+      <div class="combos" id="dreamCombos"></div>
+      <div class="why" id="dreamWhy"></div>
+      <p class="tiny">Dream numbers are folklore fun — draws are random. Same dream, same day = same set. Uses your name, birthdate, game and entry type from above.</p>
+    </div>
+  </section>
+
+  <section class="card" id="calendarSection">
+    <span class="badge">Premium preview — free during launch</span>
+    <h2><span class="star">✦</span> Your lucky calendar</h2>
+    <p class="lead">Your personal power days and zodiac-favourable days this month. Tap any day to see the numbers and lucky color that day holds for you.</p>
+    <div id="calPrompt">
+      <p class="lead" style="margin-bottom:0">Add your name and birthdate above, then tap below — your calendar is made from them.</p>
+      <button class="gen-btn" id="calBtn" type="button">Show my lucky calendar ✦</button>
+    </div>
+    <div id="calWrap" style="display:none">
+      <div class="cal-head">
+        <button class="cal-nav" id="calPrev" type="button" aria-label="Previous month">‹</button>
+        <b id="calTitle"></b>
+        <button class="cal-nav" id="calNext" type="button" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><span class="sw2"></span>Personal power day</span>
+        <span><span class="dot2"></span>Zodiac-favourable day</span>
+      </div>
+      <div class="cal-detail" id="calDetail"></div>
+    </div>
+    <p class="tiny">Power days follow your personal-day cycle (your birthdate woven with each date). A gentle planning ritual — for entertainment only; draws are random.</p>
+  </section>
+
   <section class="card premium">
     <h2>Daily Huat Premium <span style="color:var(--amber)">✦</span></h2>
     <p>Love the ritual? Premium makes it yours, every single morning.</p>
     <p style="margin-top:10px"><span class="price">US$4.99</span> / month</p>
     <ul>
       <li>Your personal numbers every morning — all your games, one card</li>
-      <li>Dream numbers: turn last night's dream into today's set</li>
-      <li>Your lucky calendar: zodiac days, personal power days</li>
+      <li>Dream numbers: turn last night's dream into today's set — <b>live now as a free launch preview</b></li>
+      <li>Your lucky calendar: zodiac days, personal power days — <b>live now as a free launch preview</b></li>
       <li>Beautiful shareable luck cards for family &amp; friends</li>
     </ul>
     <button class="pay-btn" id="payBtn" type="button">I'd pay for this ✦</button>
-    <p class="pay-note" id="payNote">Premium is not on sale yet — tap to tell us you'd join. No payment, no card, nothing charged.</p>
+    <p class="pay-note" id="payNote">Premium is not on sale yet. Dream numbers and the lucky calendar above are free during launch — tap to tell us you'd join Premium. No payment, no card, nothing charged.</p>
   </section>
 
   <section class="card waitlist">
@@ -177,7 +265,8 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <details><summary>Do these numbers improve my chances?</summary><p>No — and we'll always say so plainly. Lottery draws are random; no numbers are luckier than others. Daily Huat is a feel-good ritual that makes <i>your</i> numbers personal, for fun.</p></details>
     <details><summary>How are my numbers made?</summary><p>We blend three traditions: your numerology life-path number (from your birthdate), your Chinese zodiac's lucky numbers, and your name number — then mix them with today's date so each morning brings a fresh set.</p></details>
     <details><summary>Which games are supported?</summary><p>Classic 6/49 and 4-digit formats, Powerball-style and EuroMillions-style draws at launch — more formats as we grow.</p></details>
-    <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free. Premium (US$4.99/month, coming soon) adds dream numbers, your lucky calendar and extra games.</p></details>
+    <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery and extra games.</p></details>
+    <details><summary>Can I install Daily Huat as an app?</summary><p>Yes — tap "Install Daily Huat" when it appears, or use your browser's "Add to Home Screen". Your numbers work offline too.</p></details>
   </section>
 
 <section class="card" style="text-align:center">
@@ -196,6 +285,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
   <p>© 2026 Daily Huat · dailyhuat.com · Every Day Is a Chance to HUAT!</p>
 </footer>
 <script>
+/*CORE-START*/
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){let a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function digitalRoot(n){while(n>9){n=String(n).split('').reduce((a,c)=>a+ +c,0)}return n}
@@ -209,37 +299,168 @@ function pick(rand,count,max,anchors){
   while(set.size<count){set.add(1+Math.floor(rand()*max))}
   return [...set].sort((a,b)=>a-b);
 }
-let lastResult=null;
-document.getElementById('genBtn').addEventListener('click',function(){
-  const name=document.getElementById('name').value.trim()||'Friend';
-  const birth=document.getElementById('birth').value;
-  const game=document.getElementById('game').value;
-  if(!birth){alert('Please add your birthdate — your numbers are made from it.');return}
-  const _n=new Date();const today=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0');
-  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+'|'+today+'|'+game));
+const COLORS=[['Huat Red','#B91C2E','for courage and celebration'],['Prosperity Gold','#E8B54D','for wealth that grows'],['Jade Green','#2E9E6B','for harmony and health'],['Royal Purple','#6D28D9','for wisdom and calm'],['Sky Blue','#3B82F6','for clear luck and flow'],['Coral Glow','#FF7A59','for warmth and good people'],['Turquoise','#14B8A6','for fresh starts'],['Sunrise Amber','#F7B32B','for energy and new chances'],['Lucky Pink','#EC4899','for love and kindness'],['Deep Plum','#5B2A86','for focus and fortune']];
+const SYS_COMBOS={7:7,8:28,9:84,10:210,11:462,12:924};
+function computeSet(name,birth,dateStr,game,systemN){
+  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+'|'+dateStr+'|'+game));
   const lp=lifePath(birth), nn=nameNumber(name), yr=+birth.slice(0,4);
-  const [animal,zlucky]=zodiac(yr);
+  const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const anchors=[lp,nn,...zlucky];
-  const ballsEl=document.getElementById('balls');ballsEl.innerHTML='';
-  let nums=[],specials=[],label='';document.getElementById('combos').textContent='';
-  if(game==='lucky6'){const sysN=parseInt(document.getElementById('system').value,10)||6;nums=pick(rand,sysN,49,anchors);label=sysN>6?('Lucky Six System '+sysN+' (1–49)'):'Lucky Six (1–49)';const comb={7:7,8:28,9:84,10:210,11:462,12:924}[sysN];document.getElementById('combos').textContent=sysN>6?('System '+sysN+' covers '+comb+' combinations of 6 numbers.'):''}
+  let nums=[],specials=[],label='',combos='';
+  if(game==='lucky6'){const sysN=systemN||6;nums=pick(rand,sysN,49,anchors);label=sysN>6?('Lucky Six System '+sysN+' (1–49)'):'Lucky Six (1–49)';combos=sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
   else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
   else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
-  
-  const COLORS=[['Huat Red','#B91C2E','for courage and celebration'],['Prosperity Gold','#E8B54D','for wealth that grows'],['Jade Green','#2E9E6B','for harmony and health'],['Royal Purple','#6D28D9','for wisdom and calm'],['Sky Blue','#3B82F6','for clear luck and flow'],['Coral Glow','#FF7A59','for warmth and good people'],['Turquoise','#14B8A6','for fresh starts'],['Sunrise Amber','#F7B32B','for energy and new chances'],['Lucky Pink','#EC4899','for love and kindness'],['Deep Plum','#5B2A86','for focus and fortune']];
-  const lc=COLORS[Math.floor(rand()*COLORS.length)];
-  document.getElementById('luckyColor').innerHTML='<span class="sw" style="background:'+lc[1]+'"></span> Today\'s lucky color: '+lc[0]+' — '+lc[2];
-
-  nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;ballsEl.appendChild(d)});
-  specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;ballsEl.appendChild(d)});
-  document.getElementById('resultFor').textContent=name+"'s "+label+' numbers for today';
-  document.getElementById('why').innerHTML='<b>Why these numbers?</b> Your life-path number is <b>'+lp+'</b>, your name number is <b>'+nn+'</b>, and you were born in the Year of the <b>'+animal+'</b> (lucky: '+zlucky.join(', ')+'). We wove them together with today\'s date — a set that could only be yours. Fingers crossed! ✦';
-  document.getElementById('result').classList.add('show');
-  lastResult={name,nums,specials,label};
+  const color=COLORS[Math.floor(rand()*COLORS.length)];
+  return {nums:nums,specials:specials,label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
+}
+function digitSum(s){return String(s).replace(/\D/g,'').split('').reduce((a,c)=>a+ +c,0)}
+function personalDay(birth,dateStr){
+  const bm=+birth.slice(5,7), bd=+birth.slice(8,10);
+  const y=+dateStr.slice(0,4), m=+dateStr.slice(5,7), d=+dateStr.slice(8,10);
+  const py=digitalRoot(digitSum(bm)+digitSum(bd)+digitSum(y));
+  const pm=digitalRoot(py+m);
+  return digitalRoot(pm+d);
+}
+function sgtToday(){
+  try{
+    const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+    return p.year+'-'+p.month+'-'+p.day;
+  }catch(e){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
+}
+const DREAMS={
+"gold coin":[8,18,28,48],"wedding dress":[7,17,27],"ring finger":[7,17,27],"ice cream":[7,17,27],"hot chocolate":[7,17,27],"dim sum":[8,18,28],"new year":[1,11,21],"train station":[4,14,24],"slot machine":[8,18,28],"card game":[8,18,28],"credit card":[8,18,28],"money bag":[8,18,28],"gold mine":[8,18,28],"diamond mine":[7,17,27],"oil well":[8,18,28],"market stock":[8,18,28],"teddy bear":[7,17,27],"puzzle piece":[5,15,25],"flying kite":[7,17,27],"ghost town":[4,14,24],"polar bear":[9,19,29],"key chain":[7,17,27],"map treasure":[8,18,28],"orange color":[8,18,28],
+snake:[2,8,9,29],water:[6,16,26],wedding:[7,17,27],baby:[3,13,23],money:[8,18,28,38],flying:[11,21,31],teeth:[4,14,24],rain:[6,16,36],fish:[8,18,28],gold:[8,18,38,48],cat:[7,17,27],dog:[11,21,31],house:[4,14,34],car:[4,14,24],fire:[9,19,29],mountain:[5,15,35],sea:[6,16,26],bird:[3,13,33],flower:[7,17,37],star:[7,17,27],moon:[2,12,22],sun:[1,11,21],key:[7,17,27],door:[4,14,24],bridge:[6,16,36],river:[6,16,26],tree:[3,13,23],fruit:[5,15,25],egg:[8,18,28],ring:[7,17,27],dress:[7,17,37],shoes:[4,14,24],phone:[5,15,25],book:[3,13,23],school:[3,13,33],exam:[5,15,25],job:[8,18,28],boss:[8,18,38],friend:[7,17,27],mother:[2,12,22],father:[1,11,21],child:[3,13,23],death:[4,14,44],birth:[3,13,23],blood:[9,19,29],hair:[7,17,27],hand:[5,15,25],eye:[2,12,22],voice:[5,15,35],music:[7,17,27],dance:[7,17,37],food:[5,15,25],rice:[8,18,28],noodle:[8,18,28],cake:[7,17,27],tea:[6,16,26],coffee:[9,19,29],alcohol:[9,19,39],cigarette:[9,19,29],gambling:[8,18,28],lottery:[8,18,28,48],win:[8,18,28],lose:[4,14,24],travel:[5,15,35],train:[4,14,24],plane:[11,21,31],boat:[6,16,26],road:[5,15,25],city:[5,15,25],village:[3,13,23],temple:[7,17,27],church:[7,17,27],ghost:[4,14,24],angel:[7,17,27],devil:[6,16,26],dragon:[1,6,7,16],tiger:[1,3,4,13],horse:[2,3,7,17],pig:[2,5,8,18],chicken:[5,7,8,17],duck:[8,18,28],butterfly:[7,17,27],bee:[8,18,28],ant:[8,18,28],spider:[8,18,28],frog:[8,18,28],turtle:[8,18,28],elephant:[8,18,38],lion:[1,11,21],bear:[8,18,28],wolf:[9,19,29],fox:[9,19,29],rabbit:[3,4,6,13],deer:[7,17,27],monkey:[4,9,19],panda:[8,18,28],koala:[7,17,27],penguin:[8,18,28],owl:[7,17,27],eagle:[1,11,31],peacock:[7,17,37],rose:[7,17,27],lotus:[7,17,27],orchid:[7,17,37],bamboo:[8,18,28],pine:[3,13,23],plum:[7,17,27],peach:[7,17,27],apple:[5,15,25],orange:[8,18,28],banana:[8,18,28],grape:[8,18,28],melon:[8,18,28],lemon:[7,17,27],mango:[8,18,28],durian:[8,18,28],coconut:[8,18,28],sugar:[7,17,27],salt:[8,18,28],honey:[7,17,27],milk:[2,12,22],bread:[5,15,25],soup:[6,16,26],meat:[5,15,25],vegetable:[5,15,25],silver:[8,18,28],diamond:[7,17,27],pearl:[2,12,22],jade:[8,18,28],red:[9,19,29],green:[3,13,23],blue:[6,16,26],yellow:[5,15,25],white:[1,11,21],black:[4,14,24],purple:[7,17,27],pink:[7,17,27],rainbow:[7,17,27],cloud:[6,16,26],wind:[5,15,35],snow:[2,12,22],thunder:[9,19,29],lightning:[9,19,29],earthquake:[9,19,29],flood:[6,16,26],volcano:[9,19,29],island:[6,16,26],beach:[6,16,26],desert:[5,15,35],forest:[3,13,23],garden:[7,17,27],park:[7,17,27],market:[8,18,28],shop:[8,18,28],bank:[8,18,28,38],hospital:[4,14,24],police:[9,19,29],army:[9,19,29],king:[1,11,21],queen:[2,12,22],prince:[1,11,21],princess:[7,17,27],kiss:[7,17,27],hug:[7,17,27],cry:[6,16,26],laugh:[7,17,27],smile:[7,17,27],anger:[9,19,29],fear:[4,14,24],love:[7,17,27],hate:[9,19,29],peace:[7,17,27],war:[9,19,29],victory:[8,18,28],defeat:[4,14,24],wallet:[8,18,28],card:[8,18,28],ticket:[8,18,28],passport:[5,15,35],map:[5,15,25],compass:[5,15,25],clock:[5,15,25],calendar:[5,15,25],mirror:[2,12,22],window:[4,14,24],stairs:[5,15,25],elevator:[5,15,25],tunnel:[4,14,24],cave:[4,14,24],tower:[5,15,25],castle:[5,15,35],palace:[5,15,35],farm:[5,15,25],field:[5,15,25],harvest:[8,18,28],seed:[8,18,28],root:[3,13,23],leaf:[3,13,23],branch:[3,13,23],stone:[5,15,25],rock:[5,15,25],sand:[5,15,25],mud:[6,16,26],glass:[2,12,22],metal:[9,19,29],wood:[3,13,23],paper:[5,15,25],silk:[7,17,27],coin:[8,18,28],treasure:[8,18,28,48],gift:[7,17,27],letter:[5,15,25],email:[5,15,25],message:[5,15,25],secret:[7,17,27],magic:[7,17,27],witch:[4,14,24],wizard:[7,17,27],fairy:[7,17,27],mermaid:[6,16,26],unicorn:[7,17,27],phoenix:[9,19,29],crane:[7,17,27],tortoise:[8,18,28],carp:[8,18,28],goldfish:[8,18,28],koi:[8,18,28],shrimp:[8,18,28],crab:[8,18,28],lobster:[8,18,28],shark:[9,19,29],whale:[6,16,26],dolphin:[6,16,26],birthday:[3,13,23],holiday:[7,17,27],festival:[7,17,27],christmas:[7,17,27],halloween:[4,14,24],valentine:[7,17,27],anniversary:[7,17,27],funeral:[4,14,24],grave:[4,14,24],haunted:[4,14,24],morning:[1,11,21],night:[2,12,22],midnight:[4,14,24],dawn:[1,11,21],dusk:[2,12,22],spring:[3,13,23],summer:[9,19,29],autumn:[5,15,25],winter:[2,12,22],balloon:[7,17,27],rocket:[9,19,29],spaceship:[9,19,29],computer:[5,15,25],robot:[5,15,25],camera:[5,15,25],television:[5,15,25],radio:[5,15,25],newspaper:[5,15,25],magazine:[5,15,25],swimming:[6,16,26],diving:[6,16,26],surfing:[6,16,26],skiing:[2,12,22],cycling:[5,15,25],running:[5,15,35],jumping:[5,15,25],climbing:[5,15,35],kite:[7,17,27],tent:[5,15,25],campfire:[9,19,29],blanket:[7,17,27],pillow:[7,17,27],bed:[7,17,27],sofa:[5,15,25],chair:[5,15,25],table:[5,15,25],desk:[5,15,25],lamp:[9,19,29],candle:[9,19,29],fireplace:[9,19,29],stove:[9,19,29],oven:[9,19,29],fridge:[6,16,26],bathtub:[6,16,26],shower:[6,16,26],soap:[6,16,26],towel:[6,16,26],comb:[7,17,27],scissors:[9,19,29],knife:[9,19,29],fork:[5,15,25],spoon:[5,15,25],chopsticks:[8,18,28],bowl:[8,18,28],plate:[5,15,25],cup:[6,16,26],bottle:[6,16,26],jar:[8,18,28],box:[5,15,25],basket:[8,18,28],bucket:[8,18,28],bag:[8,18,28],envelope:[5,15,25],stamp:[5,15,25],banknote:[8,18,28],cheque:[8,18,28],atm:[8,18,28],vault:[8,18,28],safe:[8,18,28],lock:[7,17,27],password:[7,17,27],code:[7,17,27],bronze:[8,18,28],copper:[8,18,28],iron:[9,19,29],steel:[9,19,29],crown:[1,11,21],throne:[1,11,21],sword:[9,19,29],shield:[5,15,25],arrow:[9,19,29],bow:[9,19,29],gun:[9,19,29],bomb:[9,19,29],ship:[6,16,26],submarine:[6,16,26],helicopter:[11,21,31],jet:[11,21,31],airport:[11,21,31],harbor:[6,16,26],lighthouse:[9,19,29],dam:[6,16,26],highway:[5,15,35],street:[5,15,25],alley:[4,14,24],square:[5,15,25],plaza:[5,15,25],fountain:[6,16,26],statue:[5,15,25],museum:[3,13,23],library:[3,13,23],theater:[7,17,27],cinema:[7,17,27],concert:[7,17,27],stadium:[5,15,35],gym:[9,19,29],pool:[6,16,26],hotel:[5,15,25],restaurant:[5,15,25],cafe:[7,17,27],bar:[9,19,29],club:[7,17,27],casino:[8,18,28],roulette:[8,18,28],poker:[8,18,28],blackjack:[8,18,28],mahjong:[8,18,28],dice:[8,18,28],chess:[5,15,25],puzzle:[5,15,25],riddle:[7,17,27],joke:[7,17,27],story:[3,13,23],novel:[3,13,23],poem:[7,17,27],song:[7,17,27],painting:[7,17,27],photograph:[5,15,25],film:[7,17,27],video:[5,15,25],game:[8,18,28],toy:[7,17,27],doll:[7,17,27],ball:[8,18,28],marbles:[8,18,28],blocks:[5,15,25],lego:[5,15,25],chocolate:[7,17,27],candy:[7,17,27],cookie:[7,17,27],biscuit:[7,17,27],pie:[7,17,27],pizza:[5,15,25],burger:[5,15,25],sandwich:[5,15,25],salad:[5,15,25],sushi:[8,18,28],ramen:[8,18,28],hotpot:[8,18,28],barbecue:[9,19,29],picnic:[7,17,27],camping:[5,15,25],hiking:[5,15,35],skating:[2,12,22],santa:[7,17,27],elf:[7,17,27],snowman:[2,12,22],pumpkin:[8,18,28],turkey:[8,18,28],ham:[5,15,25],cheese:[5,15,25],butter:[5,15,25],jam:[7,17,27],marshmallow:[7,17,27],doctor:[4,14,24],nurse:[7,17,27],patient:[4,14,24],surgery:[4,14,24],vaccine:[4,14,24],virus:[4,14,24],fever:[9,19,29],cough:[4,14,24],pain:[4,14,24],wound:[4,14,24],scar:[4,14,24],tattoo:[7,17,27],makeup:[7,17,27],perfume:[7,17,27],jewelry:[7,17,27],watch:[5,15,25],glasses:[5,15,25],hat:[7,17,27],glove:[5,15,25],scarf:[7,17,27],umbrella:[6,16,26],suitcase:[5,15,35],backpack:[5,15,25],purse:[8,18,28],chain:[9,19,29],rope:[9,19,29],thread:[7,17,27],needle:[9,19,29],button:[7,17,27],zipper:[7,17,27],pocket:[8,18,28],collar:[7,17,27],sleeve:[7,17,27],skirt:[7,17,27],pants:[5,15,25],shirt:[5,15,25],jacket:[5,15,25],coat:[5,15,25],sweater:[7,17,27],suit:[5,15,25],tie:[5,15,25],belt:[5,15,25],sock:[5,15,25],boot:[5,15,25],sandal:[5,15,25],slipper:[7,17,27],sneaker:[5,15,25],heel:[7,17,27],salary:[8,18,28],bonus:[8,18,28],promotion:[8,18,28],retirement:[8,18,28],pension:[8,18,28],insurance:[8,18,28],health:[7,17,27],medicine:[4,14,24],profit:[8,18,28],loss:[4,14,24],debt:[4,14,24],loan:[8,18,28],interest:[8,18,28],tax:[4,14,24],business:[8,18,28],trade:[8,18,28],investment:[8,18,28],deal:[8,18,28],contract:[5,15,25],report:[5,15,25],presentation:[5,15,25],interview:[5,15,25],meeting:[5,15,25],office:[5,15,25],factory:[5,15,25],light:[9,19,29],dark:[4,14,24],shadow:[4,14,24],smoke:[9,19,29],ash:[4,14,24],dust:[4,14,24],dirt:[4,14,24],clean:[7,17,27],dirty:[4,14,24],big:[8,18,28],small:[3,13,23],tall:[5,15,35],short:[3,13,23],strong:[9,19,29],weak:[4,14,24],fast:[5,15,35],slow:[3,13,23],hot:[9,19,29],cold:[2,12,22],warm:[7,17,27],cool:[6,16,26],wet:[6,16,26],dry:[5,15,25],hard:[9,19,29],soft:[7,17,27],sharp:[9,19,29],heavy:[5,15,25],full:[8,18,28],empty:[4,14,24],open:[7,17,27],closed:[4,14,24],new:[1,11,21],old:[5,15,25],young:[3,13,23],ancient:[5,15,25],modern:[5,15,25],future:[7,17,27],past:[5,15,25],present:[7,17,27],noon:[1,11,21],evening:[2,12,22],ox:[1,9,19],goat:[2,7,17],rooster:[5,7,8,17],rat:[2,3,12],octopus:[8,18,28],jellyfish:[6,16,26],seal:[6,16,26],walrus:[8,18,28],reindeer:[7,17,27],qilin:[7,17,27],telescope:[7,17,27],microscope:[5,15,25],satellite:[9,19,29],platinum:[8,18,28],titanium:[9,19,29],aluminium:[9,19,29],aluminum:[9,19,29],carbon:[9,19,29],oxygen:[6,16,26],hydrogen:[6,16,26],nitrogen:[9,19,29],helium:[7,17,27],uranium:[9,19,29],clay:[5,15,25],cotton:[7,17,27],wool:[7,17,27],leather:[5,15,25],plastic:[5,15,25],rubber:[5,15,25],oil:[9,19,29],gas:[9,19,29],electricity:[9,19,29],trunk:[3,13,23],sack:[8,18,28],top:[8,18,28],yoyo:[7,17,27],dollhouse:[7,17,27],playhouse:[7,17,27],treehouse:[7,17,27],sink:[6,16,26],toilet:[6,16,26],toothbrush:[5,15,25],shampoo:[6,16,26],brush:[7,17,27],windmill:[5,15,35],watermill:[6,16,26],monument:[5,15,25],sauna:[9,19,29],spa:[7,17,27],pub:[9,19,29],go:[5,15,25],checkers:[5,15,25],sculpture:[7,17,27],surprise:[7,17,27],bacteria:[4,14,24],piercing:[7,17,27],missile:[9,19,29],tank:[9,19,29],subway:[4,14,24],sleigh:[7,17,27]
+};
+function dreamMatch(text){
+  const t=' '+String(text||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' ';
+  const matched=[];
+  Object.keys(DREAMS).filter(k=>k.indexOf(' ')>=0).sort((a,b)=>b.length-a.length).forEach(k=>{
+    if(t.indexOf(' '+k+' ')>=0||t.indexOf(' '+k+'s ')>=0){matched.push(k)}
+  });
+  t.trim().split(' ').filter(Boolean).forEach(w=>{
+    const cand=[w];
+    if(w.length>3&&w.slice(-3)==='ies')cand.push(w.slice(0,-3)+'y');
+    if(w.length>2&&w.slice(-2)==='es')cand.push(w.slice(0,-2));
+    if(w.length>1&&w.slice(-1)==='s')cand.push(w.slice(0,-1));
+    if(w.length>4&&w.slice(-3)==='ing'){cand.push(w.slice(0,-3));cand.push(w.slice(0,-3)+'e')}
+    if(w.length>3&&w.slice(-2)==='ed'){cand.push(w.slice(0,-2));cand.push(w.slice(0,-1))}
+    for(let i=0;i<cand.length;i++){if(DREAMS[cand[i]]&&matched.indexOf(cand[i])<0){matched.push(cand[i]);break}}
+  });
+  return matched;
+}
+function computeDream(name,birth,dateStr,game,systemN,dreamText){
+  const matched=dreamMatch(dreamText);
+  let dnums=[];
+  matched.forEach(k=>{DREAMS[k].forEach(n=>{if(dnums.indexOf(n)<0)dnums.push(n)})});
+  if(!dnums.length){const h=hashStr(String(dreamText||'').toLowerCase().trim());dnums=[1+(h%49),1+((h>>>8)%49),1+((h>>>16)%49)]}
+  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+'|'+dateStr+'|'+game+'|dream|'+String(dreamText||'').toLowerCase().trim()));
+  const lp=lifePath(birth), nn=nameNumber(name), yr=+birth.slice(0,4);
+  const z=zodiac(yr); const animal=z[0], zlucky=z[1];
+  const into=(arr,max)=>arr.map(n=>((n-1)%max)+1);
+  let nums=[],specials=[],label='',combos='';
+  if(game==='lucky6'){const sysN=systemN||6;nums=pick(rand,sysN,49,[...into(dnums,49),lp,nn,...zlucky]);label=sysN>6?('Lucky Six System '+sysN+' (1–49)'):'Lucky Six (1–49)';combos=sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
+  else if(game==='powerball'){nums=pick(rand,5,69,[...into(dnums,69),lp,nn,...zlucky]);specials=pick(rand,1,26,into(dnums,26));label='Powerball'}
+  else if(game==='euro'){nums=pick(rand,5,50,[...into(dnums,50),lp,nn,...zlucky]);specials=pick(rand,2,12,into(dnums,12));label='EuroMillions'}
+  else{const digs=[];dnums.forEach(n=>{if(digs.length<4)digs.push(n%10)});if(digs.length<4)digs.push(lp%10);if(digs.length<4)digs.push(nn%10);while(digs.length<4)digs.push(Math.floor(rand()*10));nums=digs.slice(0,4);label='4D'}
+  const color=COLORS[Math.floor(rand()*COLORS.length)];
+  return {nums:nums,specials:specials,label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
+}
+/*CORE-END*/
+function $(id){return document.getElementById(id)}
+function formVals(){
+  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,game:$('game').value,systemN:parseInt($('system').value,10)||6};
+}
+function renderBalls(el,r,game){
+  el.innerHTML='';
+  r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
+  r.specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;el.appendChild(d)});
+}
+function colorHTML(c){return '<span class="sw" style="background:'+c[1]+'"></span> Today\'s lucky color: '+c[0]+' — '+c[2]}
+let lastResult=null;
+$('genBtn').addEventListener('click',function(){
+  const v=formVals();
+  if(!v.birth){alert('Please add your birthdate — your numbers are made from it.');return}
+  const r=computeSet(v.name,v.birth,sgtToday(),v.game,v.systemN);
+  renderBalls($('balls'),r,v.game);
+  $('luckyColor').innerHTML=colorHTML(r.color);
+  $('combos').textContent=r.combos;
+  $('resultFor').textContent=v.name+"'s "+r.label+' numbers for today';
+  $('why').innerHTML='<b>Why these numbers?</b> Your life-path number is <b>'+r.lp+'</b>, your name number is <b>'+r.nn+'</b>, and you were born in the Year of the <b>'+r.animal+'</b> (lucky: '+r.zlucky.join(', ')+'). We wove them together with today\'s date — a set that could only be yours. Fingers crossed! ✦';
+  $('result').classList.add('show');
+  lastResult={name:v.name,nums:r.nums,specials:r.specials,label:r.label};
   try{localStorage.setItem('dh_uses',(+localStorage.getItem('dh_uses')||0)+1)}catch(e){}
+  renderCalendar();
 });
-document.getElementById('shareBtn').addEventListener('click',function(){
+$('dreamBtn').addEventListener('click',function(){
+  const v=formVals();
+  const dream=$('dream').value.trim();
+  if(!v.birth){alert('Please add your birthdate above — your dream numbers are blended with your own.');return}
+  if(!dream){alert('Tell us a word or two from your dream first.');return}
+  const r=computeDream(v.name,v.birth,sgtToday(),v.game,v.systemN,dream);
+  $('dreamFor').textContent=v.name+"'s dream "+r.label+' numbers for today';
+  const chips=$('dreamChips');chips.innerHTML='';
+  if(r.matched.length){r.matched.forEach(k=>{const s=document.createElement('span');s.className='chip';s.textContent='✦ '+k;chips.appendChild(s)})}
+  else{const s=document.createElement('span');s.className='chip';s.textContent='✦ your own words';chips.appendChild(s)}
+  renderBalls($('dreamBalls'),r,v.game);
+  $('dreamColor').innerHTML=colorHTML(r.color);
+  $('dreamCombos').textContent=r.combos;
+  $('dreamWhy').innerHTML='<b>How your dream became numbers:</b> '+(r.matched.length?('folklore links <b>'+r.matched.join(', ')+'</b> to '+r.dreamNumbers.join(', ')+'. '):'no dictionary symbol matched, so we turned your words themselves into numbers. ')+'We blended those with your life-path <b>'+r.lp+'</b>, name number <b>'+r.nn+'</b> and Year of the <b>'+r.animal+'</b> luck ('+r.zlucky.join(', ')+'). Dream numbers are folklore fun — draws are random. ✦';
+  $('dreamResult').classList.add('show');
+});
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let calY=null,calM=null,calSel=null;
+function pad2(n){return String(n).padStart(2,'0')}
+function renderCalendar(){
+  const v=formVals();
+  if(!v.birth)return;
+  const t=sgtToday();
+  if(calY===null){calY=+t.slice(0,4);calM=+t.slice(5,7)}
+  $('calPrompt').style.display='none';$('calWrap').style.display='';
+  $('calTitle').textContent=MONTHS[calM-1]+' '+calY;
+  const lp=lifePath(v.birth);const zl=zodiac(+v.birth.slice(0,4))[1];
+  const first=new Date(Date.UTC(calY,calM-1,1));
+  const offset=(first.getUTCDay()+6)%7;
+  const days=new Date(Date.UTC(calY,calM,0)).getUTCDate();
+  const grid=$('calGrid');grid.innerHTML='';
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>{const s=document.createElement('div');s.className='cal-dow';s.textContent=d;grid.appendChild(s)});
+  for(let i=0;i<offset;i++){const s=document.createElement('div');s.className='cal-day empty';grid.appendChild(s)}
+  for(let d=1;d<=days;d++){
+    const ds=calY+'-'+pad2(calM)+'-'+pad2(d);
+    const pd=personalDay(v.birth,ds);
+    const b=document.createElement('button');b.type='button';b.className='cal-day';b.textContent=d;
+    if(pd===lp||pd===8||pd===9)b.classList.add('power');
+    if(zl.indexOf(pd)>=0)b.classList.add('zodiac');
+    if(ds===t)b.classList.add('today');
+    if(ds===calSel)b.classList.add('sel');
+    b.setAttribute('aria-label',ds+' personal day '+pd);
+    b.addEventListener('click',function(){calSel=ds;renderCalendar();showCalDay(ds)});
+    grid.appendChild(b);
+  }
+}
+function showCalDay(ds){
+  const v=formVals();if(!v.birth)return;
+  const r=computeSet(v.name,v.birth,ds,v.game,v.systemN);
+  const pd=personalDay(v.birth,ds);
+  const isPower=(pd===r.lp||pd===8||pd===9), isZod=r.zlucky.indexOf(pd)>=0;
+  const nice=new Date(Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10))).toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  let tags='<span class="tag">Personal day '+pd+'</span>';
+  if(isPower)tags+='<span class="tag gold">✦ Power day</span>';
+  if(isZod)tags+='<span class="tag">Year of the '+r.animal+' favourable</span>';
+  $('calDetail').innerHTML='<div class="for" style="font-weight:700;color:var(--plum)">'+v.name+' — '+nice+'</div><div class="cal-tags">'+tags+'</div><div class="balls" id="calBalls"></div><div class="luckycolor">'+colorHTML(r.color)+'</div>'+(r.combos?'<div class="combos">'+r.combos+'</div>':'')+'<p class="tiny">'+r.label+' · These are the exact numbers the generator gives for that day.</p>';
+  renderBalls($('calBalls'),r,v.game);
+}
+$('calBtn').addEventListener('click',function(){
+  const v=formVals();
+  if(!v.birth){alert('Please add your name and birthdate above first — your calendar is made from them.');return}
+  calSel=sgtToday();renderCalendar();showCalDay(calSel);
+});
+$('calPrev').addEventListener('click',function(){calM--;if(calM<1){calM=12;calY--}renderCalendar()});
+$('calNext').addEventListener('click',function(){calM++;if(calM>12){calM=1;calY++}renderCalendar()});
+$('birth').addEventListener('change',function(){if(this.value){calSel=sgtToday();renderCalendar();showCalDay(calSel)}});
+$('game').addEventListener('change',function(){$('systemWrap').style.display=this.value==='lucky6'?'':'none';if(calSel)showCalDay(calSel)});
+$('system').addEventListener('change',function(){if(calSel)showCalDay(calSel)});
+$('shareBtn').addEventListener('click',function(){
   if(!lastResult)return;
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   x.fillStyle='#2B1B3D';x.fillRect(0,0,1080,1350);
@@ -254,22 +475,48 @@ document.getElementById('shareBtn').addEventListener('click',function(){
   x.font='24px sans-serif';x.fillText('For entertainment only. Numbers are random. Play responsibly. 18+.',540,1240);
   const a=document.createElement('a');a.download='daily-huat-luck-card.png';a.href=c.toDataURL('image/png');a.click();
 });
-document.getElementById('payBtn').addEventListener('click',function(){
+$('payBtn').addEventListener('click',function(){
   try{localStorage.setItem('dh_premium_intent','1')}catch(e){}
-  document.getElementById('payNote').textContent='Thank you! ✦ Counted. Join the waitlist just below and we will email you first when Premium opens. Nothing charged.';
+  $('payNote').textContent='Thank you! ✦ Counted. Join the waitlist just below and we will email you first when Premium opens. Nothing charged.';
   this.textContent='Counted ✦ Thank you';
 });
-document.getElementById('waitForm').addEventListener('submit',function(e){
+$('waitForm').addEventListener('submit',function(e){
   e.preventDefault();
-  const em=document.getElementById('email').value.trim();if(!em)return;
+  const em=$('email').value.trim();if(!em)return;
   const btn=this.querySelector('button');btn.disabled=true;btn.textContent='Joining…';
   fetch('https://dailyhuat-waitlist.wowmoneybrief.workers.dev/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})})
     .then(r=>r.json()).then(d=>{
-      if(d&&d.ok){document.getElementById('okMsg').classList.add('show');btn.textContent='Joined ✦';}
+      if(d&&d.ok){$('okMsg').classList.add('show');btn.textContent='Joined ✦';}
       else{btn.disabled=false;btn.textContent='Join the waitlist';alert('Please check that email address and try again.');}
     }).catch(()=>{btn.disabled=false;btn.textContent='Join the waitlist';alert('Something went wrong — please try again in a moment.');});
 });
-document.getElementById('game').addEventListener('change',function(){document.getElementById('systemWrap').style.display=this.value==='lucky6'?'':'none'});
+let deferredInstall=null;
+function installDismissed(){try{return localStorage.getItem('dh_install_dismissed')==='1'}catch(e){return false}}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredInstall=e;
+  if(!installDismissed()&&!isStandalone())$('installCard').classList.add('show');
+});
+$('installBtn').addEventListener('click',function(){
+  if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(function(){deferredInstall=null;$('installCard').classList.remove('show')})}
+});
+$('installDismiss').addEventListener('click',function(){
+  try{localStorage.setItem('dh_install_dismissed','1')}catch(e){}
+  $('installCard').classList.remove('show');
+});
+window.addEventListener('appinstalled',function(){$('installCard').classList.remove('show')});
+(function(){
+  const ua=window.navigator.userAgent||'';
+  const iOS=/iPhone|iPad|iPod/.test(ua)&&!window.MSStream;
+  if(iOS&&!isStandalone()&&!installDismissed()){
+    $('installText').textContent='On iPhone or iPad: tap the Share button, then "Add to Home Screen" — Daily Huat becomes an app icon for your morning ritual.';
+    $('installBtn').style.display='none';
+    $('installCard').classList.add('show');
+  }
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 <script data-goatcounter="https://dailyhuat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
