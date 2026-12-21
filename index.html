@@ -51,6 +51,7 @@ input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber
 .balls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 6px}
 .ball{width:52px;height:52px;border-radius:50%;background:var(--cream);border:3px solid var(--amber);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:var(--plum)}
 .ball.special{background:var(--red);border-color:var(--red);color:#fff}
+.special-note{width:100%;text-align:center;font-weight:700;color:var(--red);margin-top:6px;font-size:15px}
 .ball.fourd{width:44px;height:52px;border-radius:12px}
 .why{background:#FFF6E9;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;margin-top:16px;text-align:left;font-size:15px}
 .why b{color:var(--red)}
@@ -316,12 +317,12 @@ function computeSet(name,birth,dateStr,game,systemN){
   const anchors=[lp,nn,...zlucky];
   let nums=[],specials=[],label='',combos='';
   if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const sysN=systemN||6;nums=pick(rand,sysN,pool,anchors);label=sysN>6?('Lotto 6/'+pool+' · Lucky '+sysN+' (1–'+pool+')'):('Lotto 6/'+pool+' (1–'+pool+')');combos=sysN>6?('Lucky '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
-  else if(game==='mega'){nums=pick(rand,5,70,anchors);special=pick(rand,1,25,[])[0];specialLabel='Mega Ball';label='Mega Millions (5/70 + Mega Ball 1/25)'}
+  else if(game==='mega'){nums=pick(rand,5,70,anchors);specials=pick(rand,1,25,[]);label='Mega Millions (5/70 + Mega Ball 1/25)'}
   else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
   else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
   const color=COLORS[Math.floor(rand()*COLORS.length)];
-  return {nums:nums,specials:specials,label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
+  return {nums:nums,specials:specials,specialName:(game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
 }
 function digitSum(s){return String(s).replace(/\D/g,'').split('').reduce((a,c)=>a+ +c,0)}
 function personalDay(birth,dateStr){
@@ -369,12 +370,12 @@ function computeDream(name,birth,dateStr,game,systemN,dreamText){
   const into=(arr,max)=>arr.map(n=>((n-1)%max)+1);
   let nums=[],specials=[],label='',combos='';
   if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const sysN=systemN||6;nums=pick(rand,sysN,pool,[...into(dnums,pool),lp,nn,...zlucky]);label=sysN>6?('Lotto 6/'+pool+' · Lucky '+sysN+' (1–'+pool+')'):('Lotto 6/'+pool+' (1–'+pool+')');combos=sysN>6?('Lucky '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
-  else if(game==='mega'){nums=pick(rand,5,70,[...into(dnums,70),lp,nn,...zlucky]);special=pick(rand,1,25,[])[0];specialLabel='Mega Ball';label='Mega Millions (5/70 + Mega Ball 1/25)'}
+  else if(game==='mega'){nums=pick(rand,5,70,[...into(dnums,70),lp,nn,...zlucky]);specials=pick(rand,1,25,[]);label='Mega Millions (5/70 + Mega Ball 1/25)'}
   else if(game==='powerball'){nums=pick(rand,5,69,[...into(dnums,69),lp,nn,...zlucky]);specials=pick(rand,1,26,into(dnums,26));label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,[...into(dnums,50),lp,nn,...zlucky]);specials=pick(rand,2,12,into(dnums,12));label='EuroMillions'}
   else{const digs=[];dnums.forEach(n=>{if(digs.length<4)digs.push(n%10)});if(digs.length<4)digs.push(lp%10);if(digs.length<4)digs.push(nn%10);while(digs.length<4)digs.push(Math.floor(rand()*10));nums=digs.slice(0,4);label='4D'}
   const color=COLORS[Math.floor(rand()*COLORS.length)];
-  return {nums:nums,specials:specials,label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
+  return {nums:nums,specials:specials,specialName:(game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
 }
 /*CORE-END*/
 function $(id){return document.getElementById(id)}
@@ -384,7 +385,7 @@ function formVals(){
 function renderBalls(el,r,game){
   el.innerHTML='';
   r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
-  r.specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;el.appendChild(d)});
+  r.specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;el.appendChild(d)});if(r.specials.length&&r.specialName){const c=document.createElement('div');c.className='special-note';c.textContent=r.specialName+': '+r.specials.join(' · ');el.appendChild(c)}
 }
 function colorHTML(c){return '<span class="sw" style="background:'+c[1]+'"></span> Today\'s lucky color: '+c[0]+' — '+c[2]}
 let lastResult=null;
