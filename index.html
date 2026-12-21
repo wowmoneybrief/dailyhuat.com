@@ -165,15 +165,16 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <div id="systemWrap">
       <label for="system">Entry type</label>
       <select id="system">
-        <option value="6">Lucky 6 — 6 numbers (1 combination)</option>
-        <option value="7">Lucky 7 — 7 numbers (7 combinations)</option>
-        <option value="8">Lucky 8 — 8 numbers (28 combinations)</option>
-        <option value="9">Lucky 9 — 9 numbers (84 combinations)</option>
-        <option value="10">Lucky 10 — 10 numbers (210 combinations)</option>
-        <option value="11">Lucky 11 — 11 numbers (462 combinations)</option>
-        <option value="12">Lucky 12 — 12 numbers (924 combinations)</option>
+        <option value="6">System 6 — choose 6 numbers (1 combination)</option>
+        <option value="roll">System Roll — choose 5 + R (44 combinations)</option>
+        <option value="7">System 7 — choose 7 numbers (7 combinations)</option>
+        <option value="8">System 8 — choose 8 numbers (28 combinations)</option>
+        <option value="9">System 9 — choose 9 numbers (84 combinations)</option>
+        <option value="10">System 10 — choose 10 numbers (210 combinations)</option>
+        <option value="11">System 11 — choose 11 numbers (462 combinations)</option>
+        <option value="12">System 12 — choose 12 numbers (924 combinations)</option>
       </select>
-      <p class="tiny">Lucky 7 to Lucky 12 cover every 6-number combination inside your chosen numbers — more combinations, more chances, higher ticket cost.</p>
+      <p class="tiny">System Roll: choose 5 numbers + R (R covers every possible 6th number). System 7 to System 12: choose 7–12 numbers and cover every 6-number combination inside them — more combinations, more chances, higher ticket cost.</p>
     </div>
     <button class="gen-btn" id="genBtn" type="button">Make my numbers ✦</button>
     <div class="result" id="result">
@@ -316,13 +317,16 @@ function computeSet(name,birth,dateStr,game,systemN){
   const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const anchors=[lp,nn,...zlucky];
   let nums=[],specials=[],label='',combos='';
-  if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const sysN=systemN||6;nums=pick(rand,sysN,pool,anchors);label=sysN>6?('Lotto 6/'+pool+' · Lucky '+sysN+' (1–'+pool+')'):('Lotto 6/'+pool+' (1–'+pool+')');combos=sysN>6?('Lucky '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
+  if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const stake49=c=>pool===49?(' Indicative ticket cost: S$'+c+' per draw (S$1 per combination).'):(' Ticket cost: '+c+' × your local price per combination.');
+    if(systemN==='roll'){nums=pick(rand,5,pool,anchors);specials=['R'];label='Lotto 6/'+pool+' · System Roll (choose 5 + R from '+pool+')';combos='System Roll covers '+(pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+stake49(pool-5)}
+    else{const sysN=systemN||6;nums=pick(rand,sysN,pool,anchors);label=sysN>6?('Lotto 6/'+pool+' · System '+sysN+' (choose '+sysN+' from '+pool+')'):('Lotto 6/'+pool+' · System 6 (choose 6 from '+pool+')');combos=(sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):('1 combination.'))+stake49(sysN>6?SYS_COMBOS[sysN]:1)}
+    if(pool===49)combos+=' Draws also pick 1 Additional Number — it affects prize groups only, not your entry.'}
   else if(game==='mega'){nums=pick(rand,5,70,anchors);specials=pick(rand,1,25,[]);label='Mega Millions (5/70 + Mega Ball 1/25)'}
   else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
   else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
   const color=COLORS[Math.floor(rand()*COLORS.length)];
-  return {nums:nums,specials:specials,specialName:(game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
+  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = rolling number (every remaining number)':game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
 }
 function digitSum(s){return String(s).replace(/\D/g,'').split('').reduce((a,c)=>a+ +c,0)}
 function personalDay(birth,dateStr){
@@ -369,18 +373,21 @@ function computeDream(name,birth,dateStr,game,systemN,dreamText){
   const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const into=(arr,max)=>arr.map(n=>((n-1)%max)+1);
   let nums=[],specials=[],label='',combos='';
-  if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const sysN=systemN||6;nums=pick(rand,sysN,pool,[...into(dnums,pool),lp,nn,...zlucky]);label=sysN>6?('Lotto 6/'+pool+' · Lucky '+sysN+' (1–'+pool+')'):('Lotto 6/'+pool+' (1–'+pool+')');combos=sysN>6?('Lucky '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
+  if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const stake49=c=>pool===49?(' Indicative ticket cost: S$'+c+' per draw (S$1 per combination).'):(' Ticket cost: '+c+' × your local price per combination.');
+    if(systemN==='roll'){nums=pick(rand,5,pool,[...into(dnums,pool),lp,nn,...zlucky]);specials=['R'];label='Lotto 6/'+pool+' · System Roll (choose 5 + R from '+pool+')';combos='System Roll covers '+(pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+stake49(pool-5)}
+    else{const sysN=systemN||6;nums=pick(rand,sysN,pool,[...into(dnums,pool),lp,nn,...zlucky]);label=sysN>6?('Lotto 6/'+pool+' · System '+sysN+' (choose '+sysN+' from '+pool+')'):('Lotto 6/'+pool+' · System 6 (choose 6 from '+pool+')');combos=(sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):('1 combination.'))+stake49(sysN>6?SYS_COMBOS[sysN]:1)}
+    if(pool===49)combos+=' Draws also pick 1 Additional Number — it affects prize groups only, not your entry.'}
   else if(game==='mega'){nums=pick(rand,5,70,[...into(dnums,70),lp,nn,...zlucky]);specials=pick(rand,1,25,[]);label='Mega Millions (5/70 + Mega Ball 1/25)'}
   else if(game==='powerball'){nums=pick(rand,5,69,[...into(dnums,69),lp,nn,...zlucky]);specials=pick(rand,1,26,into(dnums,26));label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,[...into(dnums,50),lp,nn,...zlucky]);specials=pick(rand,2,12,into(dnums,12));label='EuroMillions'}
   else{const digs=[];dnums.forEach(n=>{if(digs.length<4)digs.push(n%10)});if(digs.length<4)digs.push(lp%10);if(digs.length<4)digs.push(nn%10);while(digs.length<4)digs.push(Math.floor(rand()*10));nums=digs.slice(0,4);label='4D'}
   const color=COLORS[Math.floor(rand()*COLORS.length)];
-  return {nums:nums,specials:specials,specialName:(game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
+  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = rolling number (every remaining number)':game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
 }
 /*CORE-END*/
 function $(id){return document.getElementById(id)}
 function formVals(){
-  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,game:$('game').value,systemN:parseInt($('system').value,10)||6};
+  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,game:$('game').value,systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
 }
 function renderBalls(el,r,game){
   el.innerHTML='';
