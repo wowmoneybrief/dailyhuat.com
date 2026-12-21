@@ -78,6 +78,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 .feel-grid figcaption{font-weight:700;color:var(--plum);margin-top:7px;font-size:15px}
 .feel-grid figcaption span{display:block;font-weight:400;color:#5A4666;font-size:13.5px}
 @media (max-width:560px){.feel-grid{grid-template-columns:1fr}}
+.luckycolor{display:flex;align-items:center;gap:.5rem;justify-content:center;margin:.6rem 0;font-weight:600}.luckycolor .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:inline-block}
 </style>
 </head>
 <body>
@@ -101,7 +102,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <input id="birth" type="date">
     <label for="game">Your game</label>
     <select id="game">
-      <option value="toto">Singapore Toto (6 from 49)</option>
+      <option value="lucky6">Lucky Six (6 from 49)</option>
       <option value="4d">4D (4 digits)</option>
       <option value="powerball">Powerball (5 + Powerball)</option>
       <option value="euro">EuroMillions (5 + 2 stars)</option>
@@ -110,6 +111,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <div class="result" id="result">
       <div class="for" id="resultFor"></div>
       <div class="balls" id="balls"></div>
+      <div class="luckycolor" id="luckyColor"></div>
       <div class="why" id="why"></div>
       <button class="share-btn" id="shareBtn" type="button">Save my luck card</button>
       <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
@@ -145,7 +147,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 
   <section class="card story">
     <h2><span class="star">✦</span> What is HUAT?</h2>
-    <p>In Hokkien, <i>huat</i> (發) is the sound of prosperity arriving — the word we shout at New Year, whisper over a Toto ticket, and wish for the people we love.</p>
+    <p>In Hokkien, <i>huat</i> (發) is the sound of prosperity arriving — the word we shout at New Year, whisper over a lottery ticket, and wish for the people we love.</p>
     <div class="huat-grid">
       <div><b>Hope</b>every day begins with a chance</div>
       <div><b>Universe</b>we move with cycles bigger than ourselves</div>
@@ -159,7 +161,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <h2><span class="star">✦</span> Good questions</h2>
     <details><summary>Do these numbers improve my chances?</summary><p>No — and we'll always say so plainly. Lottery draws are random; no numbers are luckier than others. Daily Huat is a feel-good ritual that makes <i>your</i> numbers personal, for fun.</p></details>
     <details><summary>How are my numbers made?</summary><p>We blend three traditions: your numerology life-path number (from your birthdate), your Chinese zodiac's lucky numbers, and your name number — then mix them with today's date so each morning brings a fresh set.</p></details>
-    <details><summary>Which games are supported?</summary><p>Singapore Toto and 4D, Powerball, and EuroMillions at launch — more countries as we grow.</p></details>
+    <details><summary>Which games are supported?</summary><p>Classic 6/49 and 4-digit formats, Powerball-style and EuroMillions-style draws at launch — more formats as we grow.</p></details>
     <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free. Premium (US$4.99/month, coming soon) adds dream numbers, your lucky calendar and extra games.</p></details>
   </section>
 
@@ -205,10 +207,15 @@ document.getElementById('genBtn').addEventListener('click',function(){
   const anchors=[lp,nn,...zlucky];
   const ballsEl=document.getElementById('balls');ballsEl.innerHTML='';
   let nums=[],specials=[],label='';
-  if(game==='toto'){nums=pick(rand,6,49,anchors);label='Singapore Toto'}
+  if(game==='lucky6'){nums=pick(rand,6,49,anchors);label='Lucky Six 6/49'}
   else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
   else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
+  
+  const COLORS=[['Huat Red','#B91C2E','for courage and celebration'],['Prosperity Gold','#E8B54D','for wealth that grows'],['Jade Green','#2E9E6B','for harmony and health'],['Royal Purple','#6D28D9','for wisdom and calm'],['Sky Blue','#3B82F6','for clear luck and flow'],['Coral Glow','#FF7A59','for warmth and good people'],['Turquoise','#14B8A6','for fresh starts'],['Sunrise Amber','#F7B32B','for energy and new chances'],['Lucky Pink','#EC4899','for love and kindness'],['Deep Plum','#5B2A86','for focus and fortune']];
+  const lc=COLORS[Math.floor(rand()*COLORS.length)];
+  document.getElementById('luckyColor').innerHTML='<span class="sw" style="background:'+lc[1]+'"></span> Today\'s lucky color: '+lc[0]+' — '+lc[2];
+
   nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;ballsEl.appendChild(d)});
   specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;ballsEl.appendChild(d)});
   document.getElementById('resultFor').textContent=name+"'s "+label+' numbers for today';
