@@ -314,7 +314,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <details><summary>Do these numbers improve my chances?</summary><p>No — and we'll always say so plainly. Lottery draws are random; no numbers are luckier than others. Daily Huat is a feel-good ritual that makes <i>your</i> numbers personal, for fun.</p></details>
     <details><summary>How are my numbers made?</summary><p>We blend three traditions: your life-path number (one number worked out from your birthdate), your Chinese zodiac sign's lucky numbers, and your name number (from the letters of your name) — then mix them with today's date so each morning brings a fresh set.</p></details>
     <details><summary>What do I do with my numbers?</summary><p>Tap “Copy my numbers” and use them on your ticket, save the picture to share with family, or just enjoy the morning ritual. Daily Huat doesn't sell tickets — it only makes your numbers personal.</p></details>
-    <details><summary>What do System 7–12 and “R” mean?</summary><p>System 6 is one set of 6 numbers. System 7–12 let you choose 7–12 numbers; every set of 6 inside them is one combination (System 7 = 7 combinations, System 12 = 924). System Roll gives you 5 numbers + R — R stands for every other number, so you cover one combination for each possible 6th number. After generating, tap “See your combinations” to view every set.</p></details>
+    <details><summary>What do System entries and “R” mean?</summary><p>System 6 is one set of 6 numbers. System 7–12 let you choose 7–12 numbers; every set of 6 inside them is one combination (System 7 = 7 combinations, System 12 = 924). Some games allow even more (Japan's Loto 7 goes to System 17). System Roll gives you 5 numbers + R — R stands for every other number, so you cover one combination for each possible 6th number. After generating, tap “See your combinations” to view every set.</p></details>
     <details><summary>Which games are supported?</summary><p>Pick your country (and your state in the USA) and we'll show your local games — from TOTO and 4D to Powerball, EuroMillions, Oz Lotto and more. “Other / Global” lists every format we support.</p></details>
     <details><summary>Are you affiliated with the lottery operators?</summary><p>No. Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p></details>
     <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery and extra games.</p></details>
@@ -360,7 +360,7 @@ const GAMES={
   lotto36:{pick:6,pool:36,specials:[],system:true,short:'Lotto 6/36'},
   lotto40:{pick:6,pool:40,specials:[],system:true,short:'Lotto 6/40'},
   lotto42:{pick:6,pool:42,specials:[],system:true,short:'Lotto 6/42'},
-  lotto43:{pick:6,pool:43,specials:[],system:true,short:'Lotto 6/43'},
+  lotto43:{pick:6,pool:43,specials:[],system:true,sysMax:14,short:'Lotto 6/43'},
   lotto44:{pick:6,pool:44,specials:[],system:true,short:'Lotto 6/44'},
   lotto45:{pick:6,pool:45,specials:[],system:true,short:'Lotto 6/45'},
   lotto46:{pick:6,pool:46,specials:[],system:true,short:'Lotto 6/46'},
@@ -371,7 +371,7 @@ const GAMES={
   lotto55:{pick:6,pool:55,specials:[],system:true,short:'Lotto 6/55'},
   lotto58:{pick:6,pool:58,specials:[],system:true,short:'Lotto 6/58'},
   lotto59:{pick:6,pool:59,specials:[],system:true,short:'Lotto 6/59'},
-  lotto7_37:{pick:7,pool:37,specials:[],system:true,short:'Lotto 7/37'},
+  lotto7_37:{pick:7,pool:37,specials:[],system:true,sysMax:17,short:'Lotto 7/37'},
   lotto7_47:{pick:7,pool:47,specials:[],system:true,short:'Lotto 7/47'},
   lotto7_50:{pick:7,pool:50,specials:[],system:true,short:'Lotto 7/50'},
   doublecolour:{pick:6,pool:33,specials:[{count:1,pool:16,name:'Blue Ball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Double Colour Ball',fmt:'6/33 + 1/16'},
@@ -442,7 +442,7 @@ function entryPlan(g,systemN){
   if(systemN==='roll'&&g.pick===6&&!g.specials.length)return {count:5,roll:true,combos:g.pool-5};
   let n=parseInt(systemN,10);
   if(!n||n<g.pick)n=g.pick;
-  if(n>12)n=12;
+  const maxN=g.sysMax||12;if(n>maxN)n=maxN;
   return {count:n,roll:false,combos:nCr(n,g.pick)};
 }
 function costLine(opts,game,c){
@@ -622,10 +622,11 @@ function buildCombosUI(container,r,game){
     head.textContent='Your '+combos.length+' combinations — each line is one set of '+combos[0].length+' numbers';
     body.appendChild(head);
     const box=document.createElement('div');box.className='combo-box';
-    let html='';
-    combos.forEach(function(c,i){html+='<div class="combo-line">'+(i+1)+'. '+c.join(', ')+'</div>'});
-    box.innerHTML=html;
+    const CAP=600;let shown=Math.min(combos.length,CAP);
+    function renderLines(){let html='';for(let i=0;i<shown;i++)html+='<div class="combo-line">'+(i+1)+'. '+combos[i].join(', ')+'</div>';box.innerHTML=html}
+    renderLines();
     body.appendChild(box);
+    if(combos.length>CAP){const more=document.createElement('button');more.type='button';more.className='copy-btn';more.textContent='Show more ('+(combos.length-shown)+' remaining)';more.addEventListener('click',function(){shown=Math.min(combos.length,shown+2000);renderLines();if(shown>=combos.length)more.remove();else more.textContent='Show more ('+(combos.length-shown)+' remaining)'});body.appendChild(more)}
     const btn=document.createElement('button');btn.type='button';btn.className='copy-btn combo-copy';btn.textContent='Copy all combinations';
     btn.addEventListener('click',function(){copyText(combosCopyText(combos),btn)});
     body.appendChild(btn);
@@ -765,12 +766,12 @@ function syncEntryOptions(){
   function addOpt(val,text){const o=document.createElement('option');o.value=val;o.textContent=text;sel.appendChild(o)}
   addOpt(String(g.pick),'System '+g.pick+' — choose '+g.pick+' numbers (1 combination)');
   if(g.pick===6&&!g.specials.length)addOpt('roll','System Roll — choose 5 + R ('+(g.pool-5)+' combinations)');
-  for(let n=g.pick+1;n<=12;n++)addOpt(String(n),'System '+n+' — choose '+n+' numbers ('+nCr(n,g.pick)+' combinations)');
+  for(let n=g.pick+1;n<=(g.sysMax||12);n++)addOpt(String(n),'System '+n+' — choose '+n+' numbers ('+nCr(n,g.pick)+' combinations)');
   let ok=false;
   for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===prev){sel.selectedIndex=i;ok=true;break}}
   if(!ok)sel.selectedIndex=0;
   const help=$('systemHelp');
-  if(g.pick===7)help.innerHTML='<b>System 7</b> = one set of 7 numbers. <b>System 8–12</b> = choose 8–12 numbers; every set of 7 inside them counts as one combination. More combinations = more chances, higher ticket cost. New here? System 7 is the simple start.';
+  if(g.pick===7)help.innerHTML='<b>System 7</b> = one set of 7 numbers. <b>System 8–'+(g.sysMax||12)+'</b> = choose 8–'+(g.sysMax||12)+' numbers; every set of 7 inside them counts as one combination. More combinations = more chances, higher ticket cost. New here? System 7 is the simple start.';
   else if(g.specials.length)help.innerHTML='<b>System 6</b> = one set of 6 red numbers + your blue ball. <b>System 7–12</b> = choose 7–12 red numbers; every set of 6 inside them counts as one combination (same blue ball). More combinations = more chances, higher ticket cost.';
   else help.innerHTML='<b>System 6</b> = one set of 6 numbers. <b>System Roll</b> = 5 numbers + R, where R covers every possible 6th number. <b>System 7–12</b> = choose 7–12 numbers; every set of 6 inside them counts as one combination. More combinations = more chances, higher ticket cost. New here? System 6 is the simple start.';
 }
