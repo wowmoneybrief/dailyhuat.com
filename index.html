@@ -25,25 +25,27 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
 .preview-bar{background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px;letter-spacing:.02em}
-header{background:linear-gradient(160deg,var(--plum) 55%,#4A1E3A 100%);color:var(--cream);text-align:center;padding:34px 18px 40px;position:relative;overflow:hidden}
+header{background:linear-gradient(160deg,var(--plum) 55%,#4A1E3A 100%);color:var(--cream);text-align:center;padding:22px 18px 26px;position:relative;overflow:hidden}
 header::after{content:"✦ ✦ ✦";position:absolute;top:14px;right:18px;color:var(--gold);opacity:.55;font-size:14px;letter-spacing:6px}
-.logo{width:260px;max-width:74vw;height:auto;background:#fff;border-radius:16px;padding:10px 14px}
+.logo{width:215px;max-width:70vw;height:auto;background:#fff;border-radius:16px;padding:8px 12px}
+.mascot{width:330px;max-width:86vw;height:auto;margin-top:12px;border-radius:18px}
+@media (max-width:430px){.mascot{width:175px}header{padding:14px 14px 18px}.huat-strip{margin-top:14px}.cta{margin-top:12px;padding:12px 24px}.logo{width:185px}.sub{font-size:15px;margin-top:8px}}
 .tagline{font-size:clamp(22px,5.4vw,34px);font-weight:800;margin-top:14px;line-height:1.25}
 .sub{margin-top:10px;font-size:16px;color:#F3E3C8;max-width:560px;margin-left:auto;margin-right:auto}
-.cta{display:inline-block;margin-top:20px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:14px 28px;border-radius:999px;text-decoration:none;border:none;cursor:pointer}
+.cta{display:inline-block;margin-top:16px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:14px 28px;border-radius:999px;text-decoration:none;border:none;cursor:pointer}
 .cta:hover{background:var(--gold)}
-.huat-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.huat-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .huat-strip span{border:1.5px solid var(--gold);color:var(--cream);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .huat-strip b{color:var(--amber)}
-main{max-width:760px;margin:0 auto;padding:26px 16px 10px}
-.card{background:#fff;border:2px solid #F0DFC4;border-radius:20px;padding:24px 20px;margin-bottom:22px;box-shadow:0 4px 18px rgba(43,27,61,.07)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 10px}
+.card{background:#fff;border:2px solid #F0DFC4;border-radius:20px;padding:20px 18px;margin-bottom:20px;box-shadow:0 4px 18px rgba(43,27,61,.07)}
 h2{font-size:22px;margin-bottom:8px;color:var(--plum)}
 h2 .star{color:var(--red)}
-p.lead{color:#5A4666;margin-bottom:16px}
-label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--plum)}
-input,select{width:100%;padding:13px 14px;font-size:16px;border:2px solid #E4CFA8;border-radius:12px;background:#FFFCF5;color:var(--ink)}
+p.lead{color:#5A4666;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;margin:11px 0 5px;color:var(--plum)}
+input,select{width:100%;padding:11px 14px;font-size:16px;border:2px solid #E4CFA8;border-radius:12px;background:#FFFCF5;color:var(--ink)}
 input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber)}
-.gen-btn{width:100%;margin-top:20px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:15px;border:none;border-radius:999px;cursor:pointer}
+.gen-btn{width:100%;margin-top:16px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:15px;border:none;border-radius:999px;cursor:pointer}
 .gen-btn:hover{background:#9E1626}
 .result{display:none;margin-top:22px;text-align:center}
 .result.show{display:block}
@@ -56,7 +58,30 @@ input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber
 .why{background:#FFF6E9;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;margin-top:16px;text-align:left;font-size:15px}
 .why b{color:var(--red)}
 .share-btn{margin-top:16px;background:var(--plum);color:var(--cream);font-weight:700;font-size:15px;padding:12px 22px;border:none;border-radius:999px;cursor:pointer}
-.tiny{font-size:12.5px;color:#7A6488;margin-top:10px}
+.tiny{font-size:13px;color:#5F4A6E;margin-top:10px}
+.help{font-size:13.5px;color:#5F4A6E;margin-top:6px}
+.err{display:none;color:var(--red);font-weight:700;font-size:14.5px;margin-top:10px}
+.err.show{display:block}
+.steps{display:flex;gap:8px;margin:12px 0 2px}
+.step{flex:1;background:#FFF6E9;border:1.5px solid #F0DFC4;border-radius:12px;padding:8px 6px;text-align:center;font-size:13px;font-weight:600;color:var(--plum);line-height:1.35}
+.step b{display:block;color:var(--red);font-size:16px;margin-bottom:2px}
+.use-line{margin-top:14px;font-size:15.5px;font-weight:600;color:var(--plum)}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.copy-btn{background:var(--amber);color:var(--plum);font-weight:800;font-size:15px;padding:12px 22px;border:none;border-radius:999px;cursor:pointer}
+.copy-btn:hover{background:var(--gold)}
+.result-actions .share-btn{margin-top:0}
+.color-why{display:block;font-size:13.5px;color:#5F4A6E;font-weight:400;margin-top:2px}
+.combos-details{margin-top:16px;text-align:left;border:1.5px solid #F0DFC4;border-radius:14px;background:#FFFCF5;padding:12px 14px}
+.combos-details summary{font-weight:800;color:var(--plum);cursor:pointer;font-size:15.5px;padding:4px 0}
+.combo-head{font-weight:700;color:var(--plum);margin-top:10px;font-size:14.5px}
+.combo-box{max-height:264px;overflow:auto;border:1.5px solid #F0DFC4;border-radius:12px;padding:8px 14px;background:#fff;margin-top:8px}
+.combo-line{font-size:15px;padding:4px 0;border-bottom:1px solid #F6ECD9;color:var(--ink)}
+.combo-line:last-child{border-bottom:none}
+.combo-copy{margin-top:10px}
+.also-try{text-align:center;margin-top:16px;font-size:14.5px;color:#5F4A6E}
+.also-try a{color:var(--red);font-weight:700}
+.card[id]{scroll-margin-top:10px}
+.result{scroll-margin-top:10px}
 .premium{background:linear-gradient(150deg,var(--plum),var(--plum2));color:var(--cream);border:none}
 .premium h2{color:var(--cream)}
 .premium .price{font-size:30px;font-weight:800;color:var(--amber)}
@@ -94,7 +119,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 .chip{background:#FFF6E9;border:1.5px solid var(--gold);color:var(--plum);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700}
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
 .cal-head b{font-size:18px;color:var(--plum)}
-.cal-nav{background:var(--cream);border:2px solid #E4CFA8;color:var(--plum);font-weight:800;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.cal-nav{background:var(--cream);border:2px solid #E4CFA8;color:var(--plum);font-weight:800;border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-dow{text-align:center;font-size:12px;font-weight:800;color:#7A6488;padding:2px 0}
 .cal-day{position:relative;aspect-ratio:1;border:2px solid #F0DFC4;background:#FFFCF5;border-radius:12px;font-size:16px;font-weight:700;color:var(--plum);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -125,7 +150,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 
 <header>
   <img class="logo" src="assets/lockup.jpg" alt="Daily Huat — Every Day Is a Chance to HUAT!">
-  <img src="assets/mascot-hero.jpg" alt="Cai Shen, the God of Wealth, laughing with a gold ingot" style="width:340px;max-width:86vw;height:auto;margin-top:16px;border-radius:18px">
+  <img class="mascot" src="assets/mascot-hero.jpg" alt="Cai Shen, the God of Wealth, laughing with a gold ingot">
   <p class="sub">Your lucky numbers, made personal — from your birthdate, your zodiac and your name. A small morning ritual, just for fun.</p>
   <a class="cta" href="#generator">Get today's numbers ✦</a>
   <div class="huat-strip">
@@ -133,6 +158,55 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
   </div>
 </header>
 <main>
+  <section class="card" id="generator">
+    <h2><span class="star">✦</span> Today's numbers, made for you</h2>
+    <p class="lead">Answer 3 quick things and we'll make today's numbers from your birthdate, your zodiac sign and your name.</p>
+    <div class="steps">
+      <div class="step"><b>1</b>Your name &amp; birthday</div>
+      <div class="step"><b>2</b>Country &amp; game</div>
+      <div class="step"><b>3</b>Get today's numbers</div>
+    </div>
+    <label for="name">Your name (or a nickname)</label>
+    <input id="name" type="text" placeholder="e.g. Mei Ling" autocomplete="name">
+    <p class="help">A nickname is fine — the letters of your name become one of your numbers.</p>
+    <label for="birth">Your birthdate</label>
+    <input id="birth" type="date">
+    <p class="help">Only used to make your numbers — nothing you type here is stored or sent anywhere.</p>
+    <p class="err" id="formErr" role="alert"></p>
+    <label for="country">Your country</label>
+    <select id="country"></select>
+    <p class="help">Pick your country — we'll show your local games.</p>
+    <div id="stateWrap" style="display:none">
+      <label for="state">Your state</label>
+      <select id="state"></select>
+      <p class="help">Pick your state — we'll show your local games too.</p>
+    </div>
+    <label for="game">Your game</label>
+    <select id="game"></select>
+    <p class="help">Not sure? The first game listed is your country's most popular — start there.</p>
+    <div id="systemWrap">
+      <label for="system">How many numbers?</label>
+      <select id="system"></select>
+      <p class="help" id="systemHelp"></p>
+    </div>
+    <button class="gen-btn" id="genBtn" type="button">Make my numbers ✦</button>
+    <div class="result" id="result">
+      <div class="for" id="resultFor"></div>
+      <div class="balls" id="balls"></div>
+      <div class="luckycolor" id="luckyColor"></div>
+      <div class="combos" id="combos"></div>
+      <p class="use-line">Use these numbers on your ticket — or just enjoy today's ritual.</p>
+      <div class="result-actions">
+        <button class="copy-btn" id="copyBtn" type="button">Copy my numbers</button>
+        <button class="share-btn" id="shareBtn" type="button">Save as a picture</button>
+      </div>
+      <div id="combosWrap"></div>
+      <div class="why" id="why"></div>
+      <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
+    </div>
+    <p class="also-try">Also try: <a href="#dreamSection">Dream numbers ↓</a> · <a href="#calendarSection">Your lucky calendar ↓</a></p>
+  </section>
+
   <section class="card install-card" id="installCard">
     <h2><span style="color:var(--amber)">✦</span> Keep Daily Huat on your home screen</h2>
     <p id="installText">Install the app for your morning ritual — your numbers, one tap away, even offline.</p>
@@ -141,59 +215,13 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <button class="install-dismiss" id="installDismiss" type="button">Not now</button>
     </div>
   </section>
-  <section class="card" id="generator">
-    <h2><span class="star">✦</span> Today's numbers, made for you</h2>
-    <p class="lead">Tell us a little about you, and we'll blend your life-path number, your zodiac energy and your name number into today's set.</p>
-    <label for="name">Your name (or a nickname)</label>
-    <input id="name" type="text" placeholder="e.g. Mei Ling" autocomplete="name">
-    <label for="birth">Your birthdate</label>
-    <input id="birth" type="date">
-    <label for="game">Your game</label>
-    <select id="game">
-      <option value="lucky6">Lotto 6/49 — 6 numbers from 1 to 49</option>
-      <option value="lotto36">Lotto 6/36 — 6 numbers from 1 to 36</option>
-      <option value="lotto42">Lotto 6/42 — 6 numbers from 1 to 42</option>
-      <option value="lotto45">Lotto 6/45 — 6 numbers from 1 to 45</option>
-      <option value="lotto55">Lotto 6/55 — 6 numbers from 1 to 55</option>
-      <option value="lotto58">Lotto 6/58 — 6 numbers from 1 to 58</option>
-      <option value="lotto59">Lotto 6/59 — 6 numbers from 1 to 59</option>
-      <option value="mega">Mega Millions (5 + Mega Ball)</option>
-      <option value="4d">4D (4 digits)</option>
-      <option value="powerball">Powerball (5 + Powerball)</option>
-      <option value="euro">EuroMillions (5 + 2 stars)</option>
-    </select>
-    <div id="systemWrap">
-      <label for="system">Entry type</label>
-      <select id="system">
-        <option value="6">System 6 — choose 6 numbers (1 combination)</option>
-        <option value="roll">System Roll — choose 5 + R (44 combinations)</option>
-        <option value="7">System 7 — choose 7 numbers (7 combinations)</option>
-        <option value="8">System 8 — choose 8 numbers (28 combinations)</option>
-        <option value="9">System 9 — choose 9 numbers (84 combinations)</option>
-        <option value="10">System 10 — choose 10 numbers (210 combinations)</option>
-        <option value="11">System 11 — choose 11 numbers (462 combinations)</option>
-        <option value="12">System 12 — choose 12 numbers (924 combinations)</option>
-      </select>
-      <p class="tiny">System Roll: choose 5 numbers + R (R covers every possible 6th number). System 7 to System 12: choose 7–12 numbers and cover every 6-number combination inside them — more combinations, more chances, higher ticket cost.</p>
-    </div>
-    <button class="gen-btn" id="genBtn" type="button">Make my numbers ✦</button>
-    <div class="result" id="result">
-      <div class="for" id="resultFor"></div>
-      <div class="balls" id="balls"></div>
-      <div class="luckycolor" id="luckyColor"></div>
-      <div class="combos" id="combos"></div>
-      <div class="why" id="why"></div>
-      <button class="share-btn" id="shareBtn" type="button">Save my luck card</button>
-      <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
-    </div>
-  </section>
-
   <section class="card" id="dreamSection">
     <span class="badge">Premium preview — free during launch</span>
-    <h2><span class="star">✦</span> Dream numbers</h2>
-    <p class="lead">Woke up with a dream still in your head? Type a word or two from it — a snake, a wedding, flying over water — and we'll turn it into today's set, blended with your own numbers.</p>
+    <h2><span class="star">✦</span> Dreamt something last night?</h2>
+    <p class="lead">Turn it into numbers. Type a word or two from your dream — a snake, a wedding, flying over water — and we'll blend old dream folklore with your own numbers.</p>
     <label for="dream">What did you dream about?</label>
     <input id="dream" type="text" placeholder="e.g. flying over the sea with a gold fish" autocomplete="off">
+    <p class="err" id="dreamErr" role="alert"></p>
     <button class="gen-btn" id="dreamBtn" type="button">Make my dream numbers ✦</button>
     <div class="result" id="dreamResult">
       <div class="for" id="dreamFor"></div>
@@ -201,15 +229,20 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <div class="balls" id="dreamBalls"></div>
       <div class="luckycolor" id="dreamColor"></div>
       <div class="combos" id="dreamCombos"></div>
+      <p class="use-line">Use these numbers on your ticket — or just enjoy today's ritual.</p>
+      <div class="result-actions">
+        <button class="copy-btn" id="dreamCopyBtn" type="button">Copy my numbers</button>
+      </div>
+      <div id="dreamCombosWrap"></div>
       <div class="why" id="dreamWhy"></div>
-      <p class="tiny">Dream numbers are folklore fun — draws are random. Same dream, same day = same set. Uses your name, birthdate, game and entry type from above.</p>
+      <p class="tiny">Dream numbers are folklore fun — draws are random. Same dream, same day = same set. Uses your name, birthdate, country, game and how-many-numbers choice from above.</p>
     </div>
   </section>
 
   <section class="card" id="calendarSection">
     <span class="badge">Premium preview — free during launch</span>
     <h2><span class="star">✦</span> Your lucky calendar</h2>
-    <p class="lead">Your personal power days and zodiac-favourable days this month. Tap any day to see the numbers and lucky color that day holds for you.</p>
+    <p class="lead">Gold days are your personal power days — days whose number lines up with your birthdate. Tap any day to see the numbers and lucky color that day holds for you.</p>
     <div id="calPrompt">
       <p class="lead" style="margin-bottom:0">Add your name and birthdate above, then tap below — your calendar is made from them.</p>
       <button class="gen-btn" id="calBtn" type="button">Show my lucky calendar ✦</button>
@@ -222,38 +255,42 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
-        <span><span class="sw2"></span>Personal power day</span>
-        <span><span class="dot2"></span>Zodiac-favourable day</span>
+        <span><span class="sw2"></span>Gold = your power day</span>
+        <span><span class="dot2"></span>Red dot = favourable for your zodiac sign</span>
       </div>
       <div class="cal-detail" id="calDetail"></div>
     </div>
-    <p class="tiny">Power days follow your personal-day cycle (your birthdate woven with each date). A gentle planning ritual — for entertainment only; draws are random.</p>
+    <p class="tiny">Your power days come from your birthdate woven with each date — a gentle planning ritual. For entertainment only; draws are random.</p>
+    <p class="err" id="calErr" role="alert"></p>
   </section>
 
   <section class="card premium">
     <h2>Daily Huat Premium <span style="color:var(--amber)">✦</span></h2>
-    <p>Love the ritual? Premium makes it yours, every single morning.</p>
-    <p style="margin-top:10px"><span class="price">US$4.99</span> / month</p>
+    <span class="badge">Not on sale yet — free preview</span>
+    <p>Love the ritual? Premium makes it yours, every single morning. Nothing to pay today — the features below marked “live now” are free during launch.</p>
+    <p style="margin-top:10px"><span class="price">US$4.99</span> / month <span style="font-size:14px">(when it opens)</span></p>
     <ul>
       <li>Your personal numbers every morning — all your games, one card</li>
       <li>Dream numbers: turn last night's dream into today's set — <b>live now as a free launch preview</b></li>
       <li>Your lucky calendar: zodiac days, personal power days — <b>live now as a free launch preview</b></li>
       <li>Beautiful shareable luck cards for family &amp; friends</li>
     </ul>
-    <button class="pay-btn" id="payBtn" type="button">I'd pay for this ✦</button>
+    <button class="pay-btn" id="payBtn" type="button">Count me in when it opens ✦</button>
     <p class="pay-note" id="payNote">Premium is not on sale yet. Dream numbers and the lucky calendar above are free during launch — tap to tell us you'd join Premium. No payment, no card, nothing charged.</p>
   </section>
 
   <section class="card waitlist">
     <h2><span class="star">✦</span> Be first to huat</h2>
-    <p class="lead">Daily Huat launches soon. Leave your email and we'll send your first morning numbers on launch day.</p>
+    <p class="lead">Premium opens soon. Leave your email and we'll send your first morning numbers on launch day — free.</p>
     <form id="waitForm">
+      <label for="email" style="margin-top:0">Your email</label>
       <div class="row">
         <input id="email" type="email" placeholder="you@example.com" required>
         <button type="submit">Join the waitlist</button>
       </div>
     </form>
     <div class="ok-msg" id="okMsg">You're in! ✦ Watch your inbox — your first Daily Huat morning is coming.</div>
+    <p class="err" id="waitErr" role="alert"></p>
     <p class="tiny">One launch email, then your daily numbers only if you ask. No spam, unsubscribe anytime.</p>
   </section>
 
@@ -272,8 +309,11 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
   <section class="card faq">
     <h2><span class="star">✦</span> Good questions</h2>
     <details><summary>Do these numbers improve my chances?</summary><p>No — and we'll always say so plainly. Lottery draws are random; no numbers are luckier than others. Daily Huat is a feel-good ritual that makes <i>your</i> numbers personal, for fun.</p></details>
-    <details><summary>How are my numbers made?</summary><p>We blend three traditions: your numerology life-path number (from your birthdate), your Chinese zodiac's lucky numbers, and your name number — then mix them with today's date so each morning brings a fresh set.</p></details>
-    <details><summary>Which games are supported?</summary><p>6-number lotto formats from 6/36 to 6/59 (pick your pool size), 4-digit, Powerball-style, EuroMillions-style and Mega Millions-style draws — more formats as we grow.</p></details>
+    <details><summary>How are my numbers made?</summary><p>We blend three traditions: your life-path number (one number worked out from your birthdate), your Chinese zodiac sign's lucky numbers, and your name number (from the letters of your name) — then mix them with today's date so each morning brings a fresh set.</p></details>
+    <details><summary>What do I do with my numbers?</summary><p>Tap “Copy my numbers” and use them on your ticket, save the picture to share with family, or just enjoy the morning ritual. Daily Huat doesn't sell tickets — it only makes your numbers personal.</p></details>
+    <details><summary>What do System 7–12 and “R” mean?</summary><p>System 6 is one set of 6 numbers. System 7–12 let you choose 7–12 numbers; every set of 6 inside them is one combination (System 7 = 7 combinations, System 12 = 924). System Roll gives you 5 numbers + R — R stands for every other number, so you cover one combination for each possible 6th number. After generating, tap “See your combinations” to view every set.</p></details>
+    <details><summary>Which games are supported?</summary><p>Pick your country (and your state in the USA) and we'll show your local games — from TOTO and 4D to Powerball, EuroMillions, Oz Lotto and more. “Other / Global” lists every format we support.</p></details>
+    <details><summary>Are you affiliated with the lottery operators?</summary><p>No. Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p></details>
     <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery and extra games.</p></details>
     <details><summary>Can I install Daily Huat as an app?</summary><p>Yes — tap "Install Daily Huat" when it appears, or use your browser's "Add to Home Screen". Your numbers work offline too.</p></details>
   </section>
@@ -291,6 +331,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 </main>
 <footer>
   <p class="disc">Daily Huat is for entertainment only. Lottery numbers are random — no prediction, no promises. Play responsibly. 18+.</p>
+  <p>Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p>
   <p>© 2026 Daily Huat · dailyhuat.com · Every Day Is a Chance to HUAT!</p>
 </footer>
 <script>
@@ -309,24 +350,137 @@ function pick(rand,count,max,anchors){
   return [...set].sort((a,b)=>a-b);
 }
 const COLORS=[['Huat Red','#B91C2E','for courage and celebration'],['Prosperity Gold','#E8B54D','for wealth that grows'],['Jade Green','#2E9E6B','for harmony and health'],['Royal Purple','#6D28D9','for wisdom and calm'],['Sky Blue','#3B82F6','for clear luck and flow'],['Coral Glow','#FF7A59','for warmth and good people'],['Turquoise','#14B8A6','for fresh starts'],['Sunrise Amber','#F7B32B','for energy and new chances'],['Lucky Pink','#EC4899','for love and kindness'],['Deep Plum','#5B2A86','for focus and fortune']];
+function nCr(n,k){if(k<0||k>n)return 0;if(k>n-k)k=n-k;let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r)}
 const SYS_COMBOS={7:7,8:28,9:84,10:210,11:462,12:924};
-const LOTTO_POOLS={lucky6:49,lotto36:36,lotto42:42,lotto45:45,lotto55:55,lotto58:58,lotto59:59};
-function computeSet(name,birth,dateStr,game,systemN){
+const GAMES={
+  lucky6:{pick:6,pool:49,specials:[],system:true,short:'Lotto 6/49'},
+  lotto36:{pick:6,pool:36,specials:[],system:true,short:'Lotto 6/36'},
+  lotto40:{pick:6,pool:40,specials:[],system:true,short:'Lotto 6/40'},
+  lotto42:{pick:6,pool:42,specials:[],system:true,short:'Lotto 6/42'},
+  lotto43:{pick:6,pool:43,specials:[],system:true,short:'Lotto 6/43'},
+  lotto44:{pick:6,pool:44,specials:[],system:true,short:'Lotto 6/44'},
+  lotto45:{pick:6,pool:45,specials:[],system:true,short:'Lotto 6/45'},
+  lotto46:{pick:6,pool:46,specials:[],system:true,short:'Lotto 6/46'},
+  lotto47:{pick:6,pool:47,specials:[],system:true,short:'Lotto 6/47'},
+  lotto50:{pick:6,pool:50,specials:[],system:true,short:'Lotto 6/50'},
+  lotto53:{pick:6,pool:53,specials:[],system:true,short:'Lotto 6/53'},
+  lotto54:{pick:6,pool:54,specials:[],system:true,short:'Lotto 6/54'},
+  lotto55:{pick:6,pool:55,specials:[],system:true,short:'Lotto 6/55'},
+  lotto58:{pick:6,pool:58,specials:[],system:true,short:'Lotto 6/58'},
+  lotto59:{pick:6,pool:59,specials:[],system:true,short:'Lotto 6/59'},
+  lotto7_37:{pick:7,pool:37,specials:[],system:true,short:'Lotto 7/37'},
+  lotto7_47:{pick:7,pool:47,specials:[],system:true,short:'Lotto 7/47'},
+  lotto7_50:{pick:7,pool:50,specials:[],system:true,short:'Lotto 7/50'},
+  doublecolour:{pick:6,pool:33,specials:[{count:1,pool:16,name:'Blue Ball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Double Colour Ball',fmt:'6/33 + 1/16'},
+  powerballau:{pick:7,pool:35,specials:[{count:1,pool:20,name:'Powerball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Powerball AU',fmt:'7/35 + 1/20'},
+  mega:{pick:5,pool:70,specials:[{count:1,pool:25,name:'Mega Ball',anchors:[],dreamAnchors:'none'}],system:false,short:'Mega Millions',fmt:'5/70 + Mega Ball 1/25'},
+  powerball:{pick:5,pool:69,specials:[{count:1,pool:26,name:'Powerball',anchors:'lp',dreamAnchors:'dream'}],system:false,short:'Powerball',fmt:'5/69 + 1/26'},
+  euro:{pick:5,pool:50,specials:[{count:2,pool:12,name:'Lucky Stars',anchors:'nnlp',dreamAnchors:'dream'}],system:false,short:'EuroMillions',fmt:'5/50 + 2 stars'},
+  lottoamerica:{pick:5,pool:52,specials:[{count:1,pool:10,name:'Star Ball',anchors:[],dreamAnchors:'dream'}],system:false,short:'Lotto America',fmt:'5/52 + 1/10'},
+  superlottoplus:{pick:5,pool:47,specials:[{count:1,pool:27,name:'Mega Number',anchors:[],dreamAnchors:'dream'}],system:false,short:'SuperLotto Plus',fmt:'5/47 + 1/27'},
+  fantasy5:{pick:5,pool:42,specials:[],system:false,short:'Fantasy 5',fmt:'5/42'},
+  gopher5:{pick:5,pool:47,specials:[],system:false,short:'Gopher 5',fmt:'5/47'},
+  superlottocn:{pick:5,pool:35,specials:[{count:2,pool:12,name:'Back Numbers',anchors:'nnlp',dreamAnchors:'dream'}],system:false,short:'Super Lotto',fmt:'5/35 + 2/12'},
+  '4d':{pick:4,pool:10,specials:[],system:false,fourD:true,short:'4D'}
+};
+const LOTTO_POOLS={};Object.keys(GAMES).forEach(function(k){if(GAMES[k].pick===6&&!GAMES[k].specials.length)LOTTO_POOLS[k]=GAMES[k].pool});
+const US_MULTI=[['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/25)','Mega Millions'],['lottoamerica','Lotto America (5/52 + 1/10)','Lotto America']];
+const US_STATES=[
+  {id:'all',name:'All USA (multi-state)',games:[]},
+  {id:'ca',name:'California',games:[['superlottoplus','SuperLotto Plus (5/47 + 1/27)','SuperLotto Plus']]},
+  {id:'tx',name:'Texas',games:[['lotto54','Lotto Texas (6/54)','Lotto Texas']]},
+  {id:'fl',name:'Florida',games:[['lotto53','Florida Lotto (6/53)','Florida Lotto']]},
+  {id:'ny',name:'New York',games:[['lotto59','New York Lotto (6/59)','New York Lotto']]},
+  {id:'il',name:'Illinois',games:[['lotto50','Illinois Lotto (6/50)','Illinois Lotto']]},
+  {id:'oh',name:'Ohio',games:[['lucky6','Classic Lotto (6/49)','Classic Lotto']]},
+  {id:'pa',name:'Pennsylvania',games:[['lucky6','Match 6 (6/49)','Match 6']]},
+  {id:'mi',name:'Michigan',games:[['lotto47','Lotto 47 (6/47)','Lotto 47']]},
+  {id:'ga',name:'Georgia',games:[['fantasy5','Fantasy 5 (5/42)','Fantasy 5']]},
+  {id:'az',name:'Arizona',games:[['lotto44','The Pick (6/44)','The Pick']]},
+  {id:'co',name:'Colorado',games:[['lotto40','Colorado Lotto+ (6/40)','Colorado Lotto+']]},
+  {id:'wa',name:'Washington',games:[['lucky6','Washington Lotto (6/49)','Washington Lotto']]},
+  {id:'ma',name:'Massachusetts',games:[['lucky6','Megabucks (6/49)','Megabucks']]},
+  {id:'nj',name:'New Jersey',games:[['lucky6','Pick-6 (6/49)','Pick-6']]},
+  {id:'in',name:'Indiana',games:[['lotto46','Hoosier Lotto (6/46)','Hoosier Lotto']]},
+  {id:'mo',name:'Missouri',games:[['lotto44','Missouri Lotto (6/44)','Missouri Lotto']]},
+  {id:'mn',name:'Minnesota',games:[['gopher5','Gopher 5 (5/47)','Gopher 5']]},
+  {id:'other',name:'Other state',games:[['lucky6','Lotto 6/49','Lotto 6/49']]}
+];
+const COUNTRIES=[
+  {id:'sg',name:'Singapore',games:[['lucky6','TOTO (6/49)','TOTO'],['4d','4D (4 digits)','4D']]},
+  {id:'my',name:'Malaysia',games:[['lotto58','Supreme (6/58)','Supreme'],['lotto55','Power (6/55)','Power'],['lotto50','Star (6/50)','Star'],['4d','4D (4 digits)','4D']]},
+  {id:'ph',name:'Philippines',games:[['lotto36','Lotto 6/36','Lotto 6/36'],['lotto42','Lotto 6/42','Lotto 6/42'],['lotto45','Mega Lotto 6/45','Mega Lotto 6/45'],['lucky6','Super Lotto 6/49','Super Lotto 6/49'],['lotto55','Grand Lotto 6/55','Grand Lotto 6/55'],['lotto58','Ultra Lotto 6/58','Ultra Lotto 6/58']]},
+  {id:'us',name:'United States',games:US_MULTI},
+  {id:'uk',name:'United Kingdom',games:[['lotto59','UK Lotto (6/59)','UK Lotto']]},
+  {id:'eu',name:'Europe',games:[['euro','EuroMillions (5/50 + 2 stars)','EuroMillions'],['lucky6','Lotto 6/49','Lotto 6/49']]},
+  {id:'au',name:'Australia',games:[['lotto45','Saturday Lotto (6/45)','Saturday Lotto'],['lotto7_47','Oz Lotto (7/47)','Oz Lotto'],['powerballau','Powerball AU (7/35 + 1/20)','Powerball AU']]},
+  {id:'ca',name:'Canada',games:[['lucky6','Lotto 6/49','Lotto 6/49'],['lotto7_50','Lotto Max (7/50)','Lotto Max']]},
+  {id:'jp',name:'Japan',games:[['lotto43','Loto 6 (6/43)','Loto 6'],['lotto7_37','Loto 7 (7/37)','Loto 7']]},
+  {id:'kr',name:'South Korea',games:[['lotto45','Lotto 6/45','Lotto 6/45']]},
+  {id:'cn',name:'China',games:[['doublecolour','Double Colour Ball (6/33 + 1/16)','Double Colour Ball'],['superlottocn','Super Lotto (5/35 + 2/12)','Super Lotto']]},
+  {id:'in',name:'India',games:[['lucky6','Lotto 6/49','Lotto 6/49']]},
+  {id:'other',name:'Other / Global',games:[['lotto36','Lotto 6/36','Lotto 6/36'],['lotto42','Lotto 6/42','Lotto 6/42'],['lotto43','Lotto 6/43','Lotto 6/43'],['lotto45','Lotto 6/45','Lotto 6/45'],['lucky6','Lotto 6/49','Lotto 6/49'],['lotto50','Lotto 6/50','Lotto 6/50'],['lotto55','Lotto 6/55','Lotto 6/55'],['lotto58','Lotto 6/58','Lotto 6/58'],['lotto59','Lotto 6/59','Lotto 6/59'],['lotto7_37','Lotto 7/37','Lotto 7/37'],['lotto7_47','Lotto 7/47','Lotto 7/47'],['lotto7_50','Lotto 7/50','Lotto 7/50'],['4d','4D (4 digits)','4D'],['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/25)','Mega Millions'],['euro','EuroMillions (5/50 + 2 stars)','EuroMillions']]}
+];
+function gamesFor(countryId,stateId){
+  const c=COUNTRIES.find(function(x){return x.id===countryId})||COUNTRIES[0];
+  if(c.id==='us'){
+    const st=US_STATES.find(function(x){return x.id===stateId})||US_STATES[0];
+    return st.games.concat(US_MULTI);
+  }
+  return c.games;
+}
+function specAnchors(sp,lp,nn){
+  if(sp.anchors==='lp')return [lp];
+  if(sp.anchors==='nnlp')return [nn,lp];
+  return sp.anchors||[];
+}
+function entryPlan(g,systemN){
+  if(!g.system)return {count:g.pick,roll:false,combos:1};
+  if(systemN==='roll'&&g.pick===6&&!g.specials.length)return {count:5,roll:true,combos:g.pool-5};
+  let n=parseInt(systemN,10);
+  if(!n||n<g.pick)n=g.pick;
+  if(n>12)n=12;
+  return {count:n,roll:false,combos:nCr(n,g.pick)};
+}
+function costLine(opts,game,c){
+  if(opts&&opts.country==='sg'&&game==='lucky6')return ' Indicative ticket cost: S$'+c+' per draw (S$1 per combination).';
+  return ' Ticket cost: '+c+' × your local price per combination.';
+}
+function systemLabel(g,disp,plan){
+  if(plan.roll)return disp+' · System Roll (choose 5 + R from '+g.pool+')';
+  return disp+' · System '+plan.count+' (choose '+plan.count+' from '+g.pool+')';
+}
+function systemCombos(g,plan,opts,game){
+  let t;
+  if(plan.roll)t='System Roll covers '+(g.pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+costLine(opts,game,g.pool-5);
+  else if(plan.count===g.pick)t='1 combination.'+costLine(opts,game,1);
+  else t='System '+plan.count+' covers '+plan.combos+' combinations of '+g.pick+' numbers.'+costLine(opts,game,plan.combos);
+  if(opts&&opts.country==='sg'&&game==='lucky6')t+=' Draws also pick 1 Additional Number — it affects prize groups only, not your entry.';
+  return t;
+}
+function computeSet(name,birth,dateStr,game,systemN,opts){
+  opts=opts||{};
+  const g=GAMES[game]||GAMES.lucky6;
+  const disp=opts.disp||g.short;
   const rand=rng(hashStr(name.toLowerCase()+'|'+birth+'|'+dateStr+'|'+game));
   const lp=lifePath(birth), nn=nameNumber(name), yr=+birth.slice(0,4);
   const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const anchors=[lp,nn,...zlucky];
   let nums=[],specials=[],label='',combos='';
-  if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const stake49=c=>pool===49?(' Indicative ticket cost: S$'+c+' per draw (S$1 per combination).'):(' Ticket cost: '+c+' × your local price per combination.');
-    if(systemN==='roll'){nums=pick(rand,5,pool,anchors);specials=['R'];label='Lotto 6/'+pool+' · System Roll (choose 5 + R from '+pool+')';combos='System Roll covers '+(pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+stake49(pool-5)}
-    else{const sysN=systemN||6;nums=pick(rand,sysN,pool,anchors);label=sysN>6?('Lotto 6/'+pool+' · System '+sysN+' (choose '+sysN+' from '+pool+')'):('Lotto 6/'+pool+' · System 6 (choose 6 from '+pool+')');combos=(sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):('1 combination.'))+stake49(sysN>6?SYS_COMBOS[sysN]:1)}
-    if(pool===49)combos+=' Draws also pick 1 Additional Number — it affects prize groups only, not your entry.'}
-  else if(game==='mega'){nums=pick(rand,5,70,anchors);specials=pick(rand,1,25,[]);label='Mega Millions (5/70 + Mega Ball 1/25)'}
-  else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
-  else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
-  else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
+  if(g.fourD){
+    nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);
+    label='4D';
+    combos=(opts.country==='sg')?'Indicative ticket cost: from S$1 per bet.':'';
+  }else{
+    const plan=entryPlan(g,systemN);
+    nums=pick(rand,plan.count,g.pool,anchors);
+    if(plan.roll){specials=['R']}
+    else{g.specials.forEach(function(sp){specials=specials.concat(pick(rand,sp.count,sp.pool,specAnchors(sp,lp,nn)))})}
+    if(g.system){label=systemLabel(g,disp,plan);combos=systemCombos(g,plan,opts,game)}
+    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')'}
+  }
   const color=COLORS[Math.floor(rand()*COLORS.length)];
-  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = rolling number (every remaining number)':game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
+  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = rolling number (every remaining number)':(g.specials[0]?g.specials[0].name:'')),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
 }
 function digitSum(s){return String(s).replace(/\D/g,'').split('').reduce((a,c)=>a+ +c,0)}
 function personalDay(birth,dateStr){
@@ -373,49 +527,144 @@ function computeDream(name,birth,dateStr,game,systemN,dreamText){
   const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const into=(arr,max)=>arr.map(n=>((n-1)%max)+1);
   let nums=[],specials=[],label='',combos='';
-  if(LOTTO_POOLS[game]){const pool=LOTTO_POOLS[game];const stake49=c=>pool===49?(' Indicative ticket cost: S$'+c+' per draw (S$1 per combination).'):(' Ticket cost: '+c+' × your local price per combination.');
-    if(systemN==='roll'){nums=pick(rand,5,pool,[...into(dnums,pool),lp,nn,...zlucky]);specials=['R'];label='Lotto 6/'+pool+' · System Roll (choose 5 + R from '+pool+')';combos='System Roll covers '+(pool-5)+' combinations — your 5 numbers plus every possible 6th number (R).'+stake49(pool-5)}
-    else{const sysN=systemN||6;nums=pick(rand,sysN,pool,[...into(dnums,pool),lp,nn,...zlucky]);label=sysN>6?('Lotto 6/'+pool+' · System '+sysN+' (choose '+sysN+' from '+pool+')'):('Lotto 6/'+pool+' · System 6 (choose 6 from '+pool+')');combos=(sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):('1 combination.'))+stake49(sysN>6?SYS_COMBOS[sysN]:1)}
-    if(pool===49)combos+=' Draws also pick 1 Additional Number — it affects prize groups only, not your entry.'}
-  else if(game==='mega'){nums=pick(rand,5,70,[...into(dnums,70),lp,nn,...zlucky]);specials=pick(rand,1,25,[]);label='Mega Millions (5/70 + Mega Ball 1/25)'}
-  else if(game==='powerball'){nums=pick(rand,5,69,[...into(dnums,69),lp,nn,...zlucky]);specials=pick(rand,1,26,into(dnums,26));label='Powerball'}
-  else if(game==='euro'){nums=pick(rand,5,50,[...into(dnums,50),lp,nn,...zlucky]);specials=pick(rand,2,12,into(dnums,12));label='EuroMillions'}
+  const g=GAMES[game]||GAMES.lucky6;
+  const disp=(arguments[6]&&arguments[6].disp)||g.short;
+  const opts=arguments[6]||{};
+  if(!g.fourD){
+    const plan=entryPlan(g,systemN);
+    nums=pick(rand,plan.count,g.pool,[...into(dnums,g.pool),lp,nn,...zlucky]);
+    if(plan.roll){specials=['R']}
+    else{g.specials.forEach(function(sp){specials=specials.concat(pick(rand,sp.count,sp.pool,sp.dreamAnchors==='dream'?into(dnums,sp.pool):[]))})}
+    if(g.system){label=systemLabel(g,disp,plan);combos=systemCombos(g,plan,opts,game)}
+    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')'}
+  }
   else{const digs=[];dnums.forEach(n=>{if(digs.length<4)digs.push(n%10)});if(digs.length<4)digs.push(lp%10);if(digs.length<4)digs.push(nn%10);while(digs.length<4)digs.push(Math.floor(rand()*10));nums=digs.slice(0,4);label='4D'}
   const color=COLORS[Math.floor(rand()*COLORS.length)];
-  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = rolling number (every remaining number)':game==='mega'?'Mega Ball':game==='powerball'?'Powerball':game==='euro'?'Lucky Stars':''),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
+  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = rolling number (every remaining number)':(g.specials[0]?g.specials[0].name:'')),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
 }
+function combosFor(r,game){
+  const g=GAMES[game];
+  if(!g||!g.system||!r||!r.nums)return null;
+  const k=g.pick;
+  if(r.specials&&r.specials[0]==='R'){
+    const fixed=r.nums.slice();
+    const out=[];
+    for(let n=1;n<=g.pool;n++){if(fixed.indexOf(n)<0)out.push(fixed.concat([n]).sort((a,b)=>a-b))}
+    return out;
+  }
+  const nums=r.nums.slice().sort((a,b)=>a-b);
+  if(nums.length<=k)return null;
+  const out=[];const idx=[];for(let i=0;i<k;i++)idx.push(i);
+  const n=nums.length;
+  while(true){
+    out.push(idx.map(i=>nums[i]));
+    let i=k-1;
+    while(i>=0&&idx[i]===n-k+i)i--;
+    if(i<0)break;
+    idx[i]++;
+    for(let j=i+1;j<k;j++)idx[j]=idx[j-1]+1;
+  }
+  return out;
+}
+function entryCopyText(r,game){
+  if(game==='4d')return r.nums.join('');
+  const main=r.nums.join(', ');
+  if(r.specials&&r.specials[0]==='R')return main+' + R (every other number)';
+  if(r.specials&&r.specials.length){
+    const g=GAMES[game];
+    const nm=(g&&g.specials[0])?g.specials[0].name:(r.specialName||'Bonus');
+    return main+' + '+nm+' '+r.specials.join(', ');
+  }
+  return main;
+}
+function combosCopyText(combos){return combos.map(c=>c.join(', ')).join('\n')}
 /*CORE-END*/
 function $(id){return document.getElementById(id)}
 function formVals(){
-  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,game:$('game').value,systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
+  const go=$('game').selectedOptions[0];
+  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,country:$('country').value,state:$('state').value,game:$('game').value,disp:go?go.dataset.disp:'',systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
 }
+function optsOf(v){return {disp:v.disp,country:v.country}}
 function renderBalls(el,r,game){
   el.innerHTML='';
   r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
-  r.specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;el.appendChild(d)});if(r.specials.length&&r.specialName){const c=document.createElement('div');c.className='special-note';c.textContent=r.specialName+': '+r.specials.join(' · ');el.appendChild(c)}
+  r.specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;el.appendChild(d)});if(r.specials.length){const c=document.createElement('div');c.className='special-note';c.textContent=(r.specials[0]==='R')?('R stands for every other number (1–'+((GAMES[game]&&GAMES[game].pool)||49)+') — one combination for each'):(r.specialName+': '+r.specials.join(' · '));el.appendChild(c)}
 }
-function colorHTML(c){return '<span class="sw" style="background:'+c[1]+'"></span> Today\'s lucky color: '+c[0]+' — '+c[2]}
+function colorHTML(c){return '<span class="sw" style="background:'+c[1]+'"></span> Today\'s lucky color: '+c[0]+' — '+c[2]+'<span class="color-why">Wear or carry it today for a little extra huat — just for fun.</span>'}
+function copyText(text,btn){
+  const done=function(){if(btn){const old=btn.textContent;btn.textContent='Copied! ✦';setTimeout(function(){btn.textContent=old},1600)}};
+  const fallback=function(){
+    const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);done();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}
+  else fallback();
+}
+function buildCombosUI(container,r,game){
+  container.innerHTML='';
+  const combos=combosFor(r,game);
+  if(!combos)return;
+  const det=document.createElement('details');det.className='combos-details';
+  const sum=document.createElement('summary');sum.textContent='See your combinations ('+combos.length+' sets)';
+  det.appendChild(sum);
+  const body=document.createElement('div');
+  det.appendChild(body);
+  let built=false;
+  det.addEventListener('toggle',function(){
+    if(!det.open||built)return;
+    built=true;
+    const head=document.createElement('div');head.className='combo-head';
+    head.textContent='Your '+combos.length+' combinations — each line is one set of '+combos[0].length+' numbers';
+    body.appendChild(head);
+    const box=document.createElement('div');box.className='combo-box';
+    let html='';
+    combos.forEach(function(c,i){html+='<div class="combo-line">'+(i+1)+'. '+c.join(', ')+'</div>'});
+    box.innerHTML=html;
+    body.appendChild(box);
+    const btn=document.createElement('button');btn.type='button';btn.className='copy-btn combo-copy';btn.textContent='Copy all combinations';
+    btn.addEventListener('click',function(){copyText(combosCopyText(combos),btn)});
+    body.appendChild(btn);
+  });
+  container.appendChild(det);
+}
+function showErr(id,msg){
+  const e=$(id);if(!e)return;
+  e.textContent=msg;e.classList.add('show');
+}
+function clearErr(id){const e=$(id);if(e){e.textContent='';e.classList.remove('show')}}
+function needBirth(errId){
+  showErr(errId,'Add your birthdate first — your numbers are made from it.');
+  $('generator').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){$('birth').focus()},450);
+}
 let lastResult=null;
+let lastDream=null;
 $('genBtn').addEventListener('click',function(){
   const v=formVals();
-  if(!v.birth){alert('Please add your birthdate — your numbers are made from it.');return}
-  const r=computeSet(v.name,v.birth,sgtToday(),v.game,v.systemN);
+  if(!v.birth){needBirth('formErr');return}
+  clearErr('formErr');
+  const r=computeSet(v.name,v.birth,sgtToday(),v.game,v.systemN,optsOf(v));
   renderBalls($('balls'),r,v.game);
   $('luckyColor').innerHTML=colorHTML(r.color);
   $('combos').textContent=r.combos;
   $('resultFor').textContent=v.name+"'s "+r.label+' numbers for today';
-  $('why').innerHTML='<b>Why these numbers?</b> Your life-path number is <b>'+r.lp+'</b>, your name number is <b>'+r.nn+'</b>, and you were born in the Year of the <b>'+r.animal+'</b> (lucky: '+r.zlucky.join(', ')+'). We wove them together with today\'s date — a set that could only be yours. Fingers crossed! ✦';
+  $('why').innerHTML='<b>Why these numbers?</b> Your life-path number (worked out from your birthdate) is <b>'+r.lp+'</b>, your name number (from the letters of your name) is <b>'+r.nn+'</b>, and you were born in the Year of the <b>'+r.animal+'</b> (its lucky numbers: '+r.zlucky.join(', ')+'). We wove them together with today\'s date — a set that could only be yours. Fingers crossed! ✦';
   $('result').classList.add('show');
-  lastResult={name:v.name,nums:r.nums,specials:r.specials,label:r.label};
+  buildCombosUI($('combosWrap'),r,v.game);
+  lastResult={name:v.name,nums:r.nums,specials:r.specials,label:r.label,r:r,game:v.game};
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
   try{localStorage.setItem('dh_uses',(+localStorage.getItem('dh_uses')||0)+1)}catch(e){}
   renderCalendar();
 });
 $('dreamBtn').addEventListener('click',function(){
   const v=formVals();
   const dream=$('dream').value.trim();
-  if(!v.birth){alert('Please add your birthdate above — your dream numbers are blended with your own.');return}
-  if(!dream){alert('Tell us a word or two from your dream first.');return}
-  const r=computeDream(v.name,v.birth,sgtToday(),v.game,v.systemN,dream);
+  if(!v.birth){needBirth('dreamErr');return}
+  if(!dream){showErr('dreamErr','Type a word or two from your dream first — e.g. “snake” or “flying”.');$('dream').focus();return}
+  clearErr('dreamErr');
+  const r=computeDream(v.name,v.birth,sgtToday(),v.game,v.systemN,dream,optsOf(v));
   $('dreamFor').textContent=v.name+"'s dream "+r.label+' numbers for today';
   const chips=$('dreamChips');chips.innerHTML='';
   if(r.matched.length){r.matched.forEach(k=>{const s=document.createElement('span');s.className='chip';s.textContent='✦ '+k;chips.appendChild(s)})}
@@ -423,8 +672,11 @@ $('dreamBtn').addEventListener('click',function(){
   renderBalls($('dreamBalls'),r,v.game);
   $('dreamColor').innerHTML=colorHTML(r.color);
   $('dreamCombos').textContent=r.combos;
-  $('dreamWhy').innerHTML='<b>How your dream became numbers:</b> '+(r.matched.length?('folklore links <b>'+r.matched.join(', ')+'</b> to '+r.dreamNumbers.join(', ')+'. '):'no dictionary symbol matched, so we turned your words themselves into numbers. ')+'We blended those with your life-path <b>'+r.lp+'</b>, name number <b>'+r.nn+'</b> and Year of the <b>'+r.animal+'</b> luck ('+r.zlucky.join(', ')+'). Dream numbers are folklore fun — draws are random. ✦';
+  $('dreamWhy').innerHTML='<b>How your dream became numbers:</b> '+(r.matched.length?('old dream folklore links <b>'+r.matched.join(', ')+'</b> to '+r.dreamNumbers.join(', ')+'. '):'no folklore symbol matched, so we turned your words themselves into numbers. ')+'We blended those with your life-path number <b>'+r.lp+'</b> (from your birthdate), your name number <b>'+r.nn+'</b> and Year of the <b>'+r.animal+'</b> luck ('+r.zlucky.join(', ')+'). Dream numbers are folklore fun — draws are random. ✦';
   $('dreamResult').classList.add('show');
+  buildCombosUI($('dreamCombosWrap'),r,v.game);
+  lastDream={r:r,game:v.game};
+  $('dreamResult').scrollIntoView({behavior:'smooth',block:'start'});
 });
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let calY=null,calM=null,calSel=null;
@@ -458,26 +710,80 @@ function renderCalendar(){
 }
 function showCalDay(ds){
   const v=formVals();if(!v.birth)return;
-  const r=computeSet(v.name,v.birth,ds,v.game,v.systemN);
+  const r=computeSet(v.name,v.birth,ds,v.game,v.systemN,optsOf(v));
   const pd=personalDay(v.birth,ds);
   const isPower=(pd===r.lp||pd===8||pd===9), isZod=r.zlucky.indexOf(pd)>=0;
   const nice=new Date(Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10))).toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   let tags='<span class="tag">Personal day '+pd+'</span>';
   if(isPower)tags+='<span class="tag gold">✦ Power day</span>';
   if(isZod)tags+='<span class="tag">Year of the '+r.animal+' favourable</span>';
-  $('calDetail').innerHTML='<div class="for" style="font-weight:700;color:var(--plum)">'+v.name+' — '+nice+'</div><div class="cal-tags">'+tags+'</div><div class="balls" id="calBalls"></div><div class="luckycolor">'+colorHTML(r.color)+'</div>'+(r.combos?'<div class="combos">'+r.combos+'</div>':'')+'<p class="tiny">'+r.label+' · These are the exact numbers the generator gives for that day.</p>';
+  $('calDetail').innerHTML='<div class="for" style="font-weight:700;color:var(--plum)">'+v.name+' — '+nice+'</div><div class="cal-tags">'+tags+'</div><div class="balls" id="calBalls"></div><div class="luckycolor">'+colorHTML(r.color)+'</div>'+(r.combos?'<div class="combos">'+r.combos+'</div>':'')+'<div id="calCombosWrap"></div><div class="result-actions"><button class="copy-btn" id="calCopyBtn" type="button">Copy these numbers</button></div><p class="tiny">'+r.label+' · These are the exact numbers the generator gives for that day.</p>';
   renderBalls($('calBalls'),r,v.game);
+  buildCombosUI($('calCombosWrap'),r,v.game);
+  $('calCopyBtn').addEventListener('click',function(){copyText(entryCopyText(r,v.game),this)});
 }
 $('calBtn').addEventListener('click',function(){
   const v=formVals();
-  if(!v.birth){alert('Please add your name and birthdate above first — your calendar is made from them.');return}
+  if(!v.birth){needBirth('calErr');return}
+  clearErr('calErr');
   calSel=sgtToday();renderCalendar();showCalDay(calSel);
 });
 $('calPrev').addEventListener('click',function(){calM--;if(calM<1){calM=12;calY--}renderCalendar()});
 $('calNext').addEventListener('click',function(){calM++;if(calM>12){calM=1;calY++}renderCalendar()});
 $('birth').addEventListener('change',function(){if(this.value){calSel=sgtToday();renderCalendar();showCalDay(calSel)}});
-$('game').addEventListener('change',function(){$('systemWrap').style.display=(this.value in LOTTO_POOLS)?'':'none';if(calSel)showCalDay(calSel)});
+function buildCountries(){
+  const sel=$('country');sel.innerHTML='';
+  COUNTRIES.forEach(function(c){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;sel.appendChild(o)});
+  sel.value='sg';
+  const st=$('state');st.innerHTML='';
+  US_STATES.forEach(function(x){const o=document.createElement('option');o.value=x.id;o.textContent=x.name;st.appendChild(o)});
+  st.value='all';
+}
+function buildGames(){
+  const list=gamesFor($('country').value,$('state').value);
+  const sel=$('game');const prev=sel.value+'|'+(sel.selectedOptions[0]?sel.selectedOptions[0].dataset.disp:'');
+  sel.innerHTML='';
+  list.forEach(function(gm){
+    const o=document.createElement('option');o.value=gm[0];o.textContent=gm[1];o.dataset.disp=gm[2]||gm[1];
+    sel.appendChild(o);
+  });
+  let restored=false;
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].value+'|'+sel.options[i].dataset.disp===prev){sel.selectedIndex=i;restored=true;break}}
+  if(!restored)sel.selectedIndex=0;
+  syncEntryOptions();
+}
+function syncEntryOptions(){
+  const g=GAMES[$('game').value];
+  const wrap=$('systemWrap');const sel=$('system');
+  if(!g||!g.system){wrap.style.display='none';return}
+  wrap.style.display='';
+  const prev=sel.value;
+  sel.innerHTML='';
+  function addOpt(val,text){const o=document.createElement('option');o.value=val;o.textContent=text;sel.appendChild(o)}
+  addOpt(String(g.pick),'System '+g.pick+' — choose '+g.pick+' numbers (1 combination)');
+  if(g.pick===6&&!g.specials.length)addOpt('roll','System Roll — choose 5 + R ('+(g.pool-5)+' combinations)');
+  for(let n=g.pick+1;n<=12;n++)addOpt(String(n),'System '+n+' — choose '+n+' numbers ('+nCr(n,g.pick)+' combinations)');
+  let ok=false;
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===prev){sel.selectedIndex=i;ok=true;break}}
+  if(!ok)sel.selectedIndex=0;
+  const help=$('systemHelp');
+  if(g.pick===7)help.innerHTML='<b>System 7</b> = one set of 7 numbers. <b>System 8–12</b> = choose 8–12 numbers; every set of 7 inside them counts as one combination. More combinations = more chances, higher ticket cost. New here? System 7 is the simple start.';
+  else if(g.specials.length)help.innerHTML='<b>System 6</b> = one set of 6 red numbers + your blue ball. <b>System 7–12</b> = choose 7–12 red numbers; every set of 6 inside them counts as one combination (same blue ball). More combinations = more chances, higher ticket cost.';
+  else help.innerHTML='<b>System 6</b> = one set of 6 numbers. <b>System Roll</b> = 5 numbers + R, where R covers every possible 6th number. <b>System 7–12</b> = choose 7–12 numbers; every set of 6 inside them counts as one combination. More combinations = more chances, higher ticket cost. New here? System 6 is the simple start.';
+}
+$('country').addEventListener('change',function(){
+  $('stateWrap').style.display=(this.value==='us')?'':'none';
+  buildGames();
+  if(calSel)showCalDay(calSel);
+});
+$('state').addEventListener('change',function(){buildGames();if(calSel)showCalDay(calSel)});
+$('game').addEventListener('change',function(){syncEntryOptions();if(calSel)showCalDay(calSel)});
+buildCountries();
+buildGames();
+document.querySelector('.cta').addEventListener('click',function(){setTimeout(function(){$('name').focus()},450)});
 $('system').addEventListener('change',function(){if(calSel)showCalDay(calSel)});
+$('copyBtn').addEventListener('click',function(){if(lastResult)copyText(entryCopyText(lastResult.r,lastResult.game),this)});
+$('dreamCopyBtn').addEventListener('click',function(){if(lastDream)copyText(entryCopyText(lastDream.r,lastDream.game),this)});
 $('shareBtn').addEventListener('click',function(){
   if(!lastResult)return;
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
@@ -501,12 +807,12 @@ $('payBtn').addEventListener('click',function(){
 $('waitForm').addEventListener('submit',function(e){
   e.preventDefault();
   const em=$('email').value.trim();if(!em)return;
-  const btn=this.querySelector('button');btn.disabled=true;btn.textContent='Joining…';
+  const btn=this.querySelector('button');btn.disabled=true;btn.textContent='Joining…';clearErr('waitErr');
   fetch('https://dailyhuat-waitlist.wowmoneybrief.workers.dev/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})})
     .then(r=>r.json()).then(d=>{
       if(d&&d.ok){$('okMsg').classList.add('show');btn.textContent='Joined ✦';}
-      else{btn.disabled=false;btn.textContent='Join the waitlist';alert('Please check that email address and try again.');}
-    }).catch(()=>{btn.disabled=false;btn.textContent='Join the waitlist';alert('Something went wrong — please try again in a moment.');});
+      else{btn.disabled=false;btn.textContent='Join the waitlist';showErr('waitErr','Please check that email address and try again.');}
+    }).catch(()=>{btn.disabled=false;btn.textContent='Join the waitlist';showErr('waitErr','Something went wrong — please try again in a moment.');});
 });
 let deferredInstall=null;
 function installDismissed(){try{return localStorage.getItem('dh_install_dismissed')==='1'}catch(e){return false}}
