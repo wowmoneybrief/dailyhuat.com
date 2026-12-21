@@ -357,24 +357,24 @@ const COLORS=[['Huat Red','#B91C2E','for courage and celebration'],['Prosperity 
 function nCr(n,k){if(k<0||k>n)return 0;if(k>n-k)k=n-k;let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r)}
 const SYS_COMBOS={7:7,8:28,9:84,10:210,11:462,12:924};
 const GAMES={
-  lucky6:{pick:6,pool:49,specials:[],system:true,short:'Lotto 6/49'},
-  lotto36:{pick:6,pool:36,specials:[],system:true,short:'Lotto 6/36'},
-  lotto40:{pick:6,pool:40,specials:[],system:true,short:'Lotto 6/40'},
-  lotto42:{pick:6,pool:42,specials:[],system:true,short:'Lotto 6/42'},
-  lotto43:{pick:6,pool:43,specials:[],system:true,short:'Lotto 6/43'},
-  lotto44:{pick:6,pool:44,specials:[],system:true,short:'Lotto 6/44'},
-  lotto45:{pick:6,pool:45,specials:[],system:true,short:'Lotto 6/45'},
-  lotto46:{pick:6,pool:46,specials:[],system:true,short:'Lotto 6/46'},
-  lotto47:{pick:6,pool:47,specials:[],system:true,short:'Lotto 6/47'},
-  lotto50:{pick:6,pool:50,specials:[],system:true,short:'Lotto 6/50'},
-  lotto53:{pick:6,pool:53,specials:[],system:true,short:'Lotto 6/53'},
-  lotto54:{pick:6,pool:54,specials:[],system:true,short:'Lotto 6/54'},
-  lotto55:{pick:6,pool:55,specials:[],system:true,short:'Lotto 6/55'},
-  lotto58:{pick:6,pool:58,specials:[],system:true,short:'Lotto 6/58'},
-  lotto59:{pick:6,pool:59,specials:[],system:true,short:'Lotto 6/59'},
-  lotto7_37:{pick:7,pool:37,specials:[],system:true,short:'Lotto 7/37'},
-  lotto7_47:{pick:7,pool:47,specials:[],system:true,short:'Lotto 7/47'},
-  lotto7_52:{pick:7,pool:52,specials:[],system:true,short:'Lotto 7/52'},
+  lucky6:{pick:6,pool:49,specials:[],system:true,short:'Lotto (pick 6 from 49)'},
+  lotto36:{pick:6,pool:36,specials:[],system:true,short:'Lotto (pick 6 from 36)'},
+  lotto40:{pick:6,pool:40,specials:[],system:true,short:'Lotto (pick 6 from 40)'},
+  lotto42:{pick:6,pool:42,specials:[],system:true,short:'Lotto (pick 6 from 42)'},
+  lotto43:{pick:6,pool:43,specials:[],system:true,short:'Lotto (pick 6 from 43)'},
+  lotto44:{pick:6,pool:44,specials:[],system:true,short:'Lotto (pick 6 from 44)'},
+  lotto45:{pick:6,pool:45,specials:[],system:true,short:'Lotto (pick 6 from 45)'},
+  lotto46:{pick:6,pool:46,specials:[],system:true,short:'Lotto (pick 6 from 46)'},
+  lotto47:{pick:6,pool:47,specials:[],system:true,short:'Lotto (pick 6 from 47)'},
+  lotto50:{pick:6,pool:50,specials:[],system:true,short:'Lotto (pick 6 from 50)'},
+  lotto53:{pick:6,pool:53,specials:[],system:true,short:'Lotto (pick 6 from 53)'},
+  lotto54:{pick:6,pool:54,specials:[],system:true,short:'Lotto (pick 6 from 54)'},
+  lotto55:{pick:6,pool:55,specials:[],system:true,short:'Lotto (pick 6 from 55)'},
+  lotto58:{pick:6,pool:58,specials:[],system:true,short:'Lotto (pick 6 from 58)'},
+  lotto59:{pick:6,pool:59,specials:[],system:true,short:'Lotto (pick 6 from 59)'},
+  lotto7_37:{pick:7,pool:37,specials:[],system:true,short:'Lotto (pick 7 from 37)'},
+  lotto7_47:{pick:7,pool:47,specials:[],system:true,short:'Lotto (pick 7 from 47)'},
+  lotto7_52:{pick:7,pool:52,specials:[],system:true,short:'Lotto (pick 7 from 52)'},
   doublecolour:{pick:6,pool:33,specials:[{count:1,pool:16,name:'Blue Ball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Double Colour Ball',fmt:'6/33 + 1/16'},
   powerballau:{pick:7,pool:35,specials:[{count:1,pool:20,name:'Powerball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Powerball AU',fmt:'7/35 + 1/20'},
   mega:{pick:5,pool:70,specials:[{count:1,pool:24,name:'Mega Ball',anchors:[],dreamAnchors:'none'}],system:false,short:'Mega Millions',fmt:'5/70 + Mega Ball 1/24'},
@@ -388,42 +388,42 @@ const GAMES={
   '4d':{pick:4,pool:10,specials:[],system:false,fourD:true,short:'4D'}
 };
 const LOTTO_POOLS={};Object.keys(GAMES).forEach(function(k){if(GAMES[k].pick===6&&!GAMES[k].specials.length)LOTTO_POOLS[k]=GAMES[k].pool});
-const US_MULTI=[['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/24)','Mega Millions'],['lottoamerica','Lotto America (5/52 + 1/10)','Lotto America']];
+const US_MULTI=[['powerball','Powerball (pick 5 from 69 + 1 special from 26)','Powerball'],['mega','Mega Millions (pick 5 from 70 + 1 special from 24)','Mega Millions'],['lottoamerica','Lotto America (pick 5 from 52 + 1 special from 10)','Lotto America']];
 const US_STATES=[
   {id:'all',name:'All USA (multi-state)',games:[]},
-  {id:'ca',name:'California',games:[['superlottoplus','SuperLotto Plus (5/47 + 1/27)','SuperLotto Plus']]},
-  {id:'tx',name:'Texas',games:[['lotto54','Lotto Texas (6/54)','Lotto Texas']]},
-  {id:'fl',name:'Florida',games:[['lotto53','Florida Lotto (6/53)','Florida Lotto']]},
-  {id:'ny',name:'New York',games:[['lotto59','New York Lotto (6/59)','New York Lotto']]},
-  {id:'il',name:'Illinois',games:[['lotto50','Illinois Lotto (6/50)','Illinois Lotto']]},
-  {id:'oh',name:'Ohio',games:[['lucky6','Classic Lotto (6/49)','Classic Lotto']]},
-  {id:'pa',name:'Pennsylvania',games:[['lucky6','Match 6 (6/49)','Match 6']]},
-  {id:'mi',name:'Michigan',games:[['lotto47','Lotto 47 (6/47)','Lotto 47']]},
-  {id:'ga',name:'Georgia',games:[['fantasy5','Fantasy 5 (5/42)','Fantasy 5']]},
-  {id:'az',name:'Arizona',games:[['lotto40','The Pick (6/40)','The Pick']]},
-  {id:'co',name:'Colorado',games:[['lotto40','Colorado Lotto+ (6/40)','Colorado Lotto+']]},
-  {id:'wa',name:'Washington',games:[['lucky6','Washington Lotto (6/49)','Washington Lotto']]},
-  {id:'ma',name:'Massachusetts',games:[['lotto44','Megabucks (6/44)','Megabucks']]},
-  {id:'nj',name:'New Jersey',games:[['lotto46','Pick-6 (6/46)','Pick-6']]},
-  {id:'in',name:'Indiana',games:[['lotto46','Hoosier Lotto (6/46)','Hoosier Lotto']]},
-  {id:'mo',name:'Missouri',games:[['lotto42','MO Millions (6/42)','MO Millions']]},
-  {id:'mn',name:'Minnesota',games:[['gopher5','Gopher 5 (5/47)','Gopher 5']]},
-  {id:'other',name:'Other state',games:[['lucky6','Lotto 6/49','Lotto 6/49']]}
+  {id:'ca',name:'California',games:[['superlottoplus','SuperLotto Plus (pick 5 from 47 + 1 special from 27)','SuperLotto Plus']]},
+  {id:'tx',name:'Texas',games:[['lotto54','Lotto Texas (pick 6 from 54)','Lotto Texas']]},
+  {id:'fl',name:'Florida',games:[['lotto53','Florida Lotto (pick 6 from 53)','Florida Lotto']]},
+  {id:'ny',name:'New York',games:[['lotto59','New York Lotto (pick 6 from 59)','New York Lotto']]},
+  {id:'il',name:'Illinois',games:[['lotto50','Illinois Lotto (pick 6 from 50)','Illinois Lotto']]},
+  {id:'oh',name:'Ohio',games:[['lucky6','Classic Lotto (pick 6 from 49)','Classic Lotto']]},
+  {id:'pa',name:'Pennsylvania',games:[['lucky6','Match 6 (pick 6 from 49)','Match 6']]},
+  {id:'mi',name:'Michigan',games:[['lotto47','Lotto 47 (pick 6 from 47)','Lotto 47']]},
+  {id:'ga',name:'Georgia',games:[['fantasy5','Fantasy 5 (pick 5 from 42)','Fantasy 5']]},
+  {id:'az',name:'Arizona',games:[['lotto40','The Pick (pick 6 from 40)','The Pick']]},
+  {id:'co',name:'Colorado',games:[['lotto40','Colorado Lotto+ (pick 6 from 40)','Colorado Lotto+']]},
+  {id:'wa',name:'Washington',games:[['lucky6','Washington Lotto (pick 6 from 49)','Washington Lotto']]},
+  {id:'ma',name:'Massachusetts',games:[['lotto44','Megabucks (pick 6 from 44)','Megabucks']]},
+  {id:'nj',name:'New Jersey',games:[['lotto46','Pick-6 (pick 6 from 46)','Pick-6']]},
+  {id:'in',name:'Indiana',games:[['lotto46','Hoosier Lotto (pick 6 from 46)','Hoosier Lotto']]},
+  {id:'mo',name:'Missouri',games:[['lotto42','MO Millions (pick 6 from 42)','MO Millions']]},
+  {id:'mn',name:'Minnesota',games:[['gopher5','Gopher 5 (pick 5 from 47)','Gopher 5']]},
+  {id:'other',name:'Other state',games:[['lucky6','Lotto (pick 6 from 49)','Lotto (pick 6 from 49)']]}
 ];
 const COUNTRIES=[
-  {id:'sg',name:'Singapore',games:[['lucky6','TOTO (6/49)','TOTO'],['4d','4D (4 digits)','4D']]},
-  {id:'my',name:'Malaysia',games:[['lotto58','Supreme (6/58)','Supreme'],['lotto55','Power (6/55)','Power'],['lotto50','Star (6/50)','Star'],['4d','4D (4 digits)','4D']]},
-  {id:'ph',name:'Philippines',games:[['lotto42','Lotto 6/42','Lotto 6/42'],['lotto45','Mega Lotto 6/45','Mega Lotto 6/45'],['lucky6','Super Lotto 6/49','Super Lotto 6/49'],['lotto55','Grand Lotto 6/55','Grand Lotto 6/55'],['lotto58','Ultra Lotto 6/58','Ultra Lotto 6/58']]},
+  {id:'sg',name:'Singapore',games:[['lucky6','TOTO (pick 6 from 49)','TOTO'],['4d','4D (4 digits)','4D']]},
+  {id:'my',name:'Malaysia',games:[['lotto58','Supreme (pick 6 from 58)','Supreme'],['lotto55','Power (pick 6 from 55)','Power'],['lotto50','Star (pick 6 from 50)','Star'],['4d','4D (4 digits)','4D']]},
+  {id:'ph',name:'Philippines',games:[['lotto42','Lotto (pick 6 from 42)','Lotto (pick 6 from 42)'],['lotto45','Mega Lotto 6/45','Mega Lotto 6/45'],['lucky6','Super Lotto 6/49','Super Lotto 6/49'],['lotto55','Grand Lotto 6/55','Grand Lotto 6/55'],['lotto58','Ultra Lotto 6/58','Ultra Lotto 6/58']]},
   {id:'us',name:'United States',games:US_MULTI},
-  {id:'uk',name:'United Kingdom',games:[['lotto59','UK Lotto (6/59)','UK Lotto']]},
-  {id:'eu',name:'Europe',games:[['euro','EuroMillions (5/50 + 2 stars)','EuroMillions'],['lucky6','Lotto 6/49','Lotto 6/49']]},
-  {id:'au',name:'Australia',games:[['lotto45','Saturday Lotto (6/45)','Saturday Lotto'],['lotto7_47','Oz Lotto (7/47)','Oz Lotto'],['powerballau','Powerball AU (7/35 + 1/20)','Powerball AU']]},
-  {id:'ca',name:'Canada',games:[['lucky6','Lotto 6/49','Lotto 6/49'],['lotto7_52','Lotto Max (7/52)','Lotto Max']]},
-  {id:'jp',name:'Japan',games:[['lotto43','Loto 6 (6/43)','Loto 6'],['lotto7_37','Loto 7 (7/37)','Loto 7']]},
-  {id:'kr',name:'South Korea',games:[['lotto45','Lotto 6/45','Lotto 6/45']]},
-  {id:'cn',name:'China',games:[['doublecolour','Double Colour Ball (6/33 + 1/16)','Double Colour Ball'],['superlottocn','Super Lotto (5/35 + 2/12)','Super Lotto']]},
+  {id:'uk',name:'United Kingdom',games:[['lotto59','UK Lotto (pick 6 from 59)','UK Lotto']]},
+  {id:'eu',name:'Europe',games:[['euro','EuroMillions (pick 5 from 50 + 2 stars)','EuroMillions'],['lucky6','Lotto (pick 6 from 49)','Lotto (pick 6 from 49)']]},
+  {id:'au',name:'Australia',games:[['lotto45','Saturday Lotto (pick 6 from 45)','Saturday Lotto'],['lotto7_47','Oz Lotto (pick 7 from 47)','Oz Lotto'],['powerballau','Powerball AU (pick 7 from 35 + 1 special from 20)','Powerball AU']]},
+  {id:'ca',name:'Canada',games:[['lucky6','Lotto (pick 6 from 49)','Lotto (pick 6 from 49)'],['lotto7_52','Lotto Max (pick 7 from 52)','Lotto Max']]},
+  {id:'jp',name:'Japan',games:[['lotto43','Loto 6 (pick 6 from 43)','Loto 6'],['lotto7_37','Loto 7 (pick 7 from 37)','Loto 7']]},
+  {id:'kr',name:'South Korea',games:[['lotto45','Lotto (pick 6 from 45)','Lotto (pick 6 from 45)']]},
+  {id:'cn',name:'China',games:[['doublecolour','Double Colour Ball (pick 6 from 33 + 1 special from 16)','Double Colour Ball'],['superlottocn','Super Lotto (pick 5 from 35 + 2 special from 12)','Super Lotto']]},
   {id:'in',name:'India',games:[['lucky6','Classic 6/49 (generic format)','Classic 6/49']]},
-  {id:'other',name:'Other / Global',games:[['lotto36','Lotto 6/36','Lotto 6/36'],['lotto42','Lotto 6/42','Lotto 6/42'],['lotto43','Lotto 6/43','Lotto 6/43'],['lotto45','Lotto 6/45','Lotto 6/45'],['lucky6','Lotto 6/49','Lotto 6/49'],['lotto50','Lotto 6/50','Lotto 6/50'],['lotto55','Lotto 6/55','Lotto 6/55'],['lotto58','Lotto 6/58','Lotto 6/58'],['lotto59','Lotto 6/59','Lotto 6/59'],['lotto7_37','Lotto 7/37','Lotto 7/37'],['lotto7_47','Lotto 7/47','Lotto 7/47'],['lotto7_52','Lotto 7/52','Lotto 7/52'],['4d','4D (4 digits)','4D'],['powerball','Powerball (5/69 + 1/26)','Powerball'],['mega','Mega Millions (5/70 + 1/24)','Mega Millions'],['euro','EuroMillions (5/50 + 2 stars)','EuroMillions']]}
+  {id:'other',name:'Other / Global',games:[['lotto36','Lotto (pick 6 from 36)','Lotto (pick 6 from 36)'],['lotto42','Lotto (pick 6 from 42)','Lotto (pick 6 from 42)'],['lotto43','Lotto (pick 6 from 43)','Lotto (pick 6 from 43)'],['lotto45','Lotto (pick 6 from 45)','Lotto (pick 6 from 45)'],['lucky6','Lotto (pick 6 from 49)','Lotto (pick 6 from 49)'],['lotto50','Lotto (pick 6 from 50)','Lotto (pick 6 from 50)'],['lotto55','Lotto (pick 6 from 55)','Lotto (pick 6 from 55)'],['lotto58','Lotto (pick 6 from 58)','Lotto (pick 6 from 58)'],['lotto59','Lotto (pick 6 from 59)','Lotto (pick 6 from 59)'],['lotto7_37','Lotto (pick 7 from 37)','Lotto (pick 7 from 37)'],['lotto7_47','Lotto (pick 7 from 47)','Lotto (pick 7 from 47)'],['lotto7_52','Lotto (pick 7 from 52)','Lotto (pick 7 from 52)'],['4d','4D (4 digits)','4D'],['powerball','Powerball (pick 5 from 69 + 1 special from 26)','Powerball'],['mega','Mega Millions (pick 5 from 70 + 1 special from 24)','Mega Millions'],['euro','EuroMillions (pick 5 from 50 + 2 stars)','EuroMillions']]}
 ];
 function gamesFor(countryId,stateId){
   const c=COUNTRIES.find(function(x){return x.id===countryId})||COUNTRIES[0];
@@ -924,8 +924,13 @@ function saveLuckCard(res){
   x.fillStyle='#F7B32B';x.font='bold 64px sans-serif';x.textAlign='center';x.fillText('Daily Huat ✦',540,150);
   let _t=res.name+"'s "+res.label+' numbers';let _fs=44;x.font='bold '+_fs+'px sans-serif';while(x.measureText(_t).width>920&&_fs>24){_fs-=2;x.font='bold '+_fs+'px sans-serif'}x.fillStyle='#FFF6E9';x.fillText(_t,540,240);
   x.font='32px sans-serif';x.fillStyle='#E8B54D';x.fillText(new Date().toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),540,300);
-  const all=[...res.nums,...res.specials];const bw=120,gap=18;const total=all.length*bw+(all.length-1)*gap;let sx=(1080-total)/2;
-  all.forEach((n,i)=>{const special=i>=res.nums.length;x.beginPath();x.arc(sx+bw/2,560,bw/2,0,7);x.fillStyle=special?'#B91C2E':'#FFF6E9';x.fill();x.lineWidth=8;x.strokeStyle='#F7B32B';x.stroke();x.fillStyle=special?'#fff':'#2B1B3D';x.font='bold 56px sans-serif';x.fillText(n,sx+bw/2,580);sx+=bw+gap});
+  const all=[...res.nums,...res.specials];
+  const perRow=all.length>10?6:(all.length>7?Math.ceil(all.length/2):all.length);
+  const rows=Math.ceil(all.length/perRow);
+  const bw=Math.min(120,Math.floor((1080-80-(perRow-1)*18)/perRow));const gap=18;
+  const rowH=bw+30;const startY=rows>1?470:560;
+  all.forEach((n,i)=>{const special=i>=res.nums.length;const row=Math.floor(i/perRow);const col=i%perRow;const inRow=Math.min(perRow,all.length-row*perRow);const total=inRow*bw+(inRow-1)*gap;const sx=(1080-total)/2+col*(bw+gap);const cy=startY+row*rowH;
+    x.beginPath();x.arc(sx+bw/2,cy,bw/2,0,7);x.fillStyle=special?'#B91C2E':'#FFF6E9';x.fill();x.lineWidth=8;x.strokeStyle='#F7B32B';x.stroke();x.fillStyle=special?'#fff':'#2B1B3D';x.font='bold '+Math.round(bw*0.47)+'px sans-serif';x.fillText(n,sx+bw/2,cy+bw*0.17)});
   x.fillStyle='#FFF6E9';x.font='bold 40px sans-serif';x.fillText('Every Day Is a Chance to HUAT!',540,820);
   x.font='30px sans-serif';x.fillStyle='#E8B54D';x.fillText('Hope · Universe · Abundance · Timing',540,880);
   x.font='28px sans-serif';x.fillStyle='#D9C6E8';x.fillText('dailyhuat.com',540,1180);
