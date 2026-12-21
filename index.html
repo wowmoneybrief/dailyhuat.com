@@ -149,7 +149,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <input id="birth" type="date">
     <label for="game">Your game</label>
     <select id="game">
-      <option value="lucky6">Lucky Six — 6 numbers from 1 to 49</option>
+      <option value="lucky6">Lotto 6/49 — 6 numbers from 1 to 49</option>
       <option value="4d">4D (4 digits)</option>
       <option value="powerball">Powerball (5 + Powerball)</option>
       <option value="euro">EuroMillions (5 + 2 stars)</option>
@@ -157,15 +157,15 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <div id="systemWrap">
       <label for="system">Entry type</label>
       <select id="system">
-        <option value="6">Standard — 6 numbers (1 combination)</option>
-        <option value="7">System 7 — 7 numbers (7 combinations)</option>
-        <option value="8">System 8 — 8 numbers (28 combinations)</option>
-        <option value="9">System 9 — 9 numbers (84 combinations)</option>
-        <option value="10">System 10 — 10 numbers (210 combinations)</option>
-        <option value="11">System 11 — 11 numbers (462 combinations)</option>
-        <option value="12">System 12 — 12 numbers (924 combinations)</option>
+        <option value="6">Lucky 6 — 6 numbers (1 combination)</option>
+        <option value="7">Lucky 7 — 7 numbers (7 combinations)</option>
+        <option value="8">Lucky 8 — 8 numbers (28 combinations)</option>
+        <option value="9">Lucky 9 — 9 numbers (84 combinations)</option>
+        <option value="10">Lucky 10 — 10 numbers (210 combinations)</option>
+        <option value="11">Lucky 11 — 11 numbers (462 combinations)</option>
+        <option value="12">Lucky 12 — 12 numbers (924 combinations)</option>
       </select>
-      <p class="tiny">A system entry covers every 6-number combination inside your chosen numbers — more combinations, more chances, higher ticket cost.</p>
+      <p class="tiny">Lucky 7 to Lucky 12 cover every 6-number combination inside your chosen numbers — more combinations, more chances, higher ticket cost.</p>
     </div>
     <button class="gen-btn" id="genBtn" type="button">Make my numbers ✦</button>
     <div class="result" id="result">
@@ -307,7 +307,7 @@ function computeSet(name,birth,dateStr,game,systemN){
   const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const anchors=[lp,nn,...zlucky];
   let nums=[],specials=[],label='',combos='';
-  if(game==='lucky6'){const sysN=systemN||6;nums=pick(rand,sysN,49,anchors);label=sysN>6?('Lucky Six System '+sysN+' (1–49)'):'Lucky Six (1–49)';combos=sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
+  if(game==='lucky6'){const sysN=systemN||6;nums=pick(rand,sysN,49,anchors);label=sysN>6?('Lotto 6/49 · Lucky '+sysN+' (1–49)'):'Lotto 6/49 (1–49)';combos=sysN>6?('Lucky '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
   else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
   else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
@@ -359,7 +359,7 @@ function computeDream(name,birth,dateStr,game,systemN,dreamText){
   const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const into=(arr,max)=>arr.map(n=>((n-1)%max)+1);
   let nums=[],specials=[],label='',combos='';
-  if(game==='lucky6'){const sysN=systemN||6;nums=pick(rand,sysN,49,[...into(dnums,49),lp,nn,...zlucky]);label=sysN>6?('Lucky Six System '+sysN+' (1–49)'):'Lucky Six (1–49)';combos=sysN>6?('System '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
+  if(game==='lucky6'){const sysN=systemN||6;nums=pick(rand,sysN,49,[...into(dnums,49),lp,nn,...zlucky]);label=sysN>6?('Lotto 6/49 · Lucky '+sysN+' (1–49)'):'Lotto 6/49 (1–49)';combos=sysN>6?('Lucky '+sysN+' covers '+SYS_COMBOS[sysN]+' combinations of 6 numbers.'):''}
   else if(game==='powerball'){nums=pick(rand,5,69,[...into(dnums,69),lp,nn,...zlucky]);specials=pick(rand,1,26,into(dnums,26));label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,[...into(dnums,50),lp,nn,...zlucky]);specials=pick(rand,2,12,into(dnums,12));label='EuroMillions'}
   else{const digs=[];dnums.forEach(n=>{if(digs.length<4)digs.push(n%10)});if(digs.length<4)digs.push(lp%10);if(digs.length<4)digs.push(nn%10);while(digs.length<4)digs.push(Math.floor(rand()*10));nums=digs.slice(0,4);label='4D'}
