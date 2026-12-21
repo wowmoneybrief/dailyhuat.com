@@ -235,6 +235,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <p class="use-line">Use these numbers on your ticket — or just enjoy today's ritual.</p>
       <div class="result-actions">
         <button class="copy-btn" id="dreamCopyBtn" type="button">Copy my numbers</button>
+        <button class="share-btn" id="dreamShareBtn" type="button">Save as a picture</button>
       </div>
       <div id="dreamCombosWrap"></div>
       <div class="why" id="dreamWhy"></div>
@@ -797,7 +798,7 @@ $('dreamBtn').addEventListener('click',function(){
   $('dreamWhy').innerHTML='<b>How your dream became numbers:</b> '+(r.matched.length?('old dream folklore links <b>'+r.matched.join(', ')+'</b> to '+r.dreamNumbers.join(', ')+'. '):'no folklore symbol matched, so we turned your words themselves into numbers. ')+'We blended those with your life-path number <b>'+r.lp+'</b> (from your birthdate), your name number <b>'+r.nn+'</b> and Year of the <b>'+r.animal+'</b> luck ('+r.zlucky.join(', ')+'). Dream numbers are folklore fun — draws are random. ✦';
   $('dreamResult').classList.add('show');
   buildCombosUI($('dreamCombosWrap'),r,v.game);
-  lastDream={r:r,game:v.game};
+  lastDream={name:v.name,nums:r.nums,specials:r.specials,label:'dream '+r.label,r:r,game:v.game};
   $('dreamResult').scrollIntoView({behavior:'smooth',block:'start'});
 });
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -839,10 +840,11 @@ function showCalDay(ds){
   let tags='<span class="tag">Personal day '+pd+'</span>';
   if(isPower)tags+='<span class="tag gold">✦ Power day</span>';
   if(isZod)tags+='<span class="tag">Year of the '+r.animal+' favourable</span>';
-  $('calDetail').innerHTML='<div class="for" style="font-weight:700;color:var(--plum)">'+v.name+' — '+nice+'</div><div class="cal-tags">'+tags+'</div><div class="balls" id="calBalls"></div><div class="luckycolor">'+colorHTML(r.color)+'</div>'+(r.combos?'<div class="combos">'+r.combos+'</div>':'')+'<div id="calCombosWrap"></div><div class="result-actions"><button class="copy-btn" id="calCopyBtn" type="button">Copy these numbers</button></div><p class="tiny">'+r.label+' · These are the exact numbers the generator gives for that day.</p>';
+  $('calDetail').innerHTML='<div class="for" style="font-weight:700;color:var(--plum)">'+v.name+' — '+nice+'</div><div class="cal-tags">'+tags+'</div><div class="balls" id="calBalls"></div><div class="luckycolor">'+colorHTML(r.color)+'</div>'+(r.combos?'<div class="combos">'+r.combos+'</div>':'')+'<div id="calCombosWrap"></div><div class="result-actions"><button class="copy-btn" id="calCopyBtn" type="button">Copy these numbers</button><button class="share-btn" id="calShareBtn" type="button">Save as a picture</button></div><p class="tiny">'+r.label+' · These are the exact numbers the generator gives for that day.</p>';
   renderBalls($('calBalls'),r,v.game);
   buildCombosUI($('calCombosWrap'),r,v.game);
   $('calCopyBtn').addEventListener('click',function(){copyText(entryCopyText(r,v.game),this)});
+  $('calShareBtn').addEventListener('click',function(){saveLuckCard({name:v.name,nums:r.nums,specials:r.specials,label:r.label})});
 }
 $('calBtn').addEventListener('click',function(){
   const v=formVals();
@@ -915,21 +917,23 @@ document.querySelector('.cta').addEventListener('click',function(){setTimeout(fu
 $('system').addEventListener('change',function(){if(calSel)showCalDay(calSel)});
 $('copyBtn').addEventListener('click',function(){if(lastResult)copyText(entryCopyText(lastResult.r,lastResult.game),this)});
 $('dreamCopyBtn').addEventListener('click',function(){if(lastDream)copyText(entryCopyText(lastDream.r,lastDream.game),this)});
-$('shareBtn').addEventListener('click',function(){
-  if(!lastResult)return;
+function saveLuckCard(res){
+  if(!res)return;
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   x.fillStyle='#2B1B3D';x.fillRect(0,0,1080,1350);
   x.fillStyle='#F7B32B';x.font='bold 64px sans-serif';x.textAlign='center';x.fillText('Daily Huat ✦',540,150);
-  let _t=lastResult.name+"'s "+lastResult.label+' numbers';let _fs=44;x.font='bold '+_fs+'px sans-serif';while(x.measureText(_t).width>920&&_fs>24){_fs-=2;x.font='bold '+_fs+'px sans-serif'}x.fillStyle='#FFF6E9';x.fillText(_t,540,240);
+  let _t=res.name+"'s "+res.label+' numbers';let _fs=44;x.font='bold '+_fs+'px sans-serif';while(x.measureText(_t).width>920&&_fs>24){_fs-=2;x.font='bold '+_fs+'px sans-serif'}x.fillStyle='#FFF6E9';x.fillText(_t,540,240);
   x.font='32px sans-serif';x.fillStyle='#E8B54D';x.fillText(new Date().toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),540,300);
-  const all=[...lastResult.nums,...lastResult.specials];const bw=120,gap=18;const total=all.length*bw+(all.length-1)*gap;let sx=(1080-total)/2;
-  all.forEach((n,i)=>{const special=i>=lastResult.nums.length;x.beginPath();x.arc(sx+bw/2,560,bw/2,0,7);x.fillStyle=special?'#B91C2E':'#FFF6E9';x.fill();x.lineWidth=8;x.strokeStyle='#F7B32B';x.stroke();x.fillStyle=special?'#fff':'#2B1B3D';x.font='bold 56px sans-serif';x.fillText(n,sx+bw/2,580);sx+=bw+gap});
+  const all=[...res.nums,...res.specials];const bw=120,gap=18;const total=all.length*bw+(all.length-1)*gap;let sx=(1080-total)/2;
+  all.forEach((n,i)=>{const special=i>=res.nums.length;x.beginPath();x.arc(sx+bw/2,560,bw/2,0,7);x.fillStyle=special?'#B91C2E':'#FFF6E9';x.fill();x.lineWidth=8;x.strokeStyle='#F7B32B';x.stroke();x.fillStyle=special?'#fff':'#2B1B3D';x.font='bold 56px sans-serif';x.fillText(n,sx+bw/2,580);sx+=bw+gap});
   x.fillStyle='#FFF6E9';x.font='bold 40px sans-serif';x.fillText('Every Day Is a Chance to HUAT!',540,820);
   x.font='30px sans-serif';x.fillStyle='#E8B54D';x.fillText('Hope · Universe · Abundance · Timing',540,880);
   x.font='28px sans-serif';x.fillStyle='#D9C6E8';x.fillText('dailyhuat.com',540,1180);
   x.font='24px sans-serif';x.fillText('For entertainment only. Numbers are random. Play responsibly. 18+.',540,1240);
   const a=document.createElement('a');a.download='daily-huat-luck-card.png';a.href=c.toDataURL('image/png');a.click();
-});
+}
+$('shareBtn').addEventListener('click',function(){saveLuckCard(lastResult)});
+$('dreamShareBtn').addEventListener('click',function(){saveLuckCard(lastDream)});
 $('payBtn').addEventListener('click',function(){
   try{localStorage.setItem('dh_premium_intent','1')}catch(e){}
   $('payNote').textContent='Thank you! ✦ Counted. Join the waitlist just below and we will email you first when Premium opens. Nothing charged.';
