@@ -102,7 +102,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <input id="birth" type="date">
     <label for="game">Your game</label>
     <select id="game">
-      <option value="lucky6">Lucky Six (6 from 49)</option>
+      <option value="lucky6">Lucky Six — 6 numbers from 1 to 49</option>
       <option value="4d">4D (4 digits)</option>
       <option value="powerball">Powerball (5 + Powerball)</option>
       <option value="euro">EuroMillions (5 + 2 stars)</option>
@@ -207,7 +207,7 @@ document.getElementById('genBtn').addEventListener('click',function(){
   const anchors=[lp,nn,...zlucky];
   const ballsEl=document.getElementById('balls');ballsEl.innerHTML='';
   let nums=[],specials=[],label='';
-  if(game==='lucky6'){nums=pick(rand,6,49,anchors);label='Lucky Six 6/49'}
+  if(game==='lucky6'){nums=pick(rand,6,49,anchors);label='Lucky Six (1–49)'}
   else if(game==='powerball'){nums=pick(rand,5,69,anchors);specials=pick(rand,1,26,[lp]);label='Powerball'}
   else if(game==='euro'){nums=pick(rand,5,50,anchors);specials=pick(rand,2,12,[nn,lp]);label='EuroMillions'}
   else{nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);label='4D'}
