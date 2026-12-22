@@ -1118,6 +1118,10 @@ $('oneTapBtn').addEventListener('click',function(){$('genBtn').click()});
 $('changeDetailsBtn').addEventListener('click',function(){$('name').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('name').focus()},450)});
 $('forgetBtn').addEventListener('click',function(){
   try{localStorage.removeItem(PROFILE_KEY)}catch(e){}
+  $('name').value='';applyBirthDate('');applyBirthTime('');
+  var tg=$('rememberToggle');if(tg)tg.checked=false;
+  var tw=$('rememberToggleWrap');if(tw)tw.style.display='';
+  $('result').classList.remove('show');
   $('rememberBar').classList.remove('show');
   $('optinCard').classList.remove('show');
   const n=$('rememberNote');n.textContent='';
