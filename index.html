@@ -170,6 +170,22 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 @media (max-width:430px){.cal-day{font-size:14px;border-radius:9px}.cal-grid{gap:4px}}
 @media (max-width:365px){.cal-day{font-size:13px}}
 .luckycolor{flex-wrap:wrap;text-align:center}
+.time-row{display:flex;align-items:stretch;gap:8px}
+.time-row select{width:auto;flex:1 1 0;min-width:0;padding:11px 8px;text-align:center}
+.time-colon{align-self:center;font-weight:800;font-size:20px;color:var(--plum)}
+.ampm{display:flex;gap:8px;flex:1.35 1 0}
+.ampm-btn{flex:1;min-height:50px;border-radius:12px;border:2.5px solid #E4CFA8;background:#FFF6E9;color:var(--plum);font-weight:800;font-size:18px;cursor:pointer;padding:10px 4px}
+.ampm-btn.sel{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 10px rgba(185,28,46,.35)}
+.ampm-btn:focus-visible,.time-clear:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.time-meta{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.time-meta.show{display:flex}
+.time-status{font-size:13.5px;font-weight:700;color:var(--plum)}
+.date-row{display:flex;gap:8px}
+.date-row select{width:auto;min-width:0;padding:11px 8px;text-align:center}
+.date-row #birthDay{flex:1 1 0}.date-row #birthMonth{flex:1.35 1 0}.date-row #birthYear{flex:1.15 1 0}
+.birth-status{display:none;font-size:13.5px;font-weight:700;color:var(--plum);margin-top:6px}
+.birth-status.show{display:block}
+.time-clear{background:none;border:none;color:var(--red);font-weight:800;font-size:14px;cursor:pointer;text-decoration:underline;padding:4px 2px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -203,11 +219,26 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <label for="name">Your name (or a nickname)</label>
     <input id="name" type="text" placeholder="e.g. Mei Ling" autocomplete="name">
     <p class="help">A nickname is fine — your name in any language works, and it becomes one of your numbers.</p>
-    <label for="birth">Your birthdate</label>
-    <input id="birth" type="date">
+    <label id="birthLabel">Your birthdate</label>
+    <div class="date-row" role="group" aria-labelledby="birthLabel">
+      <select id="birthDay" aria-label="Birth day"><option value="">Day</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
+      <select id="birthMonth" aria-label="Birth month"><option value="">Month</option><option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option><option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option><option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select>
+      <select id="birthYear" aria-label="Birth year"><option value="">Year</option></select>
+    </div>
+    <p class="birth-status" id="birthStatus" role="status"></p>
+    <p class="err" id="birthDateErr" role="alert"></p>
     <p class="help">Only used to make your numbers — stored on this phone only if you tap Remember me; never sent to us.</p>
-    <label for="birthTime">Time of birth (optional)</label>
-    <input id="birthTime" type="time">
+    <label id="birthTimeLabel">Time of birth (optional)</label>
+    <div class="time-row" role="group" aria-labelledby="birthTimeLabel">
+      <select id="birthHour" aria-label="Birth hour"><option value="">Hour</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+      <span class="time-colon" aria-hidden="true">:</span>
+      <select id="birthMinute" aria-label="Birth minute"><option value="">Min</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option></select>
+      <div class="ampm" role="group" aria-label="AM or PM">
+        <button class="ampm-btn" id="amBtn" type="button" aria-pressed="false">AM</button>
+        <button class="ampm-btn" id="pmBtn" type="button" aria-pressed="false">PM</button>
+      </div>
+    </div>
+    <div class="time-meta" id="birthTimeMeta"><span class="time-status" id="birthTimeStatus" role="status"></span><button class="time-clear" id="birthTimeClear" type="button">Clear time</button></div>
     <p class="help">Optional — adds your birth time to your personal numbers. Leave blank if you don't know it.</p>
     <p class="err" id="formErr" role="alert"></p>
     <label for="country">Your country</label>
@@ -723,6 +754,7 @@ function(c){return 'Your numbers carry your fingerprints: life-path <b>'+c.lp+'<
 function(c){return 'Fresh for '+c.day+', '+c.name+' — life-path <b>'+c.lp+'</b>, name number <b>'+c.nn+'</b> and Year of the <b>'+c.animal+'</b> luck ('+c.zl+') mixed with today\'s date. '+c.mid+' Today\'s lucky colour: '+c.color+'. ✦'},
 function(c){return 'From your birthdate comes life-path <b>'+c.lp+'</b>; from your name, <b>'+c.nn+'</b>; from the Year of the <b>'+c.animal+'</b>, '+c.zl+'. '+c.mid+' A small morning ritual, just for fun. ✦'}
 ];
+function fmtBirthTime(t){const m=/^(\d{2}):(\d{2})$/.exec(t||'');if(!m)return t||'';const H=+m[1];return (H%12||12)+':'+m[2]+' '+(H>=12?'PM':'AM')}
 function explain(r,name,birth,dateStr,game,systemN,opts){
   const g=GAMES[game]||GAMES.lucky6;
   const meta=metaFor(opts,game);
@@ -754,7 +786,7 @@ function explain(r,name,birth,dateStr,game,systemN,opts){
   const ctx={name:name,day:dayName,lp:r.lp,nn:r.nn,animal:r.animal,zl:r.zlucky.join(', '),color:r.color[0],anchor:anchor,game:gameClause,mid:mid};
   const idx=hashStr(name.toLowerCase()+'|'+birth+'|'+dateStr+'|'+game+'|why')%WHY_TEMPLATES.length;
   let out=WHY_TEMPLATES[idx](ctx);
-  if(opts&&opts.birthTime)out+=' Your birth time (<b>'+opts.birthTime+'</b>) is woven in too — that is what makes this set more personal.';
+  if(opts&&opts.birthTime)out+=' Your birth time (<b>'+fmtBirthTime(opts.birthTime)+'</b>) is woven in too — that is what makes this set more personal.';
   return out;
 }
 
@@ -762,9 +794,75 @@ function explain(r,name,birth,dateStr,game,systemN,opts){
 function $(id){return document.getElementById(id)}
 function formVals(){
   const go=$('game').selectedOptions[0];
-  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,birthTime:$('birthTime').value,country:$('country').value,state:$('state').value,game:$('game').value,disp:go?go.dataset.disp:'',systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
+  return {name:$('name').value.trim()||'Friend',birth:birthValue(),birthTime:birthTimeValue(),country:$('country').value,state:$('state').value,game:$('game').value,disp:go?go.dataset.disp:'',systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
 }
 function optsOf(v){return {disp:v.disp,country:v.country,state:v.state,birthTime:v.birthTime||''}}
+/* Custom birth-time picker: big AM/PM toggles (native picker AM/PM too faint, James 22 Dec) */
+let birthAmpm='';
+function birthTimeValue(){
+  const h=$('birthHour').value;
+  if(!h||!birthAmpm)return '';
+  const m=$('birthMinute').value||'00';
+  const H=(+h%12)+(birthAmpm==='PM'?12:0);
+  return String(H).padStart(2,'0')+':'+m;
+}
+function syncBirthTimeUI(){
+  $('amBtn').classList.toggle('sel',birthAmpm==='AM');
+  $('pmBtn').classList.toggle('sel',birthAmpm==='PM');
+  $('amBtn').setAttribute('aria-pressed',birthAmpm==='AM'?'true':'false');
+  $('pmBtn').setAttribute('aria-pressed',birthAmpm==='PM'?'true':'false');
+  const any=$('birthHour').value||$('birthMinute').value||birthAmpm;
+  const t=birthTimeValue();
+  $('birthTimeMeta').classList.toggle('show',!!any);
+  $('birthTimeStatus').textContent=t?('✓ '+fmtBirthTime(t)+' — woven into your numbers.'):'Pick the hour and AM or PM to use your birth time.';
+}
+function setBirthAmpm(v){birthAmpm=(birthAmpm===v?'':v);syncBirthTimeUI()}
+function applyBirthTime(t){
+  const m=/^(\d{2}):(\d{2})$/.exec(t||'');
+  if(!m){$('birthHour').value='';$('birthMinute').value='';birthAmpm='';syncBirthTimeUI();return}
+  const H=+m[1];
+  $('birthHour').value=String(H%12||12);
+  $('birthMinute').value=m[2];
+  birthAmpm=H>=12?'PM':'AM';
+  syncBirthTimeUI();
+}
+$('amBtn').addEventListener('click',function(){setBirthAmpm('AM')});
+$('pmBtn').addEventListener('click',function(){setBirthAmpm('PM')});
+$('birthHour').addEventListener('change',function(){if(this.value&&!$('birthMinute').value)$('birthMinute').value='00';syncBirthTimeUI()});
+$('birthMinute').addEventListener('change',syncBirthTimeUI);
+$('birthTimeClear').addEventListener('click',function(){applyBirthTime('')});
+syncBirthTimeUI();
+/* Custom birthdate picker: Day/Month/Year selects (native dd/mm/yyyy separators deletable, James 22 Dec) */
+(function(){const y=$('birthYear');const nowY=+sgtToday().slice(0,4);for(let yr=nowY;yr>=1900;yr--){const o=document.createElement('option');o.value=String(yr);o.textContent=String(yr);y.appendChild(o)}})();
+function birthState(){
+  const d=$('birthDay').value,m=$('birthMonth').value,y=$('birthYear').value;
+  if(!d||!m||!y)return{value:'',error:(d||m||y)?'incomplete':'blank'};
+  const dt=new Date(Date.UTC(+y,+m-1,+d));
+  if(dt.getUTCFullYear()!==+y||dt.getUTCMonth()!==+m-1||dt.getUTCDate()!==+d)return{value:'',error:'invalid'};
+  const v=y+'-'+m+'-'+d;
+  if(v>sgtToday())return{value:'',error:'future'};
+  return{value:v,error:''};
+}
+function birthValue(){return birthState().value}
+function syncBirthDateUI(force){
+  const st=birthState();
+  const err=$('birthDateErr'),ok=$('birthStatus');
+  if(st.error==='invalid'||st.error==='future'){
+    err.textContent=st.error==='future'?'That birthdate is in the future — check the year.':"That date doesn't exist — check the day and month. February has 28 days (29 in a leap year).";
+    err.classList.add('show');ok.classList.remove('show');
+  }else{
+    err.textContent='';err.classList.remove('show');
+    if(st.value){const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];ok.textContent='✓ '+ (+st.value.slice(8,10))+' '+MON[+st.value.slice(5,7)-1]+' '+st.value.slice(0,4);ok.classList.add('show')}
+    else ok.classList.remove('show');
+  }
+  return st;
+}
+function applyBirthDate(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+  $('birthYear').value=m?m[1]:'';$('birthMonth').value=m?m[2]:'';$('birthDay').value=m?m[3]:'';
+  syncBirthDateUI();
+}
+['birthDay','birthMonth','birthYear'].forEach(function(id){$(id).addEventListener('change',function(){const st=syncBirthDateUI();if(st.value){calSel=sgtToday();renderCalendar();showCalDay(calSel)}})});
 function renderBalls(el,r,game){
   el.innerHTML='';
   r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
@@ -816,9 +914,14 @@ function showErr(id,msg){
 }
 function clearErr(id){const e=$(id);if(e){e.textContent='';e.classList.remove('show')}}
 function needBirth(errId){
-  showErr(errId,'Add your birthdate first — your numbers are made from it.');
+  const st=birthState();
+  const msg=st.error==='invalid'?"That date doesn't exist — check the day and month. February has 28 days (29 in a leap year)."
+    :st.error==='future'?'That birthdate is in the future — check the year.'
+    :'Add your birthdate first — pick your day, month and year. Your numbers are made from it.';
+  showErr(errId,msg);syncBirthDateUI(true);
   $('generator').scrollIntoView({behavior:'smooth',block:'start'});
-  setTimeout(function(){$('birth').focus()},450);
+  const target=st.error?$('birthDay'):(!$('birthDay').value?$('birthDay'):(!$('birthMonth').value?$('birthMonth'):$('birthYear')));
+  setTimeout(function(){target.focus()},450);
 }
 let lastResult=null;
 let lastDream=null;
@@ -854,7 +957,7 @@ $('dreamBtn').addEventListener('click',function(){
   renderBalls($('dreamBalls'),r,v.game);
   $('dreamColor').innerHTML=colorHTML(r.color);
   $('dreamCombos').textContent=r.combos;
-  $('dreamWhy').innerHTML='<b>How your dream became numbers:</b> '+(r.matched.length?('old dream folklore links <b>'+r.matched.join(', ')+'</b> to '+r.dreamNumbers.join(', ')+'. '):'no folklore symbol matched, so we turned your words themselves into numbers. ')+(v.birthTime?('Your birth time (<b>'+v.birthTime+'</b>) is woven in too. '):'')+'We blended those with your life-path number <b>'+r.lp+'</b> (from your birthdate), your name number <b>'+r.nn+'</b> and Year of the <b>'+r.animal+'</b> luck ('+r.zlucky.join(', ')+'). Dream numbers are folklore fun — draws are random. ✦';
+  $('dreamWhy').innerHTML='<b>How your dream became numbers:</b> '+(r.matched.length?('old dream folklore links <b>'+r.matched.join(', ')+'</b> to '+r.dreamNumbers.join(', ')+'. '):'no folklore symbol matched, so we turned your words themselves into numbers. ')+(v.birthTime?('Your birth time (<b>'+fmtBirthTime(v.birthTime)+'</b>) is woven in too. '):'')+'We blended those with your life-path number <b>'+r.lp+'</b> (from your birthdate), your name number <b>'+r.nn+'</b> and Year of the <b>'+r.animal+'</b> luck ('+r.zlucky.join(', ')+'). Dream numbers are folklore fun — draws are random. ✦';
   $('dreamResult').classList.add('show');
   buildCombosUI($('dreamCombosWrap'),r,v.game);
   lastDream={name:v.name,nums:r.nums,specials:r.specials,label:'dream '+r.label,r:r,game:v.game};
@@ -913,7 +1016,6 @@ $('calBtn').addEventListener('click',function(){
 });
 $('calPrev').addEventListener('click',function(){calM--;if(calM<1){calM=12;calY--}renderCalendar()});
 $('calNext').addEventListener('click',function(){calM++;if(calM>12){calM=1;calY++}renderCalendar()});
-$('birth').addEventListener('change',function(){if(this.value){calSel=sgtToday();renderCalendar();showCalDay(calSel)}});
 function buildCountries(){
   const sel=$('country');sel.innerHTML='';
   COUNTRIES.forEach(function(c){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;sel.appendChild(o)});
@@ -984,7 +1086,7 @@ function afterGenerate(v){
   $('optinCard').classList.add('show');
 }
 function applyProfile(p){
-  $('name').value=p.name||'';$('birth').value=p.birth||'';$('birthTime').value=p.birthTime||'';
+  $('name').value=p.name||'';applyBirthDate(p.birth||'');applyBirthTime(p.birthTime||'');
   if(p.country){$('country').value=p.country;$('stateWrap').style.display=(p.country==='us')?'':'none'}
   if(p.state)$('state').value=p.state;
   buildGames();
