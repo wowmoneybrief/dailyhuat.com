@@ -100,6 +100,9 @@ input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber
 .premium .price{font-size:30px;font-weight:800;color:var(--amber)}
 .premium ul{margin:12px 0 4px 20px}
 .premium li{margin:6px 0}
+.premium label{color:var(--cream)}
+.premium .tiny{color:#E9DFF5}
+.premium .ok-msg{color:var(--amber)}
 .pay-btn{width:100%;margin-top:16px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:15px;border:none;border-radius:999px;cursor:pointer}
 .pay-note{font-size:13px;color:#D9C6E8;margin-top:10px;text-align:center}
 .story p{margin-bottom:12px}
@@ -244,6 +247,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
     </div>
     <p class="also-try">Also try: <a href="#dreamSection">Dream numbers ↓</a> · <a href="#calendarSection">Your lucky calendar ↓</a></p>
+    <p class="also-try">✦ Premium: your Full Personal Set, delivered every morning — <a href="#premium">join the list</a></p>
   </section>
 
   <section class="card usp" id="howMade">
@@ -268,7 +272,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     </div>
   </section>
   <section class="card" id="dreamSection">
-    <span class="badge">Premium preview — free during launch</span>
+    <span class="badge">Premium preview — free until Premium opens</span>
     <h2><span class="star">✦</span> Dreamt something last night?</h2>
     <p class="lead">Turn it into numbers. Type a word or two from your dream — a snake, a wedding, flying over water — and we'll blend old dream folklore with your own numbers. First fill in your name and birthdate <a href="#generator">at the top</a> — your dream numbers use them too.</p>
     <label for="dream">What did you dream about?</label>
@@ -288,12 +292,13 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       </div>
       <div id="dreamCombosWrap"></div>
       <div class="why" id="dreamWhy"></div>
+      <p class="also-try">✦ Premium combines your dream with your name, birthdate and birth time — <a href="#premium">join the list</a></p>
       <p class="tiny">Dream numbers are folklore fun — draws are random. Same dream, same day = same set. Uses your name, birthdate, birth time (if you added it), country, game and how-many-numbers-on-your-ticket choice from above.</p>
     </div>
   </section>
 
   <section class="card" id="calendarSection">
-    <span class="badge">Premium preview — free during launch</span>
+    <span class="badge">Premium preview — free until Premium opens</span>
     <h2><span class="star">✦</span> Your lucky calendar</h2>
     <p class="lead">Gold days are your personal lucky days — days whose number lines up with your birthdate. Tap any day to see the numbers and lucky colour that day holds for you.</p>
     <div id="calPrompt">
@@ -317,27 +322,20 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <p class="err" id="calErr" role="alert"></p>
   </section>
 
-  <section class="card premium">
+  <section class="card premium waitlist" id="premium">
     <h2>Daily Huat Premium <span style="color:var(--amber)">✦</span></h2>
     <span class="badge">Not on sale yet — free preview</span>
-    <p>Love the ritual? Premium makes it yours, every single morning. Nothing to pay today — the features below marked “live now” are free during launch.</p>
-    <p style="margin-top:10px"><span class="price">US$4.99</span> / month <span style="font-size:14px">(when it opens)</span></p>
+    <p>Love the ritual? Premium makes it yours, every single morning. Nothing to pay today — the features below marked “live now” are free until Premium opens.</p>
+    <p style="margin-top:10px"><span class="price">US$4.99</span> / month <span style="font-size:14px">or</span> <span class="price">US$29.99</span> / year <span style="font-size:14px">(when it opens)</span></p>
     <ul>
       <li>Your personal numbers every morning — all your games, one card</li>
-      <li>Dream numbers: turn last night's dream into today's set — <b>live now as a free launch preview</b></li>
-      <li>Your lucky calendar: zodiac days, personal lucky days — <b>live now as a free launch preview</b></li>
+      <li>Dream numbers: turn last night's dream into today's set — <b>live now as a free preview until Premium opens</b></li>
+      <li>Your lucky calendar: zodiac days, personal lucky days — <b>live now as a free preview until Premium opens</b></li>
       <li>Your Full Personal Set: name + birthdate + birth time + last night's dream, combined into one set</li>
       <li>Family profiles — a personal set for everyone you love</li>
     </ul>
-    <button class="pay-btn" id="payBtn" type="button">Count me in when it opens ✦</button>
-    <p class="pay-note" id="payNote">Premium is not on sale yet. Dream numbers and the lucky calendar above are free during launch — tap to tell us you'd join Premium. No payment, no card, nothing charged.</p>
-  </section>
-
-  <section class="card waitlist">
-    <h2><span class="star">✦</span> Be first to huat</h2>
-    <p class="lead">Daily Huat is live and free to use now. Leave your email and we'll tell you first when Premium opens. No payment, no card.</p>
     <form id="waitForm">
-      <label for="email" style="margin-top:0">Your email</label>
+      <label for="email" style="margin-top:0">Your email — be first to huat</label>
       <div class="row">
         <input id="email" type="email" placeholder="you@example.com" required>
         <button type="submit">Email me first</button>
@@ -345,7 +343,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     </form>
     <div class="ok-msg" id="okMsg">You're in! ✦ We'll email you first when Premium opens.</div>
     <p class="err" id="waitErr" role="alert"></p>
-    <p class="tiny">One email when Premium opens, plus occasional Daily Huat news. No spam, unsubscribe anytime.</p>
+    <p class="tiny">Premium is not on sale yet — no payment, no card, nothing charged. One email when Premium opens, plus occasional Daily Huat news. No spam, unsubscribe anytime.</p>
   </section>
 
   <section class="card story">
@@ -368,7 +366,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <details><summary>What do System entries and “R” mean?</summary><p>System 6 is one set of 6 numbers.</p><p>System entries let you choose extra numbers.</p><p>Every set of 6 inside them is one combination.</p><p>System 7 = 7 combinations. System 12 = 924 combinations.</p><p>Some games sell these officially: Singapore, Malaysia, the Philippines, Australia, Canada and China do.</p><p>Others, like UK Lotto and most US state games, sell each combination as its own ticket.</p><p>The result text tells you which kind your game is.</p><p>Official caps differ by game. The dropdown only offers what each game allows.</p><p>System Roll gives you 5 numbers + R.</p><p>R stands for every other number — so you cover one combination for each possible 6th number.</p><p>After generating, tap “See your combinations” to view every set.</p></details>
     <details><summary>Which games are supported?</summary><p>Pick your country (and your state in the USA) and we'll show your local games — from TOTO and 4D to Powerball, EuroMillions, Oz Lotto and more. “Other / Global” lists every format we support.</p></details>
     <details><summary>Are you affiliated with the lottery operators?</summary><p>No. Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p></details>
-    <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery, your Full Personal Set (name, birthdate, birth time and dream combined) and family profiles.</p></details>
+    <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free until Premium opens, as a Premium preview. Premium (US$4.99/month or US$29.99/year, coming soon) will add morning delivery, your Full Personal Set (name, birthdate, birth time and dream combined) and family profiles.</p></details>
     <details><summary>Can I install Daily Huat as an app?</summary><p>Yes — tap "Install Daily Huat" when it appears, or use your browser's "Add to Home Screen". Your numbers work offline too.</p></details>
   </section>
 
@@ -1046,12 +1044,6 @@ function saveLuckCard(res){
 }
 $('shareBtn').addEventListener('click',function(){saveLuckCard(lastResult)});
 $('dreamShareBtn').addEventListener('click',function(){saveLuckCard(lastDream)});
-$('payBtn').addEventListener('click',function(){
-  try{localStorage.setItem('dh_premium_intent','1')}catch(e){}
-  $('payNote').textContent='Thank you! ✦ Counted. Leave your email just below and we will email you first when Premium opens. Nothing charged.';
-  document.querySelector('.waitlist').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('email').focus({preventScroll:true})},600);
-  this.textContent='Counted ✦ Thank you';
-});
 $('waitForm').addEventListener('submit',function(e){
   e.preventDefault();
   const em=$('email').value.trim();if(!em)return;
