@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Huat 每日发 — 每一天都是发财的好机会！</title>
+<meta name="description" content="免费个人幸运号码，为你的本地彩票游戏而设，由你的出生日期、生肖和名字生成。无需注册，无需付费。纯属娱乐——号码是随机的，中奖机会不会改变。">
+<link rel="icon" href="../assets/app-icon-512.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2B1B3D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily Huat">
+<link rel="apple-touch-icon" href="../assets/app-icon-192.png">
+<meta property="og:title" content="Daily Huat 每日发 — 每一天都是发财的好机会！">
+<meta property="og:description" content="免费个人幸运号码，为你的本地彩票游戏而设，由你的出生日期、生肖和名字生成。无需注册，无需付费。纯属娱乐——号码是随机的，中奖机会不会改变。">
+<meta property="og:image" content="https://dailyhuat.com/assets/social-cover.jpg">
+<meta property="og:url" content="https://dailyhuat.com/ch/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--plum:#2B1B3D;--plum2:#3A2452;--red:#B91C2E;--amber:#F7B32B;--coral:#FF7A59;--cream:#FFF6E9;--gold:#E8B54D;--ink:#2B1B3D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.preview-bar{background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 12px;letter-spacing:.02em}
+header{background:linear-gradient(160deg,var(--plum) 55%,#4A1E3A 100%);color:var(--cream);text-align:center;padding:22px 18px 26px;position:relative;overflow:hidden}
+header::after{content:"✦ ✦ ✦";position:absolute;top:14px;right:18px;color:var(--gold);opacity:.55;font-size:14px;letter-spacing:6px}
+.brand-row{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:nowrap}
+.logo{height:150px;width:auto;max-width:46vw;object-fit:contain;background:#fff;border-radius:16px;padding:8px 12px;box-sizing:border-box}
+.mascot{height:150px;width:auto;max-width:52vw;object-fit:cover;border-radius:18px}
+@media (max-width:430px){.brand-row{gap:8px}.logo,.mascot{height:92px}header{padding:14px 14px 18px}.huat-strip{margin-top:14px}.cta{margin-top:12px;padding:12px 24px}.sub{font-size:15px;margin-top:8px}}
+.tagline{font-size:clamp(22px,5.4vw,34px);font-weight:800;margin-top:14px;line-height:1.25}
+.sub{margin-top:10px;font-size:16px;color:#F3E3C8;max-width:560px;margin-left:auto;margin-right:auto}
+.cta{display:inline-block;margin-top:16px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:14px 28px;border-radius:999px;text-decoration:none;border:none;cursor:pointer}
+.cta:hover{background:var(--gold)}
+.huat-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.huat-strip span{border:1.5px solid var(--gold);color:var(--cream);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.huat-strip b{color:var(--amber)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 10px}
+.card{background:#fff;border:2px solid #F0DFC4;border-radius:20px;padding:20px 18px;margin-bottom:20px;box-shadow:0 4px 18px rgba(43,27,61,.07)}
+h2{font-size:22px;margin-bottom:8px;color:var(--plum)}
+h2 .star{color:var(--red)}
+p.lead{color:#5A4666;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;margin:11px 0 5px;color:var(--plum)}
+input,select{width:100%;padding:11px 14px;font-size:16px;border:2px solid #E4CFA8;border-radius:12px;background:#FFFCF5;color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber)}
+.gen-btn{width:100%;margin-top:16px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:15px;border:none;border-radius:999px;cursor:pointer}
+.gen-btn:hover{background:#9E1626}
+.remember-bar{display:none;margin:4px 0 18px;text-align:center}
+.remember-bar.show{display:block}
+.remember-links{margin-top:10px;font-size:14px}
+.remember-links button{background:none;border:none;color:var(--red);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;padding:4px 8px}
+.remember-note{margin-top:8px;font-size:14px;color:var(--plum)}
+.optin-card{display:none;margin-top:18px;background:#FFF6E9;border:2px solid var(--amber);border-radius:16px;padding:16px;text-align:center}
+.optin-card.show{display:block}
+.optin-card h3{margin:0 0 6px;color:var(--plum)}
+.optin-card p{margin:0 0 12px;font-size:15px}
+.optin-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.optin-yes{background:var(--red);color:#fff;font-weight:800;font-size:16px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer}
+.optin-no{background:#fff;color:var(--plum);font-weight:700;font-size:16px;padding:12px 24px;border:2px solid var(--amber);border-radius:999px;cursor:pointer}
+.result{display:none;margin-top:22px;text-align:center}
+.result.show{display:block}
+.result .for{font-weight:700;color:var(--plum);font-size:16px}
+.balls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 6px}
+.ball{width:52px;height:52px;border-radius:50%;background:var(--cream);border:3px solid var(--amber);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:var(--plum)}
+.ball.special{background:var(--red);border-color:var(--red);color:#fff}
+.special-note{width:100%;text-align:center;font-weight:700;color:var(--red);margin-top:6px;font-size:15px}
+.ball.fourd{width:44px;height:52px;border-radius:12px}
+.why{background:#FFF6E9;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;margin-top:16px;text-align:left;font-size:15px}
+.why b{color:var(--red)}
+.share-btn{margin-top:16px;background:var(--plum);color:var(--cream);font-weight:700;font-size:15px;padding:12px 22px;border:none;border-radius:999px;cursor:pointer}
+.tiny{font-size:13px;color:#5F4A6E;margin-top:10px}
+.help{font-size:13.5px;color:#5F4A6E;margin-top:6px}
+.err{display:none;color:var(--red);font-weight:700;font-size:14.5px;margin-top:10px}
+.err.show{display:block}
+.steps{display:flex;gap:8px;margin:12px 0 2px}
+.step{flex:1;background:#FFF6E9;border:1.5px solid #F0DFC4;border-radius:12px;padding:8px 6px;text-align:center;font-size:13px;font-weight:600;color:var(--plum);line-height:1.35}
+.step b{display:block;color:var(--red);font-size:16px;margin-bottom:2px}
+.use-line{margin-top:14px;font-size:15.5px;font-weight:600;color:var(--plum)}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.copy-btn{background:var(--amber);color:var(--plum);font-weight:800;font-size:15px;padding:12px 22px;border:none;border-radius:999px;cursor:pointer}
+.copy-btn:hover{background:var(--gold)}
+.result-actions .share-btn{margin-top:0}
+.color-why{display:block;font-size:13.5px;color:#5F4A6E;font-weight:400;margin-top:2px}
+.combos-details{margin-top:16px;text-align:left;border:1.5px solid #F0DFC4;border-radius:14px;background:#FFFCF5;padding:12px 14px}
+.combos-details summary{font-weight:800;color:var(--plum);cursor:pointer;font-size:15.5px;padding:4px 0}
+.combo-head{font-weight:700;color:var(--plum);margin-top:10px;font-size:14.5px}
+.combo-box{max-height:264px;overflow:auto;border:1.5px solid #F0DFC4;border-radius:12px;padding:8px 14px;background:#fff;margin-top:8px}
+.combo-line{font-size:15px;padding:4px 0;border-bottom:1px solid #F6ECD9;color:var(--ink)}
+.combo-line:last-child{border-bottom:none}
+.combo-copy{margin-top:10px}
+.also-try{text-align:center;margin-top:16px;font-size:14.5px;color:#5F4A6E}
+.also-try a{color:var(--red);font-weight:700}
+.card[id]{scroll-margin-top:10px}
+.result{scroll-margin-top:10px}
+.premium{background:linear-gradient(150deg,var(--plum),var(--plum2));color:var(--cream);border:none}
+.premium h2{color:var(--cream)}
+.premium .price{font-size:30px;font-weight:800;color:var(--amber)}
+.premium ul{margin:12px 0 4px 20px}
+.premium li{margin:6px 0}
+.premium label{color:var(--cream)}
+.premium .tiny{color:#E9DFF5}
+.premium .ok-msg{color:var(--amber)}
+.pay-btn{width:100%;margin-top:16px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:15px;border:none;border-radius:999px;cursor:pointer}
+.pay-note{font-size:13px;color:#D9C6E8;margin-top:10px;text-align:center}
+.story p{margin-bottom:12px}
+.usp{text-align:center}
+.usp h2{font-size:24px;line-height:1.3}
+.usp .lead{max-width:560px;margin-left:auto;margin-right:auto}
+.usp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.usp-grid div.dream-box{background:linear-gradient(135deg,#FFF3D6,#FFE3A3);border:1.5px solid var(--amber,#F7B32B)}
+.usp-grid .premium-tag{display:inline-block;background:var(--amber,#F7B32B);color:#2B1B3D;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin-top:8px}
+.usp-grid div{background:#FFF6E9;border:1.5px solid #F0DFC4;border-radius:14px;padding:14px 10px}
+.usp-grid b{display:block;color:var(--red);font-size:16px;margin-bottom:4px}
+.usp-grid span{color:#5A4666;font-size:14px;line-height:1.45}
+.usp p{max-width:600px;margin:0 auto 12px;color:#5A4666}
+.usp .honest{background:#FFF6E9;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;color:var(--plum);font-weight:600;margin-bottom:0}
+@media (max-width:560px){.usp-grid{grid-template-columns:1fr}.usp-grid div{padding:12px 14px}}
+.huat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.huat-grid div{background:#FFF6E9;border:1.5px solid #F0DFC4;border-radius:14px;padding:12px 14px;text-align:center}
+.huat-grid b{display:block;font-size:17px;color:var(--red)}
+.faq details{border-bottom:1.5px solid #F0DFC4;padding:12px 2px}
+.faq summary{font-weight:700;cursor:pointer;color:var(--plum)}
+.faq p{margin-top:8px;color:#5A4666}
+.waitlist .row{display:flex;gap:10px}
+.waitlist input{flex:1}
+.waitlist button{background:var(--red);color:#fff;font-weight:800;border:none;border-radius:12px;padding:0 20px;font-size:16px;cursor:pointer;white-space:nowrap}
+.ok-msg{display:none;margin-top:14px;background:#FFF6E9;border:1.5px solid var(--gold);border-radius:12px;padding:12px 14px;font-weight:600;color:var(--plum)}
+.ok-msg.show{display:block}
+footer{background:var(--plum);color:#D9C6E8;text-align:center;padding:28px 18px 36px;font-size:13.5px;margin-top:14px}
+footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:600}
+@media (max-width:430px){.ball{width:44px;height:44px;font-size:18px}.huat-grid{grid-template-columns:1fr 1fr}.waitlist .row{flex-direction:column}.waitlist button{padding:13px}}
+@media (max-width:365px){.ball{width:36px;height:36px;font-size:15px}.balls{gap:7px}}
+.feel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feel-grid figure{margin:0}
+.feel-grid img{width:100%;border-radius:14px;display:block}
+.feel-grid figcaption{font-weight:700;color:var(--plum);margin-top:7px;font-size:15px}
+.feel-grid figcaption span{display:block;font-weight:400;color:#5A4666;font-size:13.5px}
+@media (max-width:560px){.feel-grid{grid-template-columns:1fr}}
+.luckycolor{display:flex;align-items:center;gap:.5rem;justify-content:center;margin:.6rem 0;font-weight:600}.luckycolor .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);display:inline-block}
+.combos{text-align:center;font-size:.85rem;opacity:.85;margin:.2rem 0}
+
+.badge{display:inline-block;background:var(--amber);color:var(--plum);font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;margin-bottom:10px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 2px}
+.chip{background:#FFF6E9;border:1.5px solid var(--gold);color:var(--plum);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:700}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.cal-head b{font-size:18px;color:var(--plum)}
+.cal-nav{background:var(--cream);border:2px solid #E4CFA8;color:var(--plum);font-weight:800;border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{text-align:center;font-size:12px;font-weight:800;color:#7A6488;padding:2px 0}
+.cal-day{position:relative;aspect-ratio:1;border:2px solid #F0DFC4;background:#FFFCF5;border-radius:12px;font-size:16px;font-weight:700;color:var(--plum);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.cal-day.empty{border:none;background:transparent;cursor:default}
+.cal-day.power{background:linear-gradient(150deg,#FCE9B8,#F7B32B);border-color:var(--amber)}
+.cal-day.zodiac::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:var(--red)}
+.cal-day.today{outline:3px solid var(--red);outline-offset:-3px}
+.cal-day.sel{box-shadow:0 0 0 3px var(--plum) inset}
+.cal-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#5A4666}
+.cal-legend .sw2{display:inline-block;width:14px;height:14px;border-radius:4px;background:linear-gradient(150deg,#FCE9B8,#F7B32B);border:1.5px solid var(--amber);vertical-align:-2px;margin-right:5px}
+.cal-legend .dot2{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);vertical-align:1px;margin-right:5px}
+.cal-detail{margin-top:16px;text-align:center}
+.cal-tags{margin-top:8px}
+.tag{display:inline-block;background:var(--plum);color:var(--cream);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;margin:2px}
+.tag.gold{background:var(--amber);color:var(--plum)}
+.install-card{display:none;background:linear-gradient(150deg,var(--plum),var(--plum2));color:var(--cream);border:none}
+.install-card.show{display:block}
+.install-card h2{color:var(--cream)}
+.install-card .row2{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.install-btn{background:var(--amber);color:var(--plum);font-weight:800;font-size:16px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer}
+.install-dismiss{background:transparent;color:#D9C6E8;font-weight:700;font-size:15px;padding:12px 10px;border:none;cursor:pointer;text-decoration:underline}
+@media (max-width:430px){.cal-day{font-size:14px;border-radius:9px}.cal-grid{gap:4px}}
+@media (max-width:365px){.cal-day{font-size:13px}}
+.luckycolor{flex-wrap:wrap;text-align:center}
+.time-row{display:flex;align-items:stretch;gap:8px}
+.time-row select{width:auto;flex:1 1 0;min-width:0;padding:11px 8px;text-align:center}
+.time-colon{align-self:center;font-weight:800;font-size:20px;color:var(--plum)}
+.ampm{display:flex;gap:8px;flex:1.35 1 0}
+.ampm-btn{flex:1;min-height:50px;border-radius:12px;border:2.5px solid #E4CFA8;background:#FFF6E9;color:var(--plum);font-weight:800;font-size:18px;cursor:pointer;padding:10px 4px}
+.ampm-btn.sel{background:var(--red);border-color:var(--red);color:#fff}
+.ampm-btn:focus-visible,.time-clear:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.time-meta{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.time-meta.show{display:flex}
+.time-status{font-size:13.5px;font-weight:700;color:var(--plum)}
+.date-row{display:flex;gap:8px}
+.date-row select{width:auto;min-width:0;padding:11px 8px;text-align:center}
+.date-row #birthDay{flex:1 1 0}.date-row #birthMonth{flex:1.35 1 0}.date-row #birthYear{flex:1.15 1 0}
+.birth-status{display:none;font-size:13.5px;font-weight:700;color:var(--plum);margin-top:6px}
+.birth-status.show{display:block}
+.time-clear{background:none;border:none;color:var(--red);font-weight:800;font-size:14px;cursor:pointer;text-decoration:underline;padding:4px 2px;white-space:nowrap}
+body{background:#FFF3E0}.card{border-top:4px solid #B91C2E}.lead{line-height:1.75}header .sub{font-size:18px}.huat-strip span{background:#B91C2E;color:#FFF6E9;border:1px solid #E8B54D}
+</style>
+</head>
+<body>
+
+<header>
+<div style="text-align:right;font-size:14px;margin-bottom:6px"><a href="../" onclick="try{localStorage.setItem('dailyhuat-lang','en')}catch(e){}" style="color:#F3E3C8">EN</a> <span style="color:#E8B54D">|</span> <b style="color:#F7B32B">简体中文</b></div>
+  <div class="brand-row">
+    <img class="logo" src="../assets/lockup.jpg" alt="Daily Huat 每日发 — 每一天都是发财的好机会！">
+    <img class="mascot" src="../assets/mascot-hero.jpg" alt="财神爷抱着金元宝，笑口常开">
+  </div>
+  <p class="sub">测一测你今天的运势——福气、生肖、时辰，一起为你配一组专属号码，旺一旺今天。无需注册，无需付费。纯属娱乐：开奖是随机的，中奖机会不会改变。</p>
+  <a class="cta" href="#generator">测今日运势 ✦</a>
+  <div class="huat-strip">
+    <span><b>H</b> 希望</span><span><b>U</b> 宇宙</span><span><b>A</b> 丰盛</span><span><b>T</b> 时机</span>
+  </div>
+</header>
+<main>
+  <section class="card" id="generator">
+    <h2><span class="star">✦</span> 今日运势 · 专属号码</h2>
+    <p class="lead">名字、生日、生肖、时辰——老祖宗看运势讲究这些，我们把它们配成你今天的号码。也可以为爸爸妈妈、另一半测一测，一家人一起旺。填好下面的小框，选好本地游戏，就可以了。</p>
+    <p class="lead" style="text-align:center">✦ 每组号码还附带今日旺色——穿上或带上，讨个好彩头，纯属好玩。</p>
+    <p class="lead" style="text-align:center;background:#FFF6E9;border:1px dashed #E8B54D;border-radius:12px;padding:10px">👨‍👩‍👧 为家人测一测：填家人的名字和生日，就能替他们配一组今日号码，分享给他们一起讨个好彩头。</p>
+    <div class="remember-bar" id="rememberBar">
+      <button class="gen-btn" id="oneTapBtn" type="button" style="margin-top:0">我今天的号码 ✦</button>
+      <div class="remember-links"><button id="changeDetailsBtn" type="button">修改资料</button> · <button id="forgetBtn" type="button">忘记我</button></div>
+      <p class="remember-note" id="rememberNote"></p>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b>名字、生日与时辰</div>
+      <div class="step"><b>2</b>国家、游戏和选号个数</div>
+      <div class="step"><b>3</b>测今日运势</div>
+    </div>
+    <label for="name">你的名字（或昵称）</label>
+    <input id="name" type="text" placeholder="例如：美玲" autocomplete="name">
+    <p class="help">昵称也可以——任何语言的名字都行，它会成为你的号码之一。</p>
+    <label id="birthLabel">出生日期</label>
+    <div class="date-row" role="group" aria-labelledby="birthLabel">
+      <select id="birthDay" aria-label="出生日"><option value="">日</option><option value="01">1</option><option value="02">2</option><option value="03">3</option><option value="04">4</option><option value="05">5</option><option value="06">6</option><option value="07">7</option><option value="08">8</option><option value="09">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
+      <select id="birthMonth" aria-label="出生月"><option value="">月</option><option value="01">1月</option><option value="02">2月</option><option value="03">3月</option><option value="04">4月</option><option value="05">5月</option><option value="06">6月</option><option value="07">7月</option><option value="08">8月</option><option value="09">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select>
+      <select id="birthYear" aria-label="出生年"><option value="">年</option></select>
+    </div>
+    <p class="birth-status" id="birthStatus" role="status"></p>
+    <p class="err" id="birthDateErr" role="alert"></p>
+    <p class="help">只用于在这部手机上生成你的号码，不会发送给我们。想让手机明天还记得，就勾选下面的“在这部手机上记住我”。</p>
+    <label id="birthTimeLabel">出生时辰（可选）</label>
+    <div class="time-row" role="group" aria-labelledby="birthTimeLabel">
+      <select id="birthHour" aria-label="出生时"><option value="">时</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+      <span class="time-colon" aria-hidden="true">:</span>
+      <select id="birthMinute" aria-label="出生分"><option value="">分</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option></select>
+      <div class="ampm" role="group" aria-label="AM or PM">
+        <button class="ampm-btn" id="amBtn" type="button" aria-pressed="false">AM</button>
+        <button class="ampm-btn" id="pmBtn" type="button" aria-pressed="false">PM</button>
+      </div>
+    </div>
+    <div class="time-meta" id="birthTimeMeta"><span class="time-status" id="birthTimeStatus" role="status"></span><button class="time-clear" id="birthTimeClear" type="button">清除时间</button></div>
+    <p class="help">时辰定格局——填了出生时辰，号码会更贴合你本人的运势。不知道确切时间，留空也完全可以。</p>
+    <p class="err" id="formErr" role="alert"></p>
+    <label for="country">你的国家</label>
+    <select id="country"></select>
+    <p class="help">选你的国家——我们会显示你本地的游戏。</p>
+    <div id="stateWrap" style="display:none">
+      <label for="state">你的州</label>
+      <select id="state"></select>
+      <p class="help">选你的州——我们也会显示你本地的游戏。</p>
+    </div>
+    <label for="game">你的游戏</label>
+    <select id="game"></select>
+    <p class="help">不确定？第一个就是你国家最受欢迎的游戏——从它开始。</p>
+    <div id="systemWrap">
+      <label for="system">票上选几个号码？</label>
+      <select id="system"></select>
+      <p class="help" id="systemHelp"></p>
+    </div>
+    <label id="rememberToggleWrap" style="display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-weight:600;cursor:pointer"><input type="checkbox" id="rememberToggle" style="width:22px;height:22px;accent-color:#B91C2E"> 在这部手机上记住我 <span style="font-weight:400;font-size:14px">（明天一键获取——资料只留在这部手机）</span></label>
+    <button class="gen-btn" id="genBtn" type="button">生成我的号码 ✦</button>
+    <div class="result" id="result">
+      <div class="for" id="resultFor"></div>
+      <div class="balls" id="balls"></div>
+      <div class="luckycolor" id="luckyColor"></div>
+      <div class="combos" id="combos"></div>
+      <p class="use-line">把这些号码用在你的票上——或者就享受今天的小仪式。</p>
+      <div class="result-actions">
+        <button class="copy-btn" id="copyBtn" type="button">复制我的号码</button>
+        <button class="share-btn" id="shareBtn" type="button">保存为图片</button>
+      </div>
+      <div class="optin-card" id="optinCard">
+        <h3>在这部手机上记住吗？</h3>
+        <p>下次一键就能拿到号码——不用再打字。你的资料只留在这部手机，不会发送给我们。</p>
+        <div class="optin-btns"><button class="optin-yes" id="rememberYes" type="button">记住我</button><button class="optin-no" id="rememberNo" type="button">暂时不用</button></div>
+      </div>
+      <div id="combosWrap"></div>
+      <div class="why" id="why"></div>
+      <p class="tiny">同一个人、同一天 = 同一组号码。明天再来，换一组新的。纯属娱乐——号码是随机的，中奖机会不会改变。</p>
+    </div>
+    <p class="also-try">也可以试试：<a href="#dreamSection">梦境号码 ↓</a> · <a href="#calendarSection">你的幸运日历 ↓</a></p>
+    <p class="also-try">✦ Premium：你的完整个人号码组，每天早上送达——<a href="#premium">加入名单</a></p>
+  </section>
+
+  <section class="card" id="dreamSection">
+    <span class="badge">Premium 预览——Premium 开通前免费</span>
+    <h2><span class="star">✦</span> 周公解梦 · 昨晚梦到什么了？</h2>
+    <p class="lead">把它变成号码。输入梦里的一两个词——蛇、婚礼、在水上飞——我们会把古老的解梦说法和你自己的号码混合。先在<a href="#generator">上方</a>填好名字和出生日期——梦境号码也会用到它们。</p>
+    <label for="dream">你梦到了什么？</label>
+    <input id="dream" type="text" placeholder="例如：在海上飞，还有一条金鱼" autocomplete="off">
+    <p class="err" id="dreamErr" role="alert"></p>
+    <button class="gen-btn" id="dreamBtn" type="button">生成我的梦境号码 ✦</button>
+    <div class="result" id="dreamResult">
+      <div class="for" id="dreamFor"></div>
+      <div class="chips" id="dreamChips"></div>
+      <div class="balls" id="dreamBalls"></div>
+      <div class="luckycolor" id="dreamColor"></div>
+      <div class="combos" id="dreamCombos"></div>
+      <p class="use-line">把这些号码用在你的票上——或者就享受今天的小仪式。</p>
+      <div class="result-actions">
+        <button class="copy-btn" id="dreamCopyBtn" type="button">复制我的号码</button>
+        <button class="share-btn" id="dreamShareBtn" type="button">保存为图片</button>
+      </div>
+      <div id="dreamCombosWrap"></div>
+      <div class="why" id="dreamWhy"></div>
+      <p class="also-try">✦ Premium 把你的梦和名字、出生日期、出生时间结合——<a href="#premium">加入名单</a></p>
+      <p class="tiny">梦境号码是民俗趣味——开奖是随机的。同一个梦、同一天 = 同一组。会用到你上面填的名字、出生日期、出生时间（如有）、国家、游戏和选号个数。</p>
+    </div>
+  </section>
+  <section class="card usp" id="howMade">
+    <h2><span class="star">✦</span> 由你而生，不是凭空而来。</h2>
+    <p class="lead">机选给你的是机器的号码。Daily Huat 从你的号码开始。</p>
+    <div class="usp-grid">
+      <div><b>你的名字</b><span>变成一个号码</span></div>
+      <div><b>你的出生日期</b><span>锚定你的号码组</span></div>
+      <div><b>你的出生时间</b><span>让它更个人化</span></div>
+      <div class="dream-box"><b>你的梦</b><span>补完整你的个人号码组</span><br><span class="premium-tag">✦ Premium</span></div>
+    </div>
+    <p>每天早上，今天的日期把这些锚点变成今日号码——还有今日幸运色，穿上或带上。同一个人、同一天、同一组号码。明天，换一组新的。</p>
+    <p>也为你的本地游戏而设：系统投注、Roll、真实票价和组合都显示清楚——46 种游戏已按官方规则核对。</p>
+    <p class="honest">我们绝不承诺中奖——没人能诚实地承诺。我们承诺的是：感觉属于你的号码，每天一键就好。纯属娱乐；中奖机会不会改变。</p>
+  </section>
+
+  <section class="card install-card" id="installCard">
+    <h2><span style="color:var(--amber)">✦</span> 把 Daily Huat 放到主屏幕</h2>
+    <p id="installText">安装应用，开启你的晨间仪式——号码一键即达，离线也能用。</p>
+    <div class="row2">
+      <button class="install-btn" id="installBtn" type="button">安装 Daily Huat</button>
+      <button class="install-dismiss" id="installDismiss" type="button">暂时不用</button>
+    </div>
+  </section>
+
+  <section class="card" id="calendarSection">
+    <span class="badge">Premium 预览——Premium 开通前免费</span>
+    <h2><span class="star">✦</span> 你的幸运日历</h2>
+    <p class="lead">金色日子是你的个人幸运日——日期数字和你的出生日期对得上。点任意一天，看看那天为你准备的号码和幸运色。</p>
+    <div id="calPrompt">
+      <p class="lead" style="margin-bottom:0">先在<a href="#generator">上方</a>填好名字和出生日期，再点下面——你的日历由它们生成。</p>
+      <button class="gen-btn" id="calBtn" type="button">显示我的幸运日历 ✦</button>
+    </div>
+    <div id="calWrap" style="display:none">
+      <div class="cal-head">
+        <button class="cal-nav" id="calPrev" type="button" aria-label="上个月">‹</button>
+        <b id="calTitle"></b>
+        <button class="cal-nav" id="calNext" type="button" aria-label="下个月">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><span class="sw2"></span>金色 = 你的幸运日</span>
+        <span><span class="dot2"></span>红点 = 对你的生肖有利</span>
+      </div>
+      <div class="cal-detail" id="calDetail"></div>
+    </div>
+    <p class="tiny">你的幸运日来自出生日期和每个日期的结合——一个温和的计划仪式。纯属娱乐；开奖是随机的。</p>
+    <p class="err" id="calErr" role="alert"></p>
+  </section>
+
+  <section class="card premium waitlist" id="premium">
+    <h2>Daily Huat Premium <span style="color:var(--amber)">✦</span></h2>
+    <span class="badge">尚未开售——免费预览</span>
+    <p>喜欢这个仪式吗？Premium 让它每天早上都属于你。今天不用付任何钱——下面标着“现已上线”的功能，在 Premium 开通前免费。</p>
+    <p style="margin-top:10px"><span class="price">US$4.99</span> / 月 <span style="font-size:14px">或</span> <span class="price">US$29.99</span> / 年 <span style="font-size:14px">（开通后）</span></p>
+    <ul>
+      <li>每天早上的个人号码——所有游戏，一张卡搞定</li>
+      <li>梦境号码：把昨晚的梦变成今日号码组——<b>现已上线，Premium 开通前免费预览</b></li>
+      <li>你的幸运日历：生肖日、个人幸运日——<b>现已上线，Premium 开通前免费预览</b></li>
+      <li>你的完整个人号码组：名字 + 出生日期 + 出生时间 + 昨晚的梦，合成为一组</li>
+      <li>家人档案——为你爱的每个人准备一组个人号码</li>
+    </ul>
+    <form id="waitForm">
+      <label for="email" style="margin-top:0">你的邮箱——第一时间发财</label>
+      <div class="row">
+        <input id="email" type="email" placeholder="you@example.com" required>
+        <button type="submit">先通知我</button>
+      </div>
+    </form>
+    <div class="ok-msg" id="okMsg">加入成功！✦ Premium 开通时我们会先发邮件给你。</div>
+    <p class="err" id="waitErr" role="alert"></p>
+    <p class="tiny">Premium 尚未开售——不用付款、不用绑卡、不会扣费。开通时发一封邮件，偶尔有 Daily Huat 消息。没有垃圾邮件，随时退订。</p>
+  </section>
+
+  <section class="card story">
+    <h2><span class="star">✦</span> 什么是 HUAT（发）？</h2>
+    <p>在福建话里，<i>huat</i>（發）是繁荣到来的声音——新年时我们大声喊它，拿着彩票时轻轻念它，也把它送给我们爱的人。</p>
+    <div class="huat-grid">
+      <div><b>希望</b>每一天都从机会开始</div>
+      <div><b>宇宙</b>我们随更大的周期而行</div>
+      <div><b>丰盛</b>繁荣始于心态</div>
+      <div><b>时机</b>对的时刻，被看见、被珍惜</div>
+    </div>
+    <p>我们绝不承诺你中奖——彩票号码是随机的，谁说不是，谁就是在卖东西。我们承诺的更小、更真：配着咖啡的一刻希望，一个开启一天的小仪式。</p>
+  </section>
+
+  <section class="card faq">
+    <h2><span class="star">✦</span> 常见问题</h2>
+    <details><summary>这些号码能提高我的中奖机会吗？</summary><p>不能——我们会一直直说。彩票开奖是随机的；没有哪个号码比其他更幸运。Daily Huat 是一个让人开心的仪式，让<i>你的</i>号码更个人化，纯属好玩。</p></details>
+    <details><summary>我的号码是怎么生成的？</summary><p>我们融合三种传统：你的生命灵数（由出生日期算出的一个数字）、你的生肖幸运数字，还有你的名字数字（来自你的名字，任何语言都行）。填了出生时间，它也会成为号码组的一部分。然后再混入今天的日期，所以每天早上都有一组新的。</p></details>
+    <details><summary>拿到号码后做什么？</summary><p>点“复制我的号码”，用在你的票上；或保存图片分享给家人；或就享受晨间仪式。Daily Huat 不卖彩票——它只是让你的号码更个人化。</p></details>
+    <details><summary>系统投注和“R”是什么意思？</summary><p>System 6 就是一组 6 个号码。</p><p>系统投注让你多选几个号码。</p><p>里面的每一组 6 个号码，就是一个组合。</p><p>System 7 = 7 个组合。System 12 = 924 个组合。</p><p>有些游戏官方出售这种投注：新加坡、马来西亚、菲律宾、澳大利亚、加拿大和中国都有。</p><p>其他游戏，如 UK Lotto 和大多数美国州游戏，每个组合单独一张票。</p><p>结果文字会告诉你，你的游戏属于哪一种。</p><p>官方上限因游戏而异。下拉菜单只提供每个游戏允许的选项。</p><p>System Roll 给你 5 个号码 + R。</p><p>R 代表所有其他号码——第 6 个号码的每种可能，你都覆盖一个组合。</p><p>生成后，点“查看你的组合”就能看到每一组。</p></details>
+    <details><summary>支持哪些游戏？</summary><p>选你的国家（美国再选州），我们会显示你本地的游戏——从 TOTO、4D 到 Powerball、EuroMillions、Oz Lotto 等。“其他 / 全球”列出我们支持的所有格式。</p></details>
+    <details><summary>你们和彩票运营商有关联吗？</summary><p>没有。游戏名称（如 TOTO、Powerball、EuroMillions）属于各自的运营商。Daily Huat 是独立的娱乐工具，与任何彩票运营商无关联，也未获其背书。我们不卖彩票。</p></details>
+    <details><summary>Daily Huat 免费吗？</summary><p>免费——每日号码免费，梦境号码和幸运日历在 Premium 开通前也免费，作为 Premium 预览。Premium（US$4.99/月或 US$29.99/年，即将推出）会增加晨间送达、完整个人号码组（名字、出生日期、出生时间和梦结合）和家人档案。</p></details>
+    <details><summary>可以把 Daily Huat 安装成应用吗？</summary><p>可以——出现时点“安装 Daily Huat”，或用浏览器的“添加到主屏幕”。号码离线也能用。</p></details>
+  </section>
+
+<section class="card" style="text-align:center">
+  <h2><span class="star">✦</span> 每一天都是发财的好机会！</h2>
+  <p class="lead">幸运有很多张脸。我们的幸运向你招手、游向你、陪你存钱——也陪你许愿。</p>
+  <div class="feel-grid">
+    <figure><img src="../assets/feel-cat.jpg" alt="招财猫为你招来好运"><figcaption>欢迎<span>一位在门口向你招手的朋友。</span></figcaption></figure>
+    <figure><img src="../assets/feel-koi.jpg" alt="锦鲤游向好运"><figcaption>坚持<span>好运一划一划游向你。</span></figcaption></figure>
+    <figure><img src="../assets/feel-pig.jpg" alt="金猪为梦想存钱"><figcaption>存钱<span>值得信任的丰盛，每天一点点。</span></figcaption></figure>
+    <figure><img src="../assets/feel-wish.jpg" alt="瓢虫在流星下许愿"><figcaption>希望<span>流星下的一个安静愿望。</span></figcaption></figure>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="disc">Daily Huat 纯属娱乐。彩票号码是随机的——没有预测，没有承诺。理性参与。18+。</p>
+  <p>游戏名称（如 TOTO、Powerball、EuroMillions）属于各自的运营商。Daily Huat 是独立的娱乐工具，与任何彩票运营商无关联，也未获其背书。我们不卖彩票。</p>
+  <p>有问题？发邮件到 <a href="mailto:hello@dailyhuat.com" style="color:var(--amber)">hello@dailyhuat.com</a></p>
+  <p>© 2026 Daily Huat 每日发 · dailyhuat.com · 每一天都是发财的好机会！</p>
+</footer>
+<script>
+/*CORE-START*/
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function digitalRoot(n){while(n>9){n=String(n).split('').reduce((a,c)=>a+ +c,0)}return n}
+function lifePath(dstr){return digitalRoot(dstr.replace(/-/g,'').split('').reduce((a,c)=>a+ +c,0))}
+function nameNumber(name){const map={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};const clean=String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let s=0;for(const ch of clean){if(map[ch])s+=map[ch];else if(/\p{L}/u.test(ch))s+=ch.codePointAt(0)%9+1}return s?digitalRoot(s):7}
+const ZODIAC=[['鼠',[2,3]],['牛',[1,9]],['虎',[1,3,4]],['兔',[3,4,6]],['龙',[1,6,7]],['蛇',[2,8,9]],['马',[2,3,7]],['羊',[2,7]],['猴',[4,9]],['鸡',[5,7,8]],['狗',[3,4,9]],['猪',[2,5,8]]];
+function zodiac(year){return ZODIAC[((year-4)%12+12)%12]}
+function pick(rand,count,max,anchors){
+  const set=new Set();
+  (anchors||[]).forEach(a=>{if(a>=1&&a<=max&&set.size<count)set.add(a)});
+  while(set.size<count){set.add(1+Math.floor(rand()*max))}
+  return [...set].sort((a,b)=>a-b);
+}
+const COLORS=[['发财红','#B91C2E','带来勇气和喜庆'],['繁荣金','#E8B54D','让财富慢慢增长'],['翡翠绿','#2E9E6B','带来和谐与健康'],['皇家紫','#6D28D9','带来智慧与平静'],['天空蓝','#3B82F6','让好运清澈流动'],['珊瑚光','#FF7A59','带来温暖和贵人'],['绿松石','#14B8A6','带来新的开始'],['日出琥珀','#F7B32B','带来能量和新机会'],['幸运粉','#EC4899','带来爱与善意'],['深梅紫','#5B2A86','带来专注与福气']];
+function nCr(n,k){if(k<0||k>n)return 0;if(k>n-k)k=n-k;let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return Math.round(r)}
+const SYS_COMBOS={7:7,8:28,9:84,10:210,11:462,12:924};
+const GAMES={
+  lucky6:{pick:6,pool:49,specials:[],system:true,short:'乐透 （49选6）'},
+  lotto36:{pick:6,pool:36,specials:[],system:true,short:'乐透 （36选6）'},
+  lotto40:{pick:6,pool:40,specials:[],system:true,short:'乐透 （40选6）'},
+  lotto42:{pick:6,pool:42,specials:[],system:true,short:'乐透 （42选6）'},
+  lotto43:{pick:6,pool:43,specials:[],system:true,short:'乐透 （43选6）'},
+  lotto44:{pick:6,pool:44,specials:[],system:true,short:'乐透 （44选6）'},
+  lotto45:{pick:6,pool:45,specials:[],system:true,short:'乐透 （45选6）'},
+  lotto46:{pick:6,pool:46,specials:[],system:true,short:'乐透 （46选6）'},
+  lotto47:{pick:6,pool:47,specials:[],system:true,short:'乐透 （47选6）'},
+  lotto50:{pick:6,pool:50,specials:[],system:true,short:'乐透 （50选6）'},
+  lotto53:{pick:6,pool:53,specials:[],system:true,short:'乐透 （53选6）'},
+  lotto54:{pick:6,pool:54,specials:[],system:true,short:'乐透 （54选6）'},
+  lotto55:{pick:6,pool:55,specials:[],system:true,short:'乐透 （55选6）'},
+  lotto58:{pick:6,pool:58,specials:[],system:true,short:'乐透 （58选6）'},
+  lotto59:{pick:6,pool:59,specials:[],system:true,short:'乐透 （59选6）'},
+  lotto7_37:{pick:7,pool:37,specials:[],system:true,short:'乐透 （37选7）'},
+  lotto7_47:{pick:7,pool:47,specials:[],system:true,short:'乐透 （47选7）'},
+  lotto7_52:{pick:7,pool:52,specials:[],system:true,short:'乐透 （52选7）'},
+  doublecolour:{pick:6,pool:33,specials:[{count:1,pool:16,name:'蓝球',anchors:[],dreamAnchors:'dream'}],system:true,short:'双色球',fmt:'6/33 + 1/16'},
+  powerballau:{pick:7,pool:35,specials:[{count:1,pool:20,name:'Powerball',anchors:[],dreamAnchors:'dream'}],system:true,short:'Powerball AU',fmt:'7/35 + 1/20'},
+  mega:{pick:5,pool:70,specials:[{count:1,pool:24,name:'Mega Ball',anchors:[],dreamAnchors:'none'}],system:false,short:'Mega Millions',fmt:'5/70 + Mega Ball 1/24'},
+  powerball:{pick:5,pool:69,specials:[{count:1,pool:26,name:'Powerball',anchors:'lp',dreamAnchors:'dream'}],system:false,short:'Powerball',fmt:'5/69 + 1/26'},
+  euro:{pick:5,pool:50,specials:[{count:2,pool:12,name:'幸运星',anchors:'nnlp',dreamAnchors:'dream'}],system:false,short:'EuroMillions',fmt:'5/50 + 2 stars'},
+  lottoamerica:{pick:5,pool:52,specials:[{count:1,pool:10,name:'Star Ball',anchors:[],dreamAnchors:'dream'}],system:false,short:'乐透 America',fmt:'5/52 + 1/10'},
+  superlottoplus:{pick:5,pool:47,specials:[{count:1,pool:27,name:'Mega Number',anchors:[],dreamAnchors:'dream'}],system:false,short:'SuperLotto Plus',fmt:'5/47 + 1/27'},
+  fantasy5:{pick:5,pool:42,specials:[],system:false,short:'Fantasy 5',fmt:'5/42'},
+  gopher5:{pick:5,pool:47,specials:[],system:false,short:'Gopher 5',fmt:'5/47'},
+  superlottocn:{pick:5,pool:35,specials:[{count:2,pool:12,name:'后区号码',anchors:'nnlp',dreamAnchors:'dream'}],system:true,short:'大乐透',fmt:'5/35 + 2/12'},
+  '4d':{pick:4,pool:10,specials:[],system:false,fourD:true,short:'4D'}
+};
+const LOTTO_POOLS={};Object.keys(GAMES).forEach(function(k){if(GAMES[k].pick===6&&!GAMES[k].specials.length)LOTTO_POOLS[k]=GAMES[k].pool});
+const US_MULTI=[['powerball','Powerball （69选5 + 26选1特别号）','Powerball'],['mega','Mega Millions （70选5 + 24选1特别号）','Mega Millions'],['lottoamerica','乐透 America （52选5 + 10选1特别号）','乐透 America']];
+const US_STATES=[
+  {id:'all',name:'全美国（多州）',games:[]},
+  {id:'ca',name:'California',games:[['superlottoplus','SuperLotto Plus （47选5 + 27选1特别号）','SuperLotto Plus']]},
+  {id:'tx',name:'Texas',games:[['lotto54','乐透 Texas （54选6）','乐透 Texas']]},
+  {id:'fl',name:'Florida',games:[['lotto53','Florida Lotto （53选6）','Florida Lotto']]},
+  {id:'ny',name:'New York',games:[['lotto59','New York Lotto （59选6）','New York Lotto']]},
+  {id:'il',name:'Illinois',games:[['lotto50','Illinois Lotto （50选6）','Illinois Lotto']]},
+  {id:'oh',name:'Ohio',games:[['lucky6','Classic Lotto （49选6）','Classic Lotto']]},
+  {id:'pa',name:'Pennsylvania',games:[['lucky6','Match 6 （49选6）','Match 6']]},
+  {id:'mi',name:'Michigan',games:[['lotto47','乐透 47 （47选6）','乐透 47']]},
+  {id:'ga',name:'Georgia',games:[['fantasy5','Fantasy 5 （42选5）','Fantasy 5']]},
+  {id:'az',name:'Arizona',games:[['lotto40','The Pick （40选6）','The Pick']]},
+  {id:'co',name:'Colorado',games:[['lotto40','Colorado Lotto+ （40选6）','Colorado Lotto+']]},
+  {id:'wa',name:'Washington',games:[['lucky6','Washington Lotto （49选6）','Washington Lotto']]},
+  {id:'ma',name:'Massachusetts',games:[['lotto44','Megabucks （44选6）','Megabucks']]},
+  {id:'nj',name:'New Jersey',games:[['lotto46','Pick-6 （46选6）','Pick-6']]},
+  {id:'in',name:'Indiana',games:[['lotto46','Hoosier Lotto （46选6）','Hoosier Lotto']]},
+  {id:'mo',name:'Missouri',games:[['lotto42','MO Millions （42选6）','MO Millions']]},
+  {id:'mn',name:'Minnesota',games:[['gopher5','Gopher 5 （47选5）','Gopher 5']]},
+  {id:'other',name:'其他州',games:[['lucky6','乐透 （49选6）','乐透 （49选6）']]}
+];
+const COUNTRIES=[
+  {id:'sg',name:'新加坡',games:[['lucky6','TOTO （49选6）','TOTO'],['4d','4D （4位数字）','4D']]},
+  {id:'my',name:'马来西亚',games:[['lotto58','Supreme （58选6）','Supreme'],['lotto55','Power （55选6）','Power'],['lotto50','Star （50选6）','Star'],['4d','4D （4位数字）','4D']]},
+  {id:'ph',name:'菲律宾',games:[['lotto42','乐透 （42选6）','乐透 （42选6）'],['lotto45','Mega Lotto 6/45','Mega Lotto 6/45'],['lucky6','大乐透 6/49','大乐透 6/49'],['lotto55','Grand Lotto 6/55','Grand Lotto 6/55'],['lotto58','Ultra Lotto 6/58','Ultra Lotto 6/58']]},
+  {id:'us',name:'美国',games:US_MULTI},
+  {id:'uk',name:'英国',games:[['lotto59','UK Lotto （59选6）','UK Lotto']]},
+  {id:'eu',name:'欧洲',games:[['euro','EuroMillions （50选5 + 2颗幸运星）','EuroMillions'],['lucky6','乐透 （49选6）','乐透 （49选6）']]},
+  {id:'au',name:'澳大利亚',games:[['lotto45','Saturday Lotto （45选6）','Saturday Lotto'],['lotto7_47','Oz Lotto （47选7）','Oz Lotto'],['powerballau','Powerball AU （35选7 + 20选1特别号）','Powerball AU']]},
+  {id:'ca',name:'加拿大',games:[['lucky6','乐透 （49选6）','乐透 （49选6）'],['lotto7_52','乐透 Max （52选7）','乐透 Max']]},
+  {id:'jp',name:'日本',games:[['lotto43','Loto 6 （43选6）','Loto 6'],['lotto7_37','Loto 7 （37选7）','Loto 7']]},
+  {id:'kr',name:'韩国',games:[['lotto45','乐透 （45选6）','乐透 （45选6）']]},
+  {id:'cn',name:'中国',games:[['doublecolour','双色球 （33选6 + 16选1特别号）','双色球'],['superlottocn','大乐透 （35选5 + 12选2特别号）','大乐透']]},
+  {id:'in',name:'印度',games:[['lucky6','经典 6/49（通用格式）','Classic 6/49']]},
+  {id:'other',name:'其他 / 全球',games:[['lotto36','乐透 （36选6）','乐透 （36选6）'],['lotto42','乐透 （42选6）','乐透 （42选6）'],['lotto43','乐透 （43选6）','乐透 （43选6）'],['lotto45','乐透 （45选6）','乐透 （45选6）'],['lucky6','乐透 （49选6）','乐透 （49选6）'],['lotto50','乐透 （50选6）','乐透 （50选6）'],['lotto55','乐透 （55选6）','乐透 （55选6）'],['lotto58','乐透 （58选6）','乐透 （58选6）'],['lotto59','乐透 （59选6）','乐透 （59选6）'],['lotto7_37','乐透 （37选7）','乐透 （37选7）'],['lotto7_47','乐透 （47选7）','乐透 （47选7）'],['lotto7_52','乐透 （52选7）','乐透 （52选7）'],['4d','4D （4位数字）','4D'],['powerball','Powerball （69选5 + 26选1特别号）','Powerball'],['mega','Mega Millions （70选5 + 24选1特别号）','Mega Millions'],['euro','EuroMillions （50选5 + 2颗幸运星）','EuroMillions']]}
+];
+function gamesFor(countryId,stateId){
+  const c=COUNTRIES.find(function(x){return x.id===countryId})||COUNTRIES[0];
+  if(c.id==='us'){
+    const st=US_STATES.find(function(x){return x.id===stateId})||US_STATES[0];
+    return st.games.concat(US_MULTI);
+  }
+  return c.games;
+}
+function specAnchors(sp,lp,nn){
+  if(sp.anchors==='lp')return [lp];
+  if(sp.anchors==='nnlp')return [nn,lp];
+  return sp.anchors||[];
+}
+
+const META={
+'sg|lucky6':{sys:true,sysName:'System Entries',sysMax:12,roll:true,rollName:'System Roll',price:{sym:'S$',amt:1,unit:'组'},bonus:'开奖时还会抽出 1 个额外号码（Additional Number）——它只影响奖项组别，不影响你的投注。'},
+'sg|4d':{priceNote:'每注 S$1 起',note:'每期开奖会开出 23 个中奖号码（头奖、二奖、三奖 + 10 个入围奖 + 10 个安慰奖）。柜台有 System、iBet 和 Roll 投注方式——这里只给你一组 4 位数号码。'},
+'my|lotto58':{sys:true,sysName:'System Play',sysMax:15,price:{sym:'RM',amt:2,unit:'组'},note:'EZ-Bet 也出售 System 9–15 的分拆份额。'},
+'my|lotto55':{sys:true,sysName:'System Play',sysMax:15,price:{sym:'RM',amt:1,unit:'组'},note:'EZ-Bet 也出售 System 9–15 的分拆份额。'},
+'my|lotto50':{sys:true,sysName:'System Play',sysMax:15,price:{sym:'RM',amt:1,unit:'组'},bonus:'开奖时还会抽出 1 个特别号码——只影响奖级。',note:'EZ-Bet 也出售 System 9–15 的分拆份额。'},
+'my|4d':{priceNote:'每注 RM1 起',note:'每期开奖会开出 23 个中奖号码（头奖、二奖、三奖 + 10 个特别奖 + 10 个安慰奖）。柜台有 i-Perm 和 Roll 投注方式——这里只给你一组 4 位数号码。'},
+'ph|lotto42':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'组'}},
+'ph|lotto45':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'组'}},
+'ph|lucky6':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'组'}},
+'ph|lotto55':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'组'}},
+'ph|lotto58':{sys:true,sysName:'System Play',sysMax:12,roll:true,rollName:'System 5-Roll',price:{sym:'₱',amt:25,unit:'组'}},
+'us|powerball':{price:{sym:'US$',amt:2,unit:'注'},note:'密歇根州线上出售 Combo My Numbers（6–10 个主号码加 1 个 Powerball 号码）；在其他地方，每组号码都算单独一注。'},
+'us|mega':{price:{sym:'US$',amt:5,unit:'注'},note:'每一注都包含奖金倍增器（2X–10X）。密歇根州线上出售 Combo My Numbers（6–10 个主号码）；在其他地方，每组号码都算单独一注。'},
+'us|lottoamerica':{price:{sym:'US$',amt:1,unit:'注'}},
+'us|ca|superlottoplus':{price:{sym:'US$',amt:1,unit:'注'}},
+'us|tx|lotto54':{sys:false,price:{sym:'US$',amt:1,unit:'注'}},
+'us|fl|lotto53':{sys:false,price:{sym:'US$',amt:2,unit:'注'},note:'每一注都包含一个在购买时分配的奖金倍增器；Double Play 会让你的号码再参加第二次开奖。'},
+'us|ny|lotto59':{sys:false,priceNote:'US$1 可买 2 注',bonus:'开奖时还会抽出一个 Bonus Number（特别号码）——只影响二奖。'},
+'us|il|lotto50':{sys:false,price:{sym:'US$',amt:2,unit:'注'},note:'每一注都会参加 3 次开奖：头奖开奖，以及两次 Lotto Million 开奖。'},
+'us|oh|lucky6':{sys:false,price:{sym:'US$',amt:1,unit:'注'},note:'可选的 KICKER 号码（每张票加 US$1）由电脑产生——不用你自己选。'},
+'us|pa|lucky6':{sys:false,priceNote:'每注 US$2',note:'除了你选的那一行，投注终端还会加上 2 行随机号码——只有你那一行是你自己选的。'},
+'us|mi|lotto47':{sys:true,sysName:'Combo My Numbers（密歇根州线上）',sysMax:10,price:{sym:'US$',amt:1,unit:'注'}},
+'us|ga|fantasy5':{price:{sym:'US$',amt:1,unit:'注'}},
+'us|az|lotto40':{sys:false,price:{sym:'US$',amt:2,unit:'注'},note:'每一注都包含一个在购买时分配的内置奖金倍增器（2X–5X）。'},
+'us|co|lotto40':{sys:false,price:{sym:'US$',amt:2,unit:'注'}},
+'us|wa|lucky6':{sys:false,priceNote:'US$1 可买 2 注'},
+'us|ma|lotto44':{sys:false,price:{sym:'US$',amt:2,unit:'注'}},
+'us|nj|lotto46':{sys:false,price:{sym:'US$',amt:2,unit:'注'},note:'XTRA 奖金倍增器已包含在价格内，并按每张票分配。'},
+'us|in|lotto46':{sys:false,price:{sym:'US$',amt:2,unit:'注'}},
+'us|mo|lotto42':{sys:false,price:{sym:'US$',amt:2,unit:'注'},note:'每期开奖会把其中一个中奖号码定为 Bulls-Eye——猜中它可提高奖金；不用你自己选它。'},
+'us|mn|gopher5':{price:{sym:'US$',amt:1,unit:'注'}},
+'uk|lotto59':{sys:false,priceNote:'每行 £2',bonus:'每个开奖夜有两轮，每轮都有自己的 Bonus Ball（特别球，只影响“中 5 个号码 + Bonus”奖项）。你这一行号码会参加两轮开奖。'},
+'eu|euro':{priceNote:'在英国，每行 £2.50',note:'英国不出售系统投注；有些国家（例如法国）出售多组号码。'},
+'au|lotto45':{sys:true,sysName:'System entries',sysMax:20,price:{sym:'A$',amt:0.96,unit:'注',approx:true},bonus:'开奖时还会抽出 2 个补充号码——只影响奖项级别。',note:'标准投注最少 4 注；每注价格会因州或零售商不同而略有差别。'},
+'au|lotto7_47':{sys:true,sysName:'System entries',sysMax:20,price:{sym:'A$',amt:1.5,unit:'注'},bonus:'开奖时还会抽出 3 个补充号码——只影响奖项级别。',note:'西澳大利亚州的系统投注最多选 19 个号码；其他州最多可选 20 个。'},
+'au|powerballau':{sys:true,sysName:'System entries',sysMax:20,price:{sym:'A$',amt:1.575,unit:'注'},note:'普通 System 投注在所有号码组合中都使用同一个 Powerball 号码。PowerHit 则包含全部 20 个 Powerball 号码——这里没有模拟这种玩法。'},
+'ca|lucky6':{sys:true,sysName:'Combination Play',sysMax:9,roll:true,rollName:'Combination Play 5',price:{sym:'CAD $',amt:3,unit:'注'},bonus:'开奖时还会抽出一个特别号码（只影响奖级），另外还有一个由投注终端分配的独立 Gold Ball Draw 号码。'},
+'ca|lotto7_52':{sys:true,sysName:'Combination Play',sysMax:9,priceNote:'每注 CAD $6（包含 4 组号码）',bonus:'开奖时还会抽出 1 个特别号码——只影响奖级。',note:'4 组号码中，只有第一组由你选择；其余由投注终端以 Quick Picks（电脑随机选号）产生。Combination Play 涵盖 8–9 个号码。'},
+'jp|lotto43':{sys:false,price:{sym:'¥',amt:200,unit:'行'},bonus:'开奖时还会抽出 1 个特别号码——只影响二奖。'},
+'jp|lotto7_37':{sys:false,price:{sym:'¥',amt:300,unit:'行'},bonus:'开奖时还会抽出 2 个特别号码——只影响二奖和六奖的奖级。'},
+'kr|lotto45':{sys:false,price:{sym:'₩',amt:1000,unit:'注'},bonus:'开奖时还会抽出 1 个特别号码——只影响二奖。',note:'一张投注单可容纳 5 注；线上销售每期最多 5 注。'},
+'cn|doublecolour':{sys:true,sysName:'复式投注',sysMax:16,price:{sym:'¥',amt:2,unit:'组'},note:'官方复式投注也可以复式选蓝球——这里你的蓝球保持固定。每张彩票金额上限为 ¥20,000。'},
+'cn|superlottocn':{sys:true,sysName:'复式投注',sysMax:18,price:{sym:'¥',amt:2,unit:'组'},note:'可选的 +¥1 追加投注可提高浮动奖金。另外也有后区复式投注——这里你的 2 个后区号码保持固定。'},
+'in|lucky6':{sys:false,note:'印度没有全国性的 6/49 开奖——各邦彩票使用预先印好的彩票，不是自己选号码。这只是通用的 6/49 形式，仅供娱乐。'}
+};
+function metaFor(opts,game){
+  opts=opts||{};
+  const c=opts.country||'sg';
+  if(c==='us'&&opts.state&&opts.state!=='all'){const m=META['us|'+opts.state+'|'+game];if(m)return m}
+  const m2=META[c+'|'+game];if(m2)return m2;
+  return {sys:false,generic:true,note:'通用格式——官方投注类型和价格请查你本地的运营商。'};
+}
+function fmtAmt(x){if(Math.abs(x-Math.round(x))<0.005)return String(Math.round(x));return x.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}
+function entryPlan(g,systemN,meta){
+  if(!g.system)return {count:g.pick,roll:false,combos:1};
+  meta=meta||{};
+  if(systemN==='roll'&&meta.roll&&g.pick===6&&!g.specials.length)return {count:5,roll:true,combos:g.pool-5};
+  let n=parseInt(systemN,10);
+  if(!n||n<g.pick)n=g.pick;
+  const maxN=meta.sysMax||12;if(n>maxN)n=maxN;
+  return {count:n,roll:false,combos:nCr(n,g.pick)};
+}
+function costLine(opts,game,c){
+  const m=metaFor(opts,game);
+  if(m.price)return ' 参考票价：每期 '+(m.price.approx?'约 ':'')+m.price.sym+fmtAmt(m.price.amt*c)+'（每'+m.price.unit+' '+m.price.sym+fmtAmt(m.price.amt)+'）。';
+  if(m.priceNote)return ' 票价：'+c+' × 你本地每个组合的价格（'+m.priceNote+'）。';
+  return ' 票价：'+c+' × 你本地每个组合的价格。';
+}
+function singleCost(opts,game){
+  const m=metaFor(opts,game);
+  if(m.price)return ' 参考票价：每'+m.price.unit+' '+(m.price.approx?'约 ':'')+m.price.sym+fmtAmt(m.price.amt)+'。';
+  if(m.priceNote)return ' 参考票价：'+m.priceNote+'。';
+  return '';
+}
+function gameInfo(opts,game){
+  const m=metaFor(opts,game);let t='';
+  t+=singleCost(opts,game).trim();
+  if(m.bonus)t+=(t?' ':'')+m.bonus;
+  if(m.note)t+=(t?' ':'')+m.note;
+  return t;
+}
+function systemLabel(g,disp,plan,meta){
+  if(plan.roll)return disp+' · '+((meta&&meta.rollName)||'System Roll')+'（从 '+g.pool+' 个中选 5 + R）';
+  return disp+' · System '+plan.count+'（从 '+g.pool+' 个中选 '+plan.count+' 个）';
+}
+function systemCombos(g,plan,opts,game){
+  const m=metaFor(opts,game);
+  let t;
+  if(plan.roll)t=((m.rollName)||'System Roll')+' 覆盖 '+(g.pool-5)+' 个组合——你的 5 个号码，加上第 6 个号码的每种可能（R）。'+costLine(opts,game,g.pool-5);
+  else if(plan.count===g.pick)t='一组 '+g.pick+' 个号码。'+singleCost(opts,game);
+  else t='System '+plan.count+' 覆盖 '+plan.combos+' 个由 '+g.pick+' 个号码组成的组合。'+costLine(opts,game,plan.combos);
+  if(plan.combos>1&&!m.sys&&!m.generic)t+=' 这个游戏不出售系统投注——在柜台，每个组合单独买一张票。';
+  if(m.bonus)t+=' '+m.bonus;
+  if(m.note)t+=' '+m.note;
+  return t;
+}
+function computeSet(name,birth,dateStr,game,systemN,opts){
+  opts=opts||{};
+  const g=GAMES[game]||GAMES.lucky6;
+  const disp=opts.disp||g.short;
+  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+(opts.birthTime?'T'+opts.birthTime:'')+'|'+dateStr+'|'+game));
+  const lp=lifePath(birth), nn=nameNumber(name), yr=+birth.slice(0,4);
+  const z=zodiac(yr); const animal=z[0], zlucky=z[1];
+  const anchors=[lp,nn,...zlucky];
+  let nums=[],specials=[],label='',combos='';
+  if(g.fourD){
+    nums=String(Math.floor(rand()*10000)).padStart(4,'0').split('').map(Number);
+    label='4D';
+    combos=gameInfo(opts,game);
+  }else{
+    const meta=metaFor(opts,game);
+    const plan=entryPlan(g,systemN,meta);
+    nums=pick(rand,plan.count,g.pool,anchors);
+    if(plan.roll){specials=['R']}
+    else{g.specials.forEach(function(sp){specials=specials.concat(pick(rand,sp.count,sp.pool,specAnchors(sp,lp,nn)))})}
+    if(g.system){label=systemLabel(g,disp,plan,meta);combos=systemCombos(g,plan,opts,game)}
+    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')';combos=gameInfo(opts,game)}
+  }
+  const color=COLORS[Math.floor(rand()*COLORS.length)];
+  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = 滚动号码（所有剩余号码）':(g.specials[0]?g.specials[0].name:'')),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky};
+}
+function digitSum(s){return String(s).replace(/\D/g,'').split('').reduce((a,c)=>a+ +c,0)}
+function personalDay(birth,dateStr){
+  const bm=+birth.slice(5,7), bd=+birth.slice(8,10);
+  const y=+dateStr.slice(0,4), m=+dateStr.slice(5,7), d=+dateStr.slice(8,10);
+  const py=digitalRoot(digitSum(bm)+digitSum(bd)+digitSum(y));
+  const pm=digitalRoot(py+m);
+  return digitalRoot(pm+d);
+}
+function sgtToday(){
+  try{
+    const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+    return p.year+'-'+p.month+'-'+p.day;
+  }catch(e){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}
+}
+const DREAMS={
+"gold coin":[8,18,28,48],"wedding dress":[7,17,27],"ring finger":[7,17,27],"ice cream":[7,17,27],"hot chocolate":[7,17,27],"dim sum":[8,18,28],"new year":[1,11,21],"train station":[4,14,24],"slot machine":[8,18,28],"card game":[8,18,28],"credit card":[8,18,28],"money bag":[8,18,28],"gold mine":[8,18,28],"diamond mine":[7,17,27],"oil well":[8,18,28],"market stock":[8,18,28],"teddy bear":[7,17,27],"puzzle piece":[5,15,25],"flying kite":[7,17,27],"ghost town":[4,14,24],"polar bear":[9,19,29],"key chain":[7,17,27],"map treasure":[8,18,28],"orange color":[8,18,28],
+snake:[2,8,9,29],water:[6,16,26],wedding:[7,17,27],baby:[3,13,23],money:[8,18,28,38],flying:[11,21,31],teeth:[4,14,24],rain:[6,16,36],fish:[8,18,28],gold:[8,18,38,48],cat:[7,17,27],dog:[11,21,31],house:[4,14,34],car:[4,14,24],fire:[9,19,29],mountain:[5,15,35],sea:[6,16,26],bird:[3,13,33],flower:[7,17,37],star:[7,17,27],moon:[2,12,22],sun:[1,11,21],key:[7,17,27],door:[4,14,24],bridge:[6,16,36],river:[6,16,26],tree:[3,13,23],fruit:[5,15,25],egg:[8,18,28],ring:[7,17,27],dress:[7,17,37],shoes:[4,14,24],phone:[5,15,25],book:[3,13,23],school:[3,13,33],exam:[5,15,25],job:[8,18,28],boss:[8,18,38],friend:[7,17,27],mother:[2,12,22],father:[1,11,21],child:[3,13,23],death:[4,14,44],birth:[3,13,23],blood:[9,19,29],hair:[7,17,27],hand:[5,15,25],eye:[2,12,22],voice:[5,15,35],music:[7,17,27],dance:[7,17,37],food:[5,15,25],rice:[8,18,28],noodle:[8,18,28],cake:[7,17,27],tea:[6,16,26],coffee:[9,19,29],alcohol:[9,19,39],cigarette:[9,19,29],gambling:[8,18,28],lottery:[8,18,28,48],win:[8,18,28],lose:[4,14,24],travel:[5,15,35],train:[4,14,24],plane:[11,21,31],boat:[6,16,26],road:[5,15,25],city:[5,15,25],village:[3,13,23],temple:[7,17,27],church:[7,17,27],ghost:[4,14,24],angel:[7,17,27],devil:[6,16,26],dragon:[1,6,7,16],tiger:[1,3,4,13],horse:[2,3,7,17],pig:[2,5,8,18],chicken:[5,7,8,17],duck:[8,18,28],butterfly:[7,17,27],bee:[8,18,28],ant:[8,18,28],spider:[8,18,28],frog:[8,18,28],turtle:[8,18,28],elephant:[8,18,38],lion:[1,11,21],bear:[8,18,28],wolf:[9,19,29],fox:[9,19,29],rabbit:[3,4,6,13],deer:[7,17,27],monkey:[4,9,19],panda:[8,18,28],koala:[7,17,27],penguin:[8,18,28],owl:[7,17,27],eagle:[1,11,31],peacock:[7,17,37],rose:[7,17,27],lotus:[7,17,27],orchid:[7,17,37],bamboo:[8,18,28],pine:[3,13,23],plum:[7,17,27],peach:[7,17,27],apple:[5,15,25],orange:[8,18,28],banana:[8,18,28],grape:[8,18,28],melon:[8,18,28],lemon:[7,17,27],mango:[8,18,28],durian:[8,18,28],coconut:[8,18,28],sugar:[7,17,27],salt:[8,18,28],honey:[7,17,27],milk:[2,12,22],bread:[5,15,25],soup:[6,16,26],meat:[5,15,25],vegetable:[5,15,25],silver:[8,18,28],diamond:[7,17,27],pearl:[2,12,22],jade:[8,18,28],red:[9,19,29],green:[3,13,23],blue:[6,16,26],yellow:[5,15,25],white:[1,11,21],black:[4,14,24],purple:[7,17,27],pink:[7,17,27],rainbow:[7,17,27],cloud:[6,16,26],wind:[5,15,35],snow:[2,12,22],thunder:[9,19,29],lightning:[9,19,29],earthquake:[9,19,29],flood:[6,16,26],volcano:[9,19,29],island:[6,16,26],beach:[6,16,26],desert:[5,15,35],forest:[3,13,23],garden:[7,17,27],park:[7,17,27],market:[8,18,28],shop:[8,18,28],bank:[8,18,28,38],hospital:[4,14,24],police:[9,19,29],army:[9,19,29],king:[1,11,21],queen:[2,12,22],prince:[1,11,21],princess:[7,17,27],kiss:[7,17,27],hug:[7,17,27],cry:[6,16,26],laugh:[7,17,27],smile:[7,17,27],anger:[9,19,29],fear:[4,14,24],love:[7,17,27],hate:[9,19,29],peace:[7,17,27],war:[9,19,29],victory:[8,18,28],defeat:[4,14,24],wallet:[8,18,28],card:[8,18,28],ticket:[8,18,28],passport:[5,15,35],map:[5,15,25],compass:[5,15,25],clock:[5,15,25],calendar:[5,15,25],mirror:[2,12,22],window:[4,14,24],stairs:[5,15,25],elevator:[5,15,25],tunnel:[4,14,24],cave:[4,14,24],tower:[5,15,25],castle:[5,15,35],palace:[5,15,35],farm:[5,15,25],field:[5,15,25],harvest:[8,18,28],seed:[8,18,28],root:[3,13,23],leaf:[3,13,23],branch:[3,13,23],stone:[5,15,25],rock:[5,15,25],sand:[5,15,25],mud:[6,16,26],glass:[2,12,22],metal:[9,19,29],wood:[3,13,23],paper:[5,15,25],silk:[7,17,27],coin:[8,18,28],treasure:[8,18,28,48],gift:[7,17,27],letter:[5,15,25],email:[5,15,25],message:[5,15,25],secret:[7,17,27],magic:[7,17,27],witch:[4,14,24],wizard:[7,17,27],fairy:[7,17,27],mermaid:[6,16,26],unicorn:[7,17,27],phoenix:[9,19,29],crane:[7,17,27],tortoise:[8,18,28],carp:[8,18,28],goldfish:[8,18,28],koi:[8,18,28],shrimp:[8,18,28],crab:[8,18,28],lobster:[8,18,28],shark:[9,19,29],whale:[6,16,26],dolphin:[6,16,26],birthday:[3,13,23],holiday:[7,17,27],festival:[7,17,27],christmas:[7,17,27],halloween:[4,14,24],valentine:[7,17,27],anniversary:[7,17,27],funeral:[4,14,24],grave:[4,14,24],haunted:[4,14,24],morning:[1,11,21],night:[2,12,22],midnight:[4,14,24],dawn:[1,11,21],dusk:[2,12,22],spring:[3,13,23],summer:[9,19,29],autumn:[5,15,25],winter:[2,12,22],balloon:[7,17,27],rocket:[9,19,29],spaceship:[9,19,29],computer:[5,15,25],robot:[5,15,25],camera:[5,15,25],television:[5,15,25],radio:[5,15,25],newspaper:[5,15,25],magazine:[5,15,25],swimming:[6,16,26],diving:[6,16,26],surfing:[6,16,26],skiing:[2,12,22],cycling:[5,15,25],running:[5,15,35],jumping:[5,15,25],climbing:[5,15,35],kite:[7,17,27],tent:[5,15,25],campfire:[9,19,29],blanket:[7,17,27],pillow:[7,17,27],bed:[7,17,27],sofa:[5,15,25],chair:[5,15,25],table:[5,15,25],desk:[5,15,25],lamp:[9,19,29],candle:[9,19,29],fireplace:[9,19,29],stove:[9,19,29],oven:[9,19,29],fridge:[6,16,26],bathtub:[6,16,26],shower:[6,16,26],soap:[6,16,26],towel:[6,16,26],comb:[7,17,27],scissors:[9,19,29],knife:[9,19,29],fork:[5,15,25],spoon:[5,15,25],chopsticks:[8,18,28],bowl:[8,18,28],plate:[5,15,25],cup:[6,16,26],bottle:[6,16,26],jar:[8,18,28],box:[5,15,25],basket:[8,18,28],bucket:[8,18,28],bag:[8,18,28],envelope:[5,15,25],stamp:[5,15,25],banknote:[8,18,28],cheque:[8,18,28],atm:[8,18,28],vault:[8,18,28],safe:[8,18,28],lock:[7,17,27],password:[7,17,27],code:[7,17,27],bronze:[8,18,28],copper:[8,18,28],iron:[9,19,29],steel:[9,19,29],crown:[1,11,21],throne:[1,11,21],sword:[9,19,29],shield:[5,15,25],arrow:[9,19,29],bow:[9,19,29],gun:[9,19,29],bomb:[9,19,29],ship:[6,16,26],submarine:[6,16,26],helicopter:[11,21,31],jet:[11,21,31],airport:[11,21,31],harbor:[6,16,26],lighthouse:[9,19,29],dam:[6,16,26],highway:[5,15,35],street:[5,15,25],alley:[4,14,24],square:[5,15,25],plaza:[5,15,25],fountain:[6,16,26],statue:[5,15,25],museum:[3,13,23],library:[3,13,23],theater:[7,17,27],cinema:[7,17,27],concert:[7,17,27],stadium:[5,15,35],gym:[9,19,29],pool:[6,16,26],hotel:[5,15,25],restaurant:[5,15,25],cafe:[7,17,27],bar:[9,19,29],club:[7,17,27],casino:[8,18,28],roulette:[8,18,28],poker:[8,18,28],blackjack:[8,18,28],mahjong:[8,18,28],dice:[8,18,28],chess:[5,15,25],puzzle:[5,15,25],riddle:[7,17,27],joke:[7,17,27],story:[3,13,23],novel:[3,13,23],poem:[7,17,27],song:[7,17,27],painting:[7,17,27],photograph:[5,15,25],film:[7,17,27],video:[5,15,25],game:[8,18,28],toy:[7,17,27],doll:[7,17,27],ball:[8,18,28],marbles:[8,18,28],blocks:[5,15,25],lego:[5,15,25],chocolate:[7,17,27],candy:[7,17,27],cookie:[7,17,27],biscuit:[7,17,27],pie:[7,17,27],pizza:[5,15,25],burger:[5,15,25],sandwich:[5,15,25],salad:[5,15,25],sushi:[8,18,28],ramen:[8,18,28],hotpot:[8,18,28],barbecue:[9,19,29],picnic:[7,17,27],camping:[5,15,25],hiking:[5,15,35],skating:[2,12,22],santa:[7,17,27],elf:[7,17,27],snowman:[2,12,22],pumpkin:[8,18,28],turkey:[8,18,28],ham:[5,15,25],cheese:[5,15,25],butter:[5,15,25],jam:[7,17,27],marshmallow:[7,17,27],doctor:[4,14,24],nurse:[7,17,27],patient:[4,14,24],surgery:[4,14,24],vaccine:[4,14,24],virus:[4,14,24],fever:[9,19,29],cough:[4,14,24],pain:[4,14,24],wound:[4,14,24],scar:[4,14,24],tattoo:[7,17,27],makeup:[7,17,27],perfume:[7,17,27],jewelry:[7,17,27],watch:[5,15,25],glasses:[5,15,25],hat:[7,17,27],glove:[5,15,25],scarf:[7,17,27],umbrella:[6,16,26],suitcase:[5,15,35],backpack:[5,15,25],purse:[8,18,28],chain:[9,19,29],rope:[9,19,29],thread:[7,17,27],needle:[9,19,29],button:[7,17,27],zipper:[7,17,27],pocket:[8,18,28],collar:[7,17,27],sleeve:[7,17,27],skirt:[7,17,27],pants:[5,15,25],shirt:[5,15,25],jacket:[5,15,25],coat:[5,15,25],sweater:[7,17,27],suit:[5,15,25],tie:[5,15,25],belt:[5,15,25],sock:[5,15,25],boot:[5,15,25],sandal:[5,15,25],slipper:[7,17,27],sneaker:[5,15,25],heel:[7,17,27],salary:[8,18,28],bonus:[8,18,28],promotion:[8,18,28],retirement:[8,18,28],pension:[8,18,28],insurance:[8,18,28],health:[7,17,27],medicine:[4,14,24],profit:[8,18,28],loss:[4,14,24],debt:[4,14,24],loan:[8,18,28],interest:[8,18,28],tax:[4,14,24],business:[8,18,28],trade:[8,18,28],investment:[8,18,28],deal:[8,18,28],contract:[5,15,25],report:[5,15,25],presentation:[5,15,25],interview:[5,15,25],meeting:[5,15,25],office:[5,15,25],factory:[5,15,25],light:[9,19,29],dark:[4,14,24],shadow:[4,14,24],smoke:[9,19,29],ash:[4,14,24],dust:[4,14,24],dirt:[4,14,24],clean:[7,17,27],dirty:[4,14,24],big:[8,18,28],small:[3,13,23],tall:[5,15,35],short:[3,13,23],strong:[9,19,29],weak:[4,14,24],fast:[5,15,35],slow:[3,13,23],hot:[9,19,29],cold:[2,12,22],warm:[7,17,27],cool:[6,16,26],wet:[6,16,26],dry:[5,15,25],hard:[9,19,29],soft:[7,17,27],sharp:[9,19,29],heavy:[5,15,25],full:[8,18,28],empty:[4,14,24],open:[7,17,27],closed:[4,14,24],new:[1,11,21],old:[5,15,25],young:[3,13,23],ancient:[5,15,25],modern:[5,15,25],future:[7,17,27],past:[5,15,25],present:[7,17,27],noon:[1,11,21],evening:[2,12,22],ox:[1,9,19],goat:[2,7,17],rooster:[5,7,8,17],rat:[2,3,12],octopus:[8,18,28],jellyfish:[6,16,26],seal:[6,16,26],walrus:[8,18,28],reindeer:[7,17,27],qilin:[7,17,27],telescope:[7,17,27],microscope:[5,15,25],satellite:[9,19,29],platinum:[8,18,28],titanium:[9,19,29],aluminium:[9,19,29],aluminum:[9,19,29],carbon:[9,19,29],oxygen:[6,16,26],hydrogen:[6,16,26],nitrogen:[9,19,29],helium:[7,17,27],uranium:[9,19,29],clay:[5,15,25],cotton:[7,17,27],wool:[7,17,27],leather:[5,15,25],plastic:[5,15,25],rubber:[5,15,25],oil:[9,19,29],gas:[9,19,29],electricity:[9,19,29],trunk:[3,13,23],sack:[8,18,28],top:[8,18,28],yoyo:[7,17,27],dollhouse:[7,17,27],playhouse:[7,17,27],treehouse:[7,17,27],sink:[6,16,26],toilet:[6,16,26],toothbrush:[5,15,25],shampoo:[6,16,26],brush:[7,17,27],windmill:[5,15,35],watermill:[6,16,26],monument:[5,15,25],sauna:[9,19,29],spa:[7,17,27],pub:[9,19,29],go:[5,15,25],checkers:[5,15,25],sculpture:[7,17,27],surprise:[7,17,27],bacteria:[4,14,24],piercing:[7,17,27],missile:[9,19,29],tank:[9,19,29],subway:[4,14,24],sleigh:[7,17,27],
+"万圣节":[4,14,24],"三明治":[5,15,25],"丝绸":[7,17,27],"中午":[1,11,21],"丰收":[8,18,28],"乌龟":[8,18,28],"乐高":[5,15,25],"书":[3,13,23],"书桌":[5,15,25],"二十一点":[8,18,28],"云":[6,16,26],"交易":[8,18,28],"仙女":[7,17,27],"代码":[7,17,27],"企鹅":[8,18,28],"会议":[5,15,25],"伞":[6,16,26],"伤口":[4,14,24],"体育场":[5,15,35],"保险":[8,18,28],"保险箱":[8,18,28],"信":[5,15,25],"信封":[5,15,25],"信用卡":[8,18,28],"俱乐部":[7,17,27],"债":[4,14,24],"假期":[7,17,27],"健康":[7,17,27],"健身房":[9,19,29],"傍晚":[2,12,22],"光":[9,19,29],"兔子":[3,4,6,13],"公主":[7,17,27],"公园":[7,17,27],"公鸡":[5,7,8,17],"兰花":[7,17,37],"关":[4,14,24],"养老金":[8,18,28],"军队":[9,19,29],"农场":[5,15,25],"冬天":[2,12,22],"冰淇淋":[7,17,27],"冰箱":[6,16,26],"冲浪":[6,16,26],"冷":[2,12,22],"凉快":[6,16,26],"凉鞋":[5,15,25],"凤凰":[9,19,29],"出生":[3,13,23],"刀":[9,19,29],"利息":[8,18,28],"利润":[8,18,28],"刷子":[7,17,27],"剑":[9,19,29],"剧院":[7,17,27],"剪刀":[9,19,29],"办公室":[5,15,25],"勺子":[5,15,25],"包":[8,18,28],"化妆":[7,17,27],"北极熊":[9,19,29],"医生":[4,14,24],"医院":[4,14,24],"升职":[8,18,28],"午夜":[4,14,24],"南瓜":[8,18,28],"博物馆":[3,13,23],"卡":[8,18,28],"卫星":[9,19,29],"厕所":[6,16,26],"叉子":[5,15,25],"发烧":[9,19,29],"取款机":[8,18,28],"口袋":[8,18,28],"古代":[5,15,25],"叶子":[3,13,23],"合同":[5,15,25],"吻":[7,17,27],"和平":[7,17,27],"咖啡":[9,19,29],"咖啡馆":[7,17,27],"咳嗽":[4,14,24],"哭":[6,16,26],"商店":[8,18,28],"喷气机":[11,21,31],"喷泉":[6,16,26],"围巾":[7,17,27],"围棋":[5,15,25],"国王":[1,11,21],"国际象棋":[5,15,25],"图书馆":[3,13,23],"圣诞老人":[7,17,27],"圣诞节":[7,17,27],"地图":[5,15,25],"地铁":[4,14,24],"地震":[9,19,29],"坟墓":[4,14,24],"坦克":[9,19,29],"城堡":[5,15,35],"城市":[5,15,25],"塑料":[5,15,25],"塔":[5,15,25],"壁炉":[9,19,29],"声音":[5,15,35],"夏天":[9,19,29],"外套":[5,15,25],"大":[8,18,28],"大衣":[5,15,25],"大象":[8,18,38],"天使":[7,17,27],"太阳":[1,11,21],"失败":[4,14,24],"头发":[7,17,27],"奖金":[8,18,28],"女巫":[4,14,24],"奶酪":[5,15,25],"妈妈":[2,12,22],"娃娃":[7,17,27],"娃娃屋":[7,17,27],"婚礼":[7,17,27],"婚纱":[7,17,27],"孔雀":[7,17,37],"学校":[3,13,33],"孩子":[3,13,23],"宝宝":[3,13,23],"宝藏":[8,18,28,48],"宫殿":[5,15,35],"害怕":[4,14,24],"密码":[7,17,27],"寺庙":[7,17,27],"导弹":[9,19,29],"寿司":[8,18,28],"小":[3,13,23],"小说":[3,13,23],"山":[5,15,35],"山洞":[4,14,24],"岛":[6,16,26],"岩石":[5,15,25],"工作":[8,18,28],"工厂":[5,15,25],"工资":[8,18,28],"巧克力":[7,17,27],"巫师":[7,17,27],"巷子":[4,14,24],"市场":[8,18,28],"帐篷":[5,15,25],"帽子":[7,17,27],"干":[5,15,25],"干净":[7,17,27],"年轻":[3,13,23],"广场":[5,15,25],"床":[7,17,27],"开":[7,17,27],"弓":[9,19,29],"弱":[4,14,24],"弹珠":[8,18,28],"强":[9,19,29],"彩票":[8,18,28,48],"彩虹":[7,17,27],"影子":[4,14,24],"徒步":[5,15,35],"微笑":[7,17,27],"快":[5,15,35],"恨":[9,19,29],"悠悠球":[7,17,27],"情人节":[7,17,27],"惊喜":[7,17,27],"慢":[3,13,23],"戒指":[7,17,27],"战争":[9,19,29],"房子":[4,14,34],"手":[5,15,25],"手套":[5,15,25],"手提包":[8,18,28],"手术":[4,14,24],"手机":[5,15,25],"手表":[5,15,25],"扑克":[8,18,28],"投资":[8,18,28],"护士":[7,17,27],"护照":[5,15,35],"报告":[5,15,25],"报纸":[5,15,25],"披萨":[5,15,25],"拉链":[7,17,27],"拉面":[8,18,28],"拖鞋":[7,17,27],"拥抱":[7,17,27],"拼图":[5,15,25],"指南针":[5,15,25],"损失":[4,14,24],"支票":[8,18,28],"收音机":[5,15,25],"放风筝":[7,17,27],"故事":[3,13,23],"教堂":[7,17,27],"新":[1,11,21],"新年":[1,11,21],"旅行":[5,15,35],"无名指":[7,17,27],"日历":[5,15,25],"旧":[5,15,25],"早上":[1,11,21],"星星":[7,17,27],"春天":[3,13,23],"显微镜":[5,15,25],"晚上":[2,12,22],"月亮":[2,12,22],"朋友":[7,17,27],"望远镜":[7,17,27],"木头":[3,13,23],"未来":[7,17,27],"机器人":[5,15,25],"机场":[11,21,31],"杂志":[5,15,25],"李子":[7,17,27],"村子":[3,13,23],"杯子":[6,16,26],"松树":[3,13,23],"枕头":[7,17,27],"果酱":[7,17,27],"枪":[9,19,29],"柠檬":[7,17,27],"树":[3,13,23],"树屋":[7,17,27],"树干":[3,13,23],"树枝":[3,13,23],"根":[3,13,23],"桃子":[7,17,27],"桌子":[5,15,25],"桑拿":[9,19,29],"桥":[6,16,36],"桶":[8,18,28],"梳子":[7,17,27],"棉花":[7,17,27],"棉花糖":[7,17,27],"森林":[3,13,23],"椅子":[5,15,25],"椰子":[8,18,28],"楼梯":[5,15,25],"榴莲":[8,18,28],"橙子":[8,18,28],"橙色":[8,18,28],"橡胶":[5,15,25],"歌":[7,17,27],"死":[4,14,44],"毛巾":[6,16,26],"毛衣":[7,17,27],"毯子":[7,17,27],"气球":[7,17,27],"氢气":[6,16,26],"氦气":[7,17,27],"氧气":[6,16,26],"氮气":[9,19,29],"水":[6,16,26],"水坝":[6,16,26],"水果":[5,15,25],"水槽":[6,16,26],"水母":[6,16,26],"水疗":[7,17,27],"水车":[6,16,26],"汇报":[5,15,25],"汉堡":[5,15,25],"汤":[6,16,26],"沙发":[5,15,25],"沙子":[5,15,25],"沙拉":[5,15,25],"沙滩":[6,16,26],"沙漠":[5,15,35],"河":[6,16,26],"油":[9,19,29],"油井":[8,18,28],"泥":[6,16,26],"泥土":[4,14,24],"泰迪熊":[7,17,27],"洗发水":[6,16,26],"洪水":[6,16,26],"派":[7,17,27],"浴缸":[6,16,26],"海":[6,16,26],"海豚":[6,16,26],"海象":[8,18,28],"海豹":[6,16,26],"消息":[5,15,25],"淋浴":[6,16,26],"温暖":[7,17,27],"港口":[6,16,26],"游戏":[8,18,28],"游泳":[6,16,26],"游泳池":[6,16,26],"湿":[6,16,26],"滑冰":[2,12,22],"滑雪":[2,12,22],"满":[8,18,28],"潜水":[6,16,26],"潜水艇":[6,16,26],"火":[9,19,29],"火山":[9,19,29],"火箭":[9,19,29],"火腿":[5,15,25],"火车":[4,14,24],"火车站":[4,14,24],"火锅":[8,18,28],"火鸡":[8,18,28],"灯":[9,19,29],"灯塔":[9,19,29],"灰":[4,14,24],"灰尘":[4,14,24],"炉子":[9,19,29],"炸弹":[9,19,29],"点心":[8,18,28],"烟":[9,19,29],"烤箱":[9,19,29],"烧烤":[9,19,29],"热":[9,19,29],"热巧克力":[7,17,27],"煤气":[9,19,29],"照片":[5,15,25],"熊":[8,18,28],"熊猫":[8,18,28],"爬":[5,15,35],"爱":[7,17,27],"爸爸":[1,11,21],"牙刷":[5,15,25],"牙齿":[4,14,24],"牛":[1,9,19],"牛奶":[2,12,22],"狐狸":[9,19,29],"狗":[11,21,31],"独角兽":[7,17,27],"狮子":[1,11,21],"狼":[9,19,29],"猪":[2,5,8,18],"猫":[7,17,27],"猫头鹰":[7,17,27],"猴子":[4,9,19],"玉":[8,18,28],"王冠":[1,11,21],"王后":[2,12,22],"王子":[1,11,21],"王座":[1,11,21],"玩具":[7,17,27],"玩具屋":[7,17,27],"玫瑰":[7,17,27],"现代":[5,15,25],"现在":[7,17,27],"玻璃":[2,12,22],"珍珠":[2,12,22],"球":[8,18,28],"瓜":[8,18,28],"瓶子":[6,16,26],"生意":[8,18,28],"生日":[3,13,23],"生气":[9,19,29],"田":[5,15,25],"电":[9,19,29],"电影":[7,17,27],"电影院":[7,17,27],"电梯":[5,15,25],"电脑":[5,15,25],"电视":[5,15,25],"画":[7,17,27],"疤痕":[4,14,24],"疫苗":[4,14,24],"病人":[4,14,24],"病毒":[4,14,24],"痛":[4,14,24],"白色":[1,11,21],"皮带":[5,15,25],"皮革":[5,15,25],"盐":[8,18,28],"盒子":[5,15,25],"盘子":[5,15,25],"直升机":[11,21,31],"相机":[5,15,25],"盾牌":[5,15,25],"眼睛":[2,12,22],"眼镜":[5,15,25],"矮":[3,13,23],"石头":[5,15,25],"硬":[9,19,29],"硬币":[8,18,28],"碗":[8,18,28],"碳":[9,19,29],"礼物":[7,17,27],"票":[8,18,28],"秋天":[5,15,25],"种子":[8,18,28],"秘密":[7,17,27],"积木":[5,15,25],"税":[4,14,24],"空":[4,14,24],"穿孔":[7,17,27],"窗户":[4,14,24],"章鱼":[8,18,28],"竹子":[8,18,28],"笑":[7,17,27],"笑话":[7,17,27],"筷子":[8,18,28],"箭":[9,19,29],"篝火":[9,19,29],"篮子":[8,18,28],"米饭":[8,18,28],"粉色":[7,17,27],"精灵":[7,17,27],"糖":[7,17,27],"糖果":[7,17,27],"紫色":[7,17,27],"红色":[9,19,29],"纪念日":[7,17,27],"纪念碑":[5,15,25],"纸":[5,15,25],"纸牌":[8,18,28],"纹身":[7,17,27],"纽扣":[7,17,27],"线":[7,17,27],"细菌":[4,14,24],"绳子":[9,19,29],"绿色":[3,13,23],"罐子":[8,18,28],"羊":[2,7,17],"羊毛":[7,17,27],"美人鱼":[6,16,26],"老板":[8,18,38],"老虎":[1,3,4,13],"老虎机":[8,18,28],"老鼠":[2,3,12],"考拉":[7,17,27],"考试":[5,15,25],"肉":[5,15,25],"股票":[8,18,28],"肥皂":[6,16,26],"背包":[5,15,25],"胜利":[8,18,28],"脏":[4,14,24],"船":[6,16,26],"节日":[7,17,27],"芒果":[8,18,28],"花":[7,17,37],"花园":[7,17,27],"苹果":[5,15,25],"茶":[6,16,26],"药":[4,14,24],"荷花":[7,17,27],"葡萄":[8,18,28],"葬礼":[4,14,24],"蓝色":[6,16,26],"蔬菜":[5,15,25],"藏宝图":[8,18,28],"虾":[8,18,28],"蚂蚁":[8,18,28],"蛇":[2,8,9,29],"蛋":[8,18,28],"蛋糕":[7,17,27],"蜂蜜":[7,17,27],"蜘蛛":[8,18,28],"蜜蜂":[8,18,28],"蜡烛":[9,19,29],"蝴蝶":[7,17,27],"螃蟹":[8,18,28],"血":[9,19,29],"行李箱":[5,15,35],"街道":[5,15,25],"衣领":[7,17,27],"衬衫":[5,15,25],"袋子":[8,18,28],"袖子":[7,17,27],"袜子":[5,15,25],"裙子":[7,17,37],"裤子":[5,15,25],"西装":[5,15,25],"视频":[5,15,25],"警察":[9,19,29],"诗":[7,17,27],"谜语":[7,17,27],"贷款":[8,18,28],"贸易":[8,18,28],"赌博":[8,18,28],"赌场":[8,18,28],"赢":[8,18,28],"跑步":[5,15,35],"路":[5,15,25],"跳":[5,15,25],"跳棋":[5,15,25],"跳舞":[7,17,37],"车":[4,14,24],"轮盘":[8,18,28],"软":[7,17,27],"输":[4,14,24],"过去":[5,15,25],"运动鞋":[5,15,25],"退休":[8,18,28],"邮件":[5,15,25],"邮票":[5,15,25],"酒":[9,19,39],"酒吧":[9,19,29],"酒店":[5,15,25],"酒馆":[9,19,29],"重":[5,15,25],"野餐":[7,17,27],"金属":[9,19,29],"金币":[8,18,28,48],"金库":[8,18,28],"金矿":[8,18,28],"金鱼":[8,18,28],"针":[9,19,29],"钛":[9,19,29],"钞票":[8,18,28],"钟":[5,15,25],"钢":[9,19,29],"钥匙":[7,17,27],"钥匙链":[7,17,27],"钱":[8,18,28,38],"钱包":[8,18,28],"钱袋":[8,18,28],"钻石":[7,17,27],"钻石矿":[7,17,27],"铀":[9,19,29],"铁":[9,19,29],"铂金":[8,18,28],"铜":[8,18,28],"铝":[9,19,29],"银":[8,18,28],"银行":[8,18,28,38],"链子":[9,19,29],"锁":[7,17,27],"锋利":[9,19,29],"锦鲤":[8,18,28],"镜子":[2,12,22],"门":[4,14,24],"闪电":[9,19,29],"闹鬼":[4,14,24],"陀螺":[8,18,28],"隧道":[4,14,24],"雕像":[5,15,25],"雕塑":[7,17,27],"雨":[6,16,36],"雪":[2,12,22],"雪人":[2,12,22],"雪橇":[7,17,27],"雷":[9,19,29],"露营":[5,15,25],"青蛙":[8,18,28],"青铜":[8,18,28],"面包":[5,15,25],"面条":[8,18,28],"面试":[5,15,25],"靴子":[5,15,25],"鞋":[4,14,24],"音乐":[7,17,27],"音乐会":[7,17,27],"领带":[5,15,25],"风":[5,15,35],"风筝":[7,17,27],"风车":[5,15,35],"飞":[11,21,31],"飞机":[11,21,31],"飞船":[9,19,29],"食物":[5,15,25],"餐厅":[5,15,25],"饼干":[7,17,27],"首饰":[7,17,27],"香水":[7,17,27],"香烟":[9,19,29],"香蕉":[8,18,28],"马":[2,3,7,17],"驯鹿":[7,17,27],"骑车":[5,15,25],"骰子":[8,18,28],"高":[5,15,35],"高跟鞋":[7,17,27],"高速公路":[5,15,35],"鬼":[4,14,24],"鬼城":[4,14,24],"魔法":[7,17,27],"魔鬼":[6,16,26],"鱼":[8,18,28],"鲤鱼":[8,18,28],"鲨鱼":[9,19,29],"鲸鱼":[6,16,26],"鸟":[3,13,33],"鸡":[5,7,8,17],"鸭子":[8,18,28],"鹤":[7,17,27],"鹰":[1,11,31],"鹿":[7,17,27],"麒麟":[7,17,27],"麻将":[8,18,28],"黄昏":[2,12,22],"黄油":[5,15,25],"黄色":[5,15,25],"黄金":[8,18,38,48],"黎明":[1,11,21],"黏土":[5,15,25],"黑暗":[4,14,24],"黑色":[4,14,24],"龙":[1,6,7,16],"龙虾":[8,18,28]
+};
+function dreamMatch(text){
+  const raw=String(text||'');
+  const t=' '+raw.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' ';
+  const matched=[];
+  Object.keys(DREAMS).filter(k=>/[^\x00-\x7F]/.test(k)).sort((a,b)=>b.length-a.length).forEach(k=>{
+    if(raw.indexOf(k)>=0&&matched.indexOf(k)<0&&!matched.some(x=>x.indexOf(k)>=0))matched.push(k)
+  });
+  Object.keys(DREAMS).filter(k=>k.indexOf(' ')>=0).sort((a,b)=>b.length-a.length).forEach(k=>{
+    if(t.indexOf(' '+k+' ')>=0||t.indexOf(' '+k+'s ')>=0){matched.push(k)}
+  });
+  t.trim().split(' ').filter(Boolean).forEach(w=>{
+    const cand=[w];
+    if(w.length>3&&w.slice(-3)==='ies')cand.push(w.slice(0,-3)+'y');
+    if(w.length>2&&w.slice(-2)==='es')cand.push(w.slice(0,-2));
+    if(w.length>1&&w.slice(-1)==='s')cand.push(w.slice(0,-1));
+    if(w.length>4&&w.slice(-3)==='ing'){cand.push(w.slice(0,-3));cand.push(w.slice(0,-3)+'e')}
+    if(w.length>3&&w.slice(-2)==='ed'){cand.push(w.slice(0,-2));cand.push(w.slice(0,-1))}
+    for(let i=0;i<cand.length;i++){if(DREAMS[cand[i]]&&matched.indexOf(cand[i])<0){matched.push(cand[i]);break}}
+  });
+  return matched;
+}
+function computeDream(name,birth,dateStr,game,systemN,dreamText){
+  const matched=dreamMatch(dreamText);
+  let dnums=[];
+  matched.forEach(k=>{DREAMS[k].forEach(n=>{if(dnums.indexOf(n)<0)dnums.push(n)})});
+  if(!dnums.length){const h=hashStr(String(dreamText||'').toLowerCase().trim());dnums=[1+(h%49),1+((h>>>8)%49),1+((h>>>16)%49)]}
+  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+(((arguments[6]||{}).birthTime)?'T'+arguments[6].birthTime:'')+'|'+dateStr+'|'+game+'|dream|'+String(dreamText||'').toLowerCase().trim()));
+  const lp=lifePath(birth), nn=nameNumber(name), yr=+birth.slice(0,4);
+  const z=zodiac(yr); const animal=z[0], zlucky=z[1];
+  const into=(arr,max)=>arr.map(n=>((n-1)%max)+1);
+  let nums=[],specials=[],label='',combos='';
+  const g=GAMES[game]||GAMES.lucky6;
+  const disp=(arguments[6]&&arguments[6].disp)||g.short;
+  const opts=arguments[6]||{};
+  if(!g.fourD){
+    const meta=metaFor(opts,game);
+    const plan=entryPlan(g,systemN,meta);
+    const dreamIn=into(dnums,g.pool);
+    const anchorPool=[];[...dreamIn,lp,nn,...zlucky].forEach(a=>{if(a>=1&&a<=g.pool&&anchorPool.indexOf(a)<0)anchorPool.push(a)});
+    const shuffled=anchorPool.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));const t=shuffled[i];shuffled[i]=shuffled[j];shuffled[j]=t}
+    const keep=dreamIn.slice(0,Math.min(2,plan.count));
+    const chosen=keep.slice();shuffled.forEach(a=>{if(chosen.length<plan.count&&chosen.indexOf(a)<0)chosen.push(a)});
+    nums=pick(rand,plan.count,g.pool,chosen);
+    if(plan.roll){specials=['R']}
+    else{g.specials.forEach(function(sp){specials=specials.concat(pick(rand,sp.count,sp.pool,sp.dreamAnchors==='dream'?into(dnums,sp.pool):[]))})}
+    if(g.system){label=systemLabel(g,disp,plan,meta);combos=systemCombos(g,plan,opts,game)}
+    else{label=disp+' ('+(g.fmt||(g.pick+'/'+g.pool))+')';combos=gameInfo(opts,game)}
+  }
+  else{const pool=[];dnums.forEach(n=>pool.push(n%10));pool.push(lp%10);pool.push(nn%10);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));const t=pool[i];pool[i]=pool[j];pool[j]=t}
+    const digs=pool.slice(0,4);while(digs.length<4)digs.push(Math.floor(rand()*10));nums=digs;label='4D'}
+  const color=COLORS[Math.floor(rand()*COLORS.length)];
+  return {nums:nums,specials:specials,specialName:(specials[0]==='R'?'R = 滚动号码（所有剩余号码）':(g.specials[0]?g.specials[0].name:'')),label:label,combos:combos,color:color,lp:lp,nn:nn,animal:animal,zlucky:zlucky,matched:matched,dreamNumbers:dnums};
+}
+function combosFor(r,game){
+  const g=GAMES[game];
+  if(!g||!g.system||!r||!r.nums)return null;
+  const k=g.pick;
+  if(r.specials&&r.specials[0]==='R'){
+    const fixed=r.nums.slice();
+    const out=[];
+    for(let n=1;n<=g.pool;n++){if(fixed.indexOf(n)<0)out.push(fixed.concat([n]).sort((a,b)=>a-b))}
+    return out;
+  }
+  const nums=r.nums.slice().sort((a,b)=>a-b);
+  if(nums.length<=k)return null;
+  const out=[];const idx=[];for(let i=0;i<k;i++)idx.push(i);
+  const n=nums.length;
+  while(true){
+    out.push(idx.map(i=>nums[i]));
+    let i=k-1;
+    while(i>=0&&idx[i]===n-k+i)i--;
+    if(i<0)break;
+    idx[i]++;
+    for(let j=i+1;j<k;j++)idx[j]=idx[j-1]+1;
+  }
+  return out;
+}
+function entryCopyText(r,game){
+  if(game==='4d')return r.nums.join('');
+  const main=r.nums.join(', ');
+  if(r.specials&&r.specials[0]==='R')return main+' + R（所有其他号码）';
+  if(r.specials&&r.specials.length){
+    const g=GAMES[game];
+    const nm=(g&&g.specials[0])?g.specials[0].name:(r.specialName||'特别号码');
+    return main+' + '+nm+' '+r.specials.join(', ');
+  }
+  return main;
+}
+function combosCopyText(combos){return combos.map(c=>c.join(', ')).join('\n')}
+const WHY_TEMPLATES=[
+function(c){return '你的生命灵数是 <b>'+c.lp+'</b>（来自出生日期），名字数字是 <b>'+c.nn+'</b>（来自你的名字），还织入了属<b>'+c.animal+'</b>的幸运数字（'+c.zl+'）。'+c.mid+' 祝好运！✦'},
+function(c){return c.name+'，这是'+c.day+'的混合：生命灵数 <b>'+c.lp+'</b>、名字数字 <b>'+c.nn+'</b>，和属'+c.animal+'的幸运数字（'+c.zl+'），再混入今天的日期。'+c.mid+' 你今天的幸运色是'+c.color+'——穿一点，纯属好玩。✦'},
+function(c){return '把它想成三条线：出生日期给出生命灵数 <b>'+c.lp+'</b>，名字给出 <b>'+c.nn+'</b>，属<b>'+c.animal+'</b>加上 '+c.zl+'。'+c.mid+' ✦'},
+function(c){return '这是'+c.day+'为 '+c.name+' 生成的：我们把生命灵数 <b>'+c.lp+'</b> 和名字数字 <b>'+c.nn+'</b> 与属'+c.animal+'的幸运数字（'+c.zl+'）织在一起。'+c.mid+' 配上'+c.color+'，多一点发——纯属娱乐，开奖是随机的。✦'},
+function(c){return '你的号码带着你的指纹：出生日期的生命灵数 <b>'+c.lp+'</b>、名字的数字 <b>'+c.nn+'</b>，和属<b>'+c.animal+'</b>的幸运数字 '+c.zl+'。'+c.mid+' ✦'},
+function(c){return c.name+'，'+c.day+'新鲜出炉——生命灵数 <b>'+c.lp+'</b>、名字数字 <b>'+c.nn+'</b> 和属<b>'+c.animal+'</b>的幸运数字（'+c.zl+'），混入今天的日期。'+c.mid+' 今日幸运色：'+c.color+'。✦'},
+function(c){return '出生日期带来生命灵数 <b>'+c.lp+'</b>；名字带来 <b>'+c.nn+'</b>；属<b>'+c.animal+'</b>带来 '+c.zl+'。'+c.mid+' 一个小小的晨间仪式，纯属好玩。✦'}
+];
+function fmtBirthTime(t){const m=/^(\d{2}):(\d{2})$/.exec(t||'');if(!m)return t||'';const H=+m[1];return (H%12||12)+':'+m[2]+' '+(H>=12?'PM':'AM')}
+function explain(r,name,birth,dateStr,game,systemN,opts){
+  const g=GAMES[game]||GAMES.lucky6;
+  const meta=metaFor(opts,game);
+  const plan=g.fourD?null:entryPlan(g,systemN,meta);
+  const dayName=new Date(Date.UTC(+dateStr.slice(0,4),+dateStr.slice(5,7)-1,+dateStr.slice(8,10))).toLocaleDateString('zh-CN',{weekday:'long',timeZone:'UTC'});
+  let anchor='';
+  if(g.fourD){
+    const digs=r.nums.map(String);
+    const hits=[];
+    if(digs.indexOf(String(r.lp))>=0)hits.push('你的生命灵数 '+r.lp);
+    if(digs.indexOf(String(r.nn))>=0&&r.nn!==r.lp)hits.push('你的名字数字 '+r.nn);
+    anchor=hits.length?('仔细看——'+hits.join('和')+'今天进入了你的四位数字。'):'今天没有锚点数字入选——这次是日期在搅拌。';
+  }else{
+    const inSet=function(x){return r.nums.indexOf(x)>=0};
+    const present=[];
+    if(inSet(r.lp))present.push('你的生命灵数 '+r.lp);
+    if(inSet(r.nn)&&r.nn!==r.lp)present.push('你的名字数字 '+r.nn);
+    const zlIn=r.zlucky.filter(inSet);
+    if(zlIn.length)present.push('你属'+r.animal+'的幸运数字 '+zlIn.join(' 和 '));
+    if(present.length)anchor='在今天的号码组里，你能看到'+present.join('、')+'——入选了。';
+    else anchor='今天没有锚点号码入选，所以是今天的日期在搅拌。';
+  }
+  let gameClause='';
+  if(g.fourD)gameClause='你的四位数字由今天的日期搅拌而成——顺序重要，开头的零也可以。';
+  else if(plan&&plan.roll)gameClause='你的 5 个号码加 R，覆盖第 6 个号码的每种可能（'+plan.combos+' 个组合）。';
+  else if(plan&&plan.combos>1)gameClause='你的 '+plan.count+' 个号码覆盖 '+plan.combos+' 个组合——每一组都列在下面。';
+  else gameClause='一组号码，为'+dayName+'新鲜生成。';
+  const mid=anchor.replace(/\.$/,'')+'; '+gameClause.charAt(0).toLowerCase()+gameClause.slice(1);
+  const ctx={name:name,day:dayName,lp:r.lp,nn:r.nn,animal:r.animal,zl:r.zlucky.join(', '),color:r.color[0],anchor:anchor,game:gameClause,mid:mid};
+  const idx=hashStr(name.toLowerCase()+'|'+birth+'|'+dateStr+'|'+game+'|why')%WHY_TEMPLATES.length;
+  let out=WHY_TEMPLATES[idx](ctx);
+  if(opts&&opts.birthTime)out+=' 你的出生时间（<b>'+fmtBirthTime(opts.birthTime)+'</b>）也织进去了——这让这组号码更个人化。';
+  return out;
+}
+
+/*CORE-END*/
+function $(id){return document.getElementById(id)}
+function formVals(){
+  const go=$('game').selectedOptions[0];
+  return {name:$('name').value.trim()||'朋友',birth:birthValue(),birthTime:birthTimeValue(),country:$('country').value,state:$('state').value,game:$('game').value,disp:go?go.dataset.disp:'',systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
+}
+function optsOf(v){return {disp:v.disp,country:v.country,state:v.state,birthTime:v.birthTime||''}}
+/* Custom birth-time picker: big AM/PM toggles (native picker AM/PM too faint, James 22 Dec) */
+let birthAmpm='';
+function birthTimeValue(){
+  const h=$('birthHour').value;
+  if(!h||!birthAmpm)return '';
+  const m=$('birthMinute').value||'00';
+  const H=(+h%12)+(birthAmpm==='PM'?12:0);
+  return String(H).padStart(2,'0')+':'+m;
+}
+function syncBirthTimeUI(){
+  $('amBtn').classList.toggle('sel',birthAmpm==='AM');
+  $('pmBtn').classList.toggle('sel',birthAmpm==='PM');
+  $('amBtn').setAttribute('aria-pressed',birthAmpm==='AM'?'true':'false');
+  $('pmBtn').setAttribute('aria-pressed',birthAmpm==='PM'?'true':'false');
+  const any=$('birthHour').value||$('birthMinute').value||birthAmpm;
+  const t=birthTimeValue();
+  $('birthTimeMeta').classList.toggle('show',!!any);
+  $('birthTimeStatus').textContent=t?('✓ '+fmtBirthTime(t)+' — 已织入你的号码。'):'选好小时和上午/下午，就能用上出生时间。';
+}
+function setBirthAmpm(v){birthAmpm=(birthAmpm===v?'':v);syncBirthTimeUI()}
+function applyBirthTime(t){
+  const m=/^(\d{2}):(\d{2})$/.exec(t||'');
+  if(!m){$('birthHour').value='';$('birthMinute').value='';birthAmpm='';syncBirthTimeUI();return}
+  const H=+m[1];
+  $('birthHour').value=String(H%12||12);
+  $('birthMinute').value=m[2];
+  birthAmpm=H>=12?'PM':'AM';
+  syncBirthTimeUI();
+}
+$('amBtn').addEventListener('click',function(){setBirthAmpm('AM')});
+$('pmBtn').addEventListener('click',function(){setBirthAmpm('PM')});
+$('birthHour').addEventListener('change',function(){if(this.value&&!$('birthMinute').value)$('birthMinute').value='00';syncBirthTimeUI()});
+$('birthMinute').addEventListener('change',syncBirthTimeUI);
+$('birthTimeClear').addEventListener('click',function(){applyBirthTime('')});
+syncBirthTimeUI();
+/* Custom birthdate picker: Day/Month/Year selects (native dd/mm/yyyy separators deletable, James 22 Dec) */
+(function(){const y=$('birthYear');const nowY=+sgtToday().slice(0,4);for(let yr=nowY;yr>=1900;yr--){const o=document.createElement('option');o.value=String(yr);o.textContent=String(yr);y.appendChild(o)}})();
+function birthState(){
+  const d=$('birthDay').value,m=$('birthMonth').value,y=$('birthYear').value;
+  if(!d||!m||!y)return{value:'',error:(d||m||y)?'incomplete':'blank'};
+  const dt=new Date(Date.UTC(+y,+m-1,+d));
+  if(dt.getUTCFullYear()!==+y||dt.getUTCMonth()!==+m-1||dt.getUTCDate()!==+d)return{value:'',error:'invalid'};
+  const v=y+'-'+m+'-'+d;
+  if(v>sgtToday())return{value:'',error:'future'};
+  return{value:v,error:''};
+}
+function birthValue(){return birthState().value}
+function syncBirthDateUI(force){
+  const st=birthState();
+  const err=$('birthDateErr'),ok=$('birthStatus');
+  if(st.error==='invalid'||st.error==='future'){
+    err.textContent=st.error==='future'?'这个出生日期在未来——检查一下年份。':'这个日期不存在——检查日和月。二月有 28 天（闰年 29 天）。';
+    err.classList.add('show');ok.classList.remove('show');
+  }else{
+    err.textContent='';err.classList.remove('show');
+    if(st.value){ok.textContent='✓ '+st.value.slice(0,4)+'年'+(+st.value.slice(5,7))+'月'+(+st.value.slice(8,10))+'日';ok.classList.add('show')}
+    else ok.classList.remove('show');
+  }
+  return st;
+}
+function applyBirthDate(v){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');
+  $('birthYear').value=m?m[1]:'';$('birthMonth').value=m?m[2]:'';$('birthDay').value=m?m[3]:'';
+  syncBirthDateUI();
+}
+['birthDay','birthMonth','birthYear'].forEach(function(id){$(id).addEventListener('change',function(){const st=syncBirthDateUI();if(st.value){calSel=sgtToday();renderCalendar();showCalDay(calSel)}})});
+function renderBalls(el,r,game){
+  el.innerHTML='';
+  r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
+  r.specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;el.appendChild(d)});if(r.specials.length){const c=document.createElement('div');c.className='special-note';c.textContent=(r.specials[0]==='R')?('R 代表所有其他号码（1–'+((GAMES[game]&&GAMES[game].pool)||49)+'）——每个对应一个组合'):(r.specialName+': '+r.specials.join(' · '));el.appendChild(c)}
+}
+function colorHTML(c){return '<span class="sw" style="background:'+c[1]+'"></span> 今日幸运色：'+c[0]+' — '+c[2]+'<span class="color-why">今天穿上或带上它，多一点发——纯属好玩。</span>'}
+function copyText(text,btn){
+  const done=function(){if(btn){const old=btn.textContent;btn.textContent='已复制！✦';setTimeout(function(){btn.textContent=old},1600)}};
+  const fallback=function(){
+    const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);done();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}
+  else fallback();
+}
+function buildCombosUI(container,r,game){
+  container.innerHTML='';
+  const combos=combosFor(r,game);
+  if(!combos)return;
+  const det=document.createElement('details');det.className='combos-details';
+  const sum=document.createElement('summary');sum.textContent='查看你的组合（'+combos.length+' 组）';
+  det.appendChild(sum);
+  const body=document.createElement('div');
+  det.appendChild(body);
+  let built=false;
+  det.addEventListener('toggle',function(){
+    if(!det.open||built)return;
+    built=true;
+    const head=document.createElement('div');head.className='combo-head';
+    head.textContent='你的 '+combos.length+' 个组合——每一行是一组 '+combos[0].length+' 个号码';
+    body.appendChild(head);
+    const box=document.createElement('div');box.className='combo-box';
+    const CAP=600;let shown=Math.min(combos.length,CAP);
+    function renderLines(){let html='';for(let i=0;i<shown;i++)html+='<div class="combo-line">'+(i+1)+'. '+combos[i].join(', ')+'</div>';box.innerHTML=html}
+    renderLines();
+    body.appendChild(box);
+    if(combos.length>CAP){const more=document.createElement('button');more.type='button';more.className='copy-btn';more.textContent='显示更多（还剩 '+(combos.length-shown)+' 组）';more.addEventListener('click',function(){shown=Math.min(combos.length,shown+2000);renderLines();if(shown>=combos.length)more.remove();else more.textContent='显示更多（还剩 '+(combos.length-shown)+' 组）'});body.appendChild(more)}
+    const btn=document.createElement('button');btn.type='button';btn.className='copy-btn combo-copy';btn.textContent='复制所有组合';
+    btn.addEventListener('click',function(){copyText(combosCopyText(combos),btn)});
+    body.appendChild(btn);
+  });
+  container.appendChild(det);
+}
+function showErr(id,msg){
+  const e=$(id);if(!e)return;
+  e.textContent=msg;e.classList.add('show');
+}
+function clearErr(id){const e=$(id);if(e){e.textContent='';e.classList.remove('show')}}
+function needBirth(errId){
+  const st=birthState();
+  const msg=st.error==='invalid'?'这个日期不存在——检查日和月。二月有 28 天（闰年 29 天）。'
+    :st.error==='future'?'这个出生日期在未来——检查一下年份。'
+    :'先填出生日期——选好日、月、年。你的号码由它生成。';
+  showErr(errId,msg);syncBirthDateUI(true);
+  $('generator').scrollIntoView({behavior:'smooth',block:'start'});
+  const target=st.error?$('birthDay'):(!$('birthDay').value?$('birthDay'):(!$('birthMonth').value?$('birthMonth'):$('birthYear')));
+  setTimeout(function(){target.focus()},450);
+}
+let lastResult=null;
+let lastDream=null;
+$('genBtn').addEventListener('click',function(){
+  const v=formVals();
+  if(!v.birth){needBirth('formErr');return}
+  clearErr('formErr');
+  const r=computeSet(v.name,v.birth,sgtToday(),v.game,v.systemN,optsOf(v));
+  renderBalls($('balls'),r,v.game);
+  $('luckyColor').innerHTML=colorHTML(r.color);
+  $('combos').textContent=r.combos;
+  $('resultFor').textContent=v.name+' 的今日 '+r.label+' 号码';
+  $('why').innerHTML='<b>为什么是这些号码？</b> '+explain(r,v.name,v.birth,sgtToday(),v.game,v.systemN,optsOf(v));
+  $('result').classList.add('show');
+  buildCombosUI($('combosWrap'),r,v.game);
+  lastResult={name:v.name,nums:r.nums,specials:r.specials,label:r.label,r:r,game:v.game};
+  $('result').scrollIntoView({behavior:'smooth',block:'start'});
+  try{localStorage.setItem('dh_uses',(+localStorage.getItem('dh_uses')||0)+1)}catch(e){}
+  afterGenerate(v);
+  renderCalendar();
+});
+$('dreamBtn').addEventListener('click',function(){
+  const v=formVals();
+  const dream=$('dream').value.trim();
+  if(!v.birth){needBirth('dreamErr');return}
+  if(!dream){showErr('dreamErr','先输入梦里的一两个词——例如“蛇”或“飞”。');$('dream').focus();return}
+  clearErr('dreamErr');
+  const r=computeDream(v.name,v.birth,sgtToday(),v.game,v.systemN,dream,optsOf(v));
+  $('dreamFor').textContent=v.name+' 的今日梦境 '+r.label+' 号码';
+  const chips=$('dreamChips');chips.innerHTML='';
+  if(r.matched.length){r.matched.forEach(k=>{const s=document.createElement('span');s.className='chip';s.textContent='✦ '+k;chips.appendChild(s)})}
+  else{const s=document.createElement('span');s.className='chip';s.textContent='✦ 你自己的词';chips.appendChild(s)}
+  renderBalls($('dreamBalls'),r,v.game);
+  $('dreamColor').innerHTML=colorHTML(r.color);
+  $('dreamCombos').textContent=r.combos;
+  $('dreamWhy').innerHTML='<b>你的梦如何变成号码：</b> '+(r.matched.length?('古老的解梦说法把 <b>'+r.matched.join('、')+'</b> 和 '+r.dreamNumbers.join('、')+' 联系起来。'):'没有匹配的解梦符号，所以我们把你的词本身变成了号码。')+(v.birthTime?('你的出生时间（<b>'+fmtBirthTime(v.birthTime)+'</b>）也织进去了。'):'')+'我们把它们和你的生命灵数 <b>'+r.lp+'</b>（来自出生日期）、名字数字 <b>'+r.nn+'</b>、属<b>'+r.animal+'</b>的幸运数字（'+r.zlucky.join('、')+'）混合。梦境号码是民俗趣味——开奖是随机的。✦';
+  $('dreamResult').classList.add('show');
+  buildCombosUI($('dreamCombosWrap'),r,v.game);
+  lastDream={name:v.name,nums:r.nums,specials:r.specials,label:'dream '+r.label,r:r,game:v.game};
+  $('dreamResult').scrollIntoView({behavior:'smooth',block:'start'});
+});
+const MONTHS=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+let calY=null,calM=null,calSel=null;
+function pad2(n){return String(n).padStart(2,'0')}
+function renderCalendar(){
+  const v=formVals();
+  if(!v.birth)return;
+  const t=sgtToday();
+  if(calY===null){calY=+t.slice(0,4);calM=+t.slice(5,7)}
+  $('calPrompt').style.display='none';$('calWrap').style.display='';
+  $('calTitle').textContent=calY+'年'+MONTHS[calM-1];
+  const lp=lifePath(v.birth);const zl=zodiac(+v.birth.slice(0,4))[1];
+  const first=new Date(Date.UTC(calY,calM-1,1));
+  const offset=(first.getUTCDay()+6)%7;
+  const days=new Date(Date.UTC(calY,calM,0)).getUTCDate();
+  const grid=$('calGrid');grid.innerHTML='';
+  ['一','二','三','四','五','六','日'].forEach(d=>{const s=document.createElement('div');s.className='cal-dow';s.textContent=d;grid.appendChild(s)});
+  for(let i=0;i<offset;i++){const s=document.createElement('div');s.className='cal-day empty';grid.appendChild(s)}
+  for(let d=1;d<=days;d++){
+    const ds=calY+'-'+pad2(calM)+'-'+pad2(d);
+    const pd=personalDay(v.birth,ds);
+    const b=document.createElement('button');b.type='button';b.className='cal-day';b.textContent=d;
+    if(pd===lp||pd===8||pd===9)b.classList.add('power');
+    if(zl.indexOf(pd)>=0)b.classList.add('zodiac');
+    if(ds===t)b.classList.add('today');
+    if(ds===calSel)b.classList.add('sel');
+    b.setAttribute('aria-label',ds+' 个人日 '+pd);
+    b.addEventListener('click',function(){calSel=ds;renderCalendar();showCalDay(ds)});
+    grid.appendChild(b);
+  }
+}
+function showCalDay(ds){
+  const v=formVals();if(!v.birth)return;
+  const r=computeSet(v.name,v.birth,ds,v.game,v.systemN,optsOf(v));
+  const pd=personalDay(v.birth,ds);
+  const isPower=(pd===r.lp||pd===8||pd===9), isZod=r.zlucky.indexOf(pd)>=0;
+  const nice=new Date(Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10))).toLocaleDateString('zh-CN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  let tags='<span class="tag">个人日 '+pd+'</span>';
+  if(isPower)tags+='<span class="tag gold">✦ 幸运日</span>';
+  if(isZod)tags+='<span class="tag">属'+r.animal+'有利</span>';
+  $('calDetail').innerHTML='<div class="for" style="font-weight:700;color:var(--plum)">'+v.name+' — '+nice+'</div><div class="cal-tags">'+tags+'</div><div class="balls" id="calBalls"></div><div class="luckycolor">'+colorHTML(r.color)+'</div>'+(r.combos?'<div class="combos">'+r.combos+'</div>':'')+'<div id="calCombosWrap"></div><div class="result-actions"><button class="copy-btn" id="calCopyBtn" type="button">复制这些号码</button><button class="share-btn" id="calShareBtn" type="button">保存为图片</button></div><p class="tiny">'+r.label+' · 这正是生成器为那天给出的号码。</p>';
+  renderBalls($('calBalls'),r,v.game);
+  buildCombosUI($('calCombosWrap'),r,v.game);
+  $('calCopyBtn').addEventListener('click',function(){copyText(entryCopyText(r,v.game),this)});
+  $('calShareBtn').addEventListener('click',function(){saveLuckCard({name:v.name,nums:r.nums,specials:r.specials,label:r.label})});
+}
+$('calBtn').addEventListener('click',function(){
+  const v=formVals();
+  if(!v.birth){needBirth('calErr');return}
+  clearErr('calErr');
+  calSel=sgtToday();renderCalendar();showCalDay(calSel);
+});
+$('calPrev').addEventListener('click',function(){calM--;if(calM<1){calM=12;calY--}renderCalendar()});
+$('calNext').addEventListener('click',function(){calM++;if(calM>12){calM=1;calY++}renderCalendar()});
+function buildCountries(){
+  const sel=$('country');sel.innerHTML='';
+  COUNTRIES.forEach(function(c){const o=document.createElement('option');o.value=c.id;o.textContent=c.name;sel.appendChild(o)});
+  sel.value='sg';
+  const st=$('state');st.innerHTML='';
+  US_STATES.forEach(function(x){const o=document.createElement('option');o.value=x.id;o.textContent=x.name;st.appendChild(o)});
+  st.value='all';
+}
+function buildGames(){
+  const list=gamesFor($('country').value,$('state').value);
+  const sel=$('game');const prev=sel.value+'|'+(sel.selectedOptions[0]?sel.selectedOptions[0].dataset.disp:'');
+  sel.innerHTML='';
+  list.forEach(function(gm){
+    const o=document.createElement('option');o.value=gm[0];o.textContent=gm[1];o.dataset.disp=gm[2]||gm[1];
+    sel.appendChild(o);
+  });
+  let restored=false;
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].value+'|'+sel.options[i].dataset.disp===prev){sel.selectedIndex=i;restored=true;break}}
+  if(!restored)sel.selectedIndex=0;
+  syncEntryOptions();
+}
+function syncEntryOptions(){
+  const g=GAMES[$('game').value];
+  const wrap=$('systemWrap');const sel=$('system');
+  if(!g||!g.system){wrap.style.display='none';return}
+  wrap.style.display='';
+  const meta=metaFor({country:$('country').value,state:$('state').value},$('game').value);
+  const maxN=meta.sysMax||12;
+  const prev=sel.value;
+  sel.innerHTML='';
+  function addOpt(val,text){const o=document.createElement('option');o.value=val;o.textContent=text;sel.appendChild(o)}
+  addOpt(String(g.pick),'System '+g.pick+' — 选 '+g.pick+' 个号码');
+  if(meta.roll&&g.pick===6&&!g.specials.length)addOpt('roll',(meta.rollName||'System Roll')+' — 选 5 + R');
+  for(let n=g.pick+1;n<=maxN;n++)addOpt(String(n),'System '+n+' — 选 '+n+' 个号码');
+  let ok=false;
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===prev){sel.selectedIndex=i;ok=true;break}}
+  if(!ok)sel.selectedIndex=0;
+  const help=$('systemHelp');
+  let base;
+  if(g.specials.length&&g.pick===5)base='<b>System 5</b> = 一组 5 个前区号码 + 你的后区号码。<b>System 6–'+maxN+'</b> = 选 6–'+maxN+' 个前区号码；里面每一组 5 个算一个组合（后区相同）。';
+  else if(g.specials.length)base='<b>System '+g.pick+'</b> = 一组 '+g.pick+' 个主号码 + 你的特别球。<b>System '+(g.pick+1)+'–'+maxN+'</b> = 选 '+(g.pick+1)+'–'+maxN+' 个主号码；里面每一组 '+g.pick+' 个算一个组合（特别球相同）。';
+  else if(g.pick===7)base='<b>System 7</b> = 一组 7 个号码。<b>System 8–'+maxN+'</b> = 选 8–'+maxN+' 个号码；里面每一组 7 个算一个组合。';
+  else base='<b>System 6</b> = 一组 6 个号码。'+(meta.roll?' <b>'+(meta.rollName||'System Roll')+'</b> = 5 个号码 + R，R 覆盖第 6 个号码的每种可能。':'')+' <b>System 7–'+maxN+'</b> = 选 7–'+maxN+' 个号码；里面每一组 6 个算一个组合。';
+  base+=' 系统越大，组合越多（'+g.pick+' 个号码的游戏，System 12 = '+nCr(12,g.pick)+' 组），票价涨得快——结果会显示你的确切组合数和费用。';
+  if(meta.sys)base+=' 官方名称为 <b>'+meta.sysName+'</b>。';
+  else if(!meta.generic)base+=' <b>注意：</b>这个游戏不出售系统投注——每个组合要单独买一张票。我们显示组合，让你看清每一组。';
+  base+=' 第一次来？System '+g.pick+' 是最简单的开始。';
+  help.innerHTML=base;
+}
+$('country').addEventListener('change',function(){
+  $('stateWrap').style.display=(this.value==='us')?'':'none';
+  buildGames();
+  if(calSel)showCalDay(calSel);
+});
+$('state').addEventListener('change',function(){buildGames();if(calSel)showCalDay(calSel)});
+$('game').addEventListener('change',function(){syncEntryOptions();if(calSel)showCalDay(calSel)});
+buildCountries();
+buildGames();
+/* Remember-me (opt-in, phone-only localStorage; never sent anywhere) */
+const PROFILE_KEY='dailyhuat-profile', DISMISS_KEY='dailyhuat-remember-dismissed';
+let optinDismissedSession=false, editingProfile=false;
+function loadProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY));return (p&&p.birth)?p:null}catch(e){return null}}
+function saveProfile(v){try{localStorage.setItem(PROFILE_KEY,JSON.stringify({name:v.name,birth:v.birth,birthTime:v.birthTime||'',country:v.country,state:v.state,game:v.game,system:v.systemN}))}catch(e){}}
+function afterGenerate(v){
+  const saved=loadProfile();
+  if(saved){
+    const samePerson=(saved.name||'').trim().toLowerCase()===(v.name||'').trim().toLowerCase()&&saved.birth===v.birth;
+    if(samePerson||editingProfile){saveProfile(v);editingProfile=false;$('rememberNote').textContent='已只在这部手机上记住——明天一键获取。没有发送任何资料给我们。'}
+    else{$('rememberNote').textContent='这是为 '+(v.name||'你的客人')+' 生成的——你记住的 '+(saved.name||'你')+' 的资料没有改变。想替换的话，请用“修改资料”。'}
+    return;
+  }
+  var tg=$('rememberToggle');
+  if(tg&&tg.checked){saveProfile(v);applyProfile(loadProfile());$('rememberNote').textContent='已只在这部手机上记住——明天一键获取。没有发送任何资料给我们。';return}
+  if(optinDismissedSession)return;
+  try{if(localStorage.getItem(DISMISS_KEY)===sgtToday())return}catch(e){}
+  $('optinCard').classList.add('show');
+  setTimeout(function(){$('optinCard').scrollIntoView({behavior:'smooth',block:'center'})},900);
+}
+function applyProfile(p){
+  $('name').value=p.name||'';applyBirthDate(p.birth||'');applyBirthTime(p.birthTime||'');
+  if(p.country){$('country').value=p.country;$('stateWrap').style.display=(p.country==='us')?'':'none'}
+  if(p.state)$('state').value=p.state;
+  buildGames();
+  if(p.game){const sel=$('game');for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===p.game){sel.selectedIndex=i;break}}syncEntryOptions()}
+  if(p.system!==undefined&&p.system!==null){const ss=$('system');for(let i=0;i<ss.options.length;i++){if(ss.options[i].value===String(p.system)){ss.selectedIndex=i;break}}}
+  $('rememberBar').classList.add('show');
+  var tw=$('rememberToggleWrap');if(tw)tw.style.display='none';
+  $('rememberNote').textContent='欢迎回来，'+(p.name||'朋友')+'——只记在这部手机上。';
+}
+$('rememberYes').addEventListener('click',function(){
+  const v=formVals();saveProfile(v);
+  $('optinCard').classList.remove('show');
+  applyProfile(loadProfile());
+  $('rememberNote').textContent='已只在这部手机上记住——明天一键获取。没有发送任何资料给我们。';
+});
+$('rememberNo').addEventListener('click',function(){
+  optinDismissedSession=true;
+  try{localStorage.setItem(DISMISS_KEY,sgtToday())}catch(e){}
+  $('optinCard').classList.remove('show');
+});
+$('oneTapBtn').addEventListener('click',function(){$('genBtn').click()});
+$('changeDetailsBtn').addEventListener('click',function(){editingProfile=true;$('rememberNote').textContent='在下面修改资料，然后点“生成我的号码”——这部手机会记住新的资料。';$('name').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('name').focus()},450)});
+$('forgetBtn').addEventListener('click',function(){
+  try{localStorage.removeItem(PROFILE_KEY);localStorage.removeItem(DISMISS_KEY)}catch(e){}
+  editingProfile=false;optinDismissedSession=false;lastResult=null;lastDream=null;
+  $('name').value='';applyBirthDate('');applyBirthTime('');
+  $('country').value='sg';$('state').value='all';$('stateWrap').style.display='none';buildGames();$('game').selectedIndex=0;syncEntryOptions();$('system').selectedIndex=0;
+  const dreamInput=$('dream');if(dreamInput)dreamInput.value='';
+  $('dreamResult').classList.remove('show');
+  calSel=null;var cw=$('calWrap');if(cw)cw.style.display='none';var cp=$('calPrompt');if(cp)cp.style.display='';var cd=$('calDetail');if(cd)cd.innerHTML='';
+  var tg=$('rememberToggle');if(tg)tg.checked=false;
+  var tw=$('rememberToggleWrap');if(tw)tw.style.display='';
+  $('result').classList.remove('show');
+  $('rememberBar').classList.remove('show');
+  $('optinCard').classList.remove('show');
+  const n=$('rememberNote');n.textContent='';
+  const bar=$('rememberBar');bar.classList.add('show');
+  $('oneTapBtn').style.display='none';
+  document.querySelector('.remember-links').style.display='none';
+  n.textContent='已忘记——你的资料已从这部手机删除。';
+  setTimeout(function(){bar.classList.remove('show');$('oneTapBtn').style.display='';document.querySelector('.remember-links').style.display=''},4000);
+});
+(function(){const p=loadProfile();if(p)applyProfile(p)})();
+document.querySelector('.cta').addEventListener('click',function(){setTimeout(function(){$('name').focus()},450)});
+$('system').addEventListener('change',function(){if(calSel)showCalDay(calSel)});
+$('copyBtn').addEventListener('click',function(){if(lastResult)copyText(entryCopyText(lastResult.r,lastResult.game),this)});
+$('dreamCopyBtn').addEventListener('click',function(){if(lastDream)copyText(entryCopyText(lastDream.r,lastDream.game),this)});
+function saveLuckCard(res){
+  if(!res)return;
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  x.fillStyle='#2B1B3D';x.fillRect(0,0,1080,1350);
+  x.fillStyle='#F7B32B';x.font='bold 64px sans-serif';x.textAlign='center';x.fillText('Daily Huat 每日发 ✦',540,150);
+  let _t=res.name+' 的 '+res.label+' 号码';let _fs=44;x.font='bold '+_fs+'px sans-serif';while(x.measureText(_t).width>920&&_fs>24){_fs-=2;x.font='bold '+_fs+'px sans-serif'}x.fillStyle='#FFF6E9';x.fillText(_t,540,240);
+  x.font='32px sans-serif';x.fillStyle='#E8B54D';x.fillText(new Date().toLocaleDateString('zh-CN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),540,300);
+  const all=[...res.nums,...res.specials];
+  const perRow=all.length>10?6:(all.length>7?Math.ceil(all.length/2):all.length);
+  const rows=Math.ceil(all.length/perRow);
+  const bw=Math.min(120,Math.floor((1080-80-(perRow-1)*18)/perRow));const gap=18;
+  const rowH=bw+30;const startY=rows>1?470:560;
+  all.forEach((n,i)=>{const special=i>=res.nums.length;const row=Math.floor(i/perRow);const col=i%perRow;const inRow=Math.min(perRow,all.length-row*perRow);const total=inRow*bw+(inRow-1)*gap;const sx=(1080-total)/2+col*(bw+gap);const cy=startY+row*rowH;
+    x.beginPath();x.arc(sx+bw/2,cy,bw/2,0,7);x.fillStyle=special?'#B91C2E':'#FFF6E9';x.fill();x.lineWidth=8;x.strokeStyle='#F7B32B';x.stroke();x.fillStyle=special?'#fff':'#2B1B3D';x.font='bold '+Math.round(bw*0.47)+'px sans-serif';x.fillText(n,sx+bw/2,cy+bw*0.17)});
+  x.fillStyle='#FFF6E9';x.font='bold 40px sans-serif';x.fillText('每一天都是发财的好机会！',540,820);
+  x.font='30px sans-serif';x.fillStyle='#E8B54D';x.fillText('希望 · 宇宙 · 丰盛 · 时机',540,880);
+  x.font='28px sans-serif';x.fillStyle='#D9C6E8';x.fillText('dailyhuat.com',540,1180);
+  x.font='24px sans-serif';x.fillText('纯属娱乐。号码是随机的。理性参与。18+。',540,1240);
+  const a=document.createElement('a');a.download='daily-huat-luck-card.png';a.href=c.toDataURL('image/png');a.click();
+}
+$('shareBtn').addEventListener('click',function(){saveLuckCard(lastResult)});
+$('dreamShareBtn').addEventListener('click',function(){saveLuckCard(lastDream)});
+$('waitForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const em=$('email').value.trim();if(!em)return;
+  const btn=this.querySelector('button');btn.disabled=true;btn.textContent='加入中…';clearErr('waitErr');
+  fetch('https://dailyhuat-waitlist.wowmoneybrief.workers.dev/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})})
+    .then(r=>r.json()).then(d=>{
+      if(d&&d.ok){$('okMsg').classList.add('show');btn.textContent='已加入 ✦';}
+      else{btn.disabled=false;btn.textContent='先通知我';showErr('waitErr','请检查邮箱地址，再试一次。');}
+    }).catch(()=>{btn.disabled=false;btn.textContent='先通知我';showErr('waitErr','出了点问题——请稍后再试。');});
+});
+let deferredInstall=null;
+function installDismissed(){try{return localStorage.getItem('dh_install_dismissed')==='1'}catch(e){return false}}
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredInstall=e;
+  if(!installDismissed()&&!isStandalone())$('installCard').classList.add('show');
+});
+$('installBtn').addEventListener('click',function(){
+  if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.then(function(){deferredInstall=null;$('installCard').classList.remove('show')})}
+});
+$('installDismiss').addEventListener('click',function(){
+  try{localStorage.setItem('dh_install_dismissed','1')}catch(e){}
+  $('installCard').classList.remove('show');
+});
+window.addEventListener('appinstalled',function(){$('installCard').classList.remove('show')});
+(function(){
+  const ua=window.navigator.userAgent||'';
+  const iOS=/iPhone|iPad|iPod/.test(ua)&&!window.MSStream;
+  if(iOS&&!isStandalone()&&!installDismissed()){
+    $('installText').textContent='在 iPhone 或 iPad 上：点分享按钮，再点“添加到主屏幕”——Daily Huat 就成为你晨间仪式的应用图标。';
+    $('installBtn').style.display='none';
+    $('installCard').classList.add('show');
+  }
+})();
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('../sw.js').catch(function(){})});
+}
+</script>
+<script data-goatcounter="https://dailyhuat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
