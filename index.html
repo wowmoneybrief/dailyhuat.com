@@ -48,6 +48,18 @@ input,select{width:100%;padding:11px 14px;font-size:16px;border:2px solid #E4CFA
 input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber)}
 .gen-btn{width:100%;margin-top:16px;background:var(--red);color:#fff;font-weight:800;font-size:18px;padding:15px;border:none;border-radius:999px;cursor:pointer}
 .gen-btn:hover{background:#9E1626}
+.remember-bar{display:none;margin:4px 0 18px;text-align:center}
+.remember-bar.show{display:block}
+.remember-links{margin-top:10px;font-size:14px}
+.remember-links button{background:none;border:none;color:var(--red);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;padding:4px 8px}
+.remember-note{margin-top:8px;font-size:14px;color:var(--plum)}
+.optin-card{display:none;margin-top:18px;background:#FFF6E9;border:2px solid var(--amber);border-radius:16px;padding:16px;text-align:center}
+.optin-card.show{display:block}
+.optin-card h3{margin:0 0 6px;color:var(--plum)}
+.optin-card p{margin:0 0 12px;font-size:15px}
+.optin-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.optin-yes{background:var(--red);color:#fff;font-weight:800;font-size:16px;padding:12px 24px;border:none;border-radius:999px;cursor:pointer}
+.optin-no{background:#fff;color:var(--plum);font-weight:700;font-size:16px;padding:12px 24px;border:2px solid var(--amber);border-radius:999px;cursor:pointer}
 .result{display:none;margin-top:22px;text-align:center}
 .result.show{display:block}
 .result .for{font-weight:700;color:var(--plum);font-size:16px}
@@ -165,6 +177,11 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <h2><span class="star">✦</span> Today's numbers, made for you</h2>
     <p class="lead">Fill in 5 quick boxes — your name, birthdate, country, game, and how many numbers on your ticket. (Picking a USA game? Add your state too.) We'll make today's numbers from your birthdate, your zodiac sign and your name.</p>
     <p class="lead" style="text-align:center">✦ Every set also comes with today's lucky colour — wear or carry it, just for fun.</p>
+    <div class="remember-bar" id="rememberBar">
+      <button class="gen-btn" id="oneTapBtn" type="button" style="margin-top:0">My numbers for today ✦</button>
+      <div class="remember-links"><button id="changeDetailsBtn" type="button">Change details</button> · <button id="forgetBtn" type="button">Forget me</button></div>
+      <p class="remember-note" id="rememberNote"></p>
+    </div>
     <div class="steps">
       <div class="step"><b>1</b>Your name &amp; birthday</div>
       <div class="step"><b>2</b>Country, game &amp; ticket size</div>
@@ -175,7 +192,10 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <p class="help">A nickname is fine — the letters of your name become one of your numbers.</p>
     <label for="birth">Your birthdate</label>
     <input id="birth" type="date">
-    <p class="help">Only used to make your numbers — nothing you type here is stored or sent anywhere.</p>
+    <p class="help">Only used to make your numbers — stored on this phone only if you tap Remember me; never sent to us.</p>
+    <label for="birthTime">Time of birth (optional)</label>
+    <input id="birthTime" type="time">
+    <p class="help">Optional — adds your birth time to your personal numbers. Leave blank if you don't know it.</p>
     <p class="err" id="formErr" role="alert"></p>
     <label for="country">Your country</label>
     <select id="country"></select>
@@ -206,6 +226,11 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       </div>
       <div id="combosWrap"></div>
       <div class="why" id="why"></div>
+      <div class="optin-card" id="optinCard">
+        <h3>Remember on this phone?</h3>
+        <p>Next time, one tap gets your numbers — no typing. Your details stay on this phone only. Nothing is sent to us.</p>
+        <div class="optin-btns"><button class="optin-yes" id="rememberYes" type="button">Remember me</button><button class="optin-no" id="rememberNo" type="button">Not now</button></div>
+      </div>
       <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
     </div>
     <p class="also-try">Also try: <a href="#dreamSection">Dream numbers ↓</a> · <a href="#calendarSection">Your lucky calendar ↓</a></p>
@@ -542,7 +567,7 @@ function computeSet(name,birth,dateStr,game,systemN,opts){
   opts=opts||{};
   const g=GAMES[game]||GAMES.lucky6;
   const disp=opts.disp||g.short;
-  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+'|'+dateStr+'|'+game));
+  const rand=rng(hashStr(name.toLowerCase()+'|'+birth+(opts.birthTime?'T'+opts.birthTime:'')+'|'+dateStr+'|'+game));
   const lp=lifePath(birth), nn=nameNumber(name), yr=+birth.slice(0,4);
   const z=zodiac(yr); const animal=z[0], zlucky=z[1];
   const anchors=[lp,nn,...zlucky];
@@ -706,9 +731,9 @@ function explain(r,name,birth,dateStr,game,systemN,opts){
 function $(id){return document.getElementById(id)}
 function formVals(){
   const go=$('game').selectedOptions[0];
-  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,country:$('country').value,state:$('state').value,game:$('game').value,disp:go?go.dataset.disp:'',systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
+  return {name:$('name').value.trim()||'Friend',birth:$('birth').value,birthTime:$('birthTime').value,country:$('country').value,state:$('state').value,game:$('game').value,disp:go?go.dataset.disp:'',systemN:($('system').value==='roll'?'roll':(parseInt($('system').value,10)||6))};
 }
-function optsOf(v){return {disp:v.disp,country:v.country,state:v.state}}
+function optsOf(v){return {disp:v.disp,country:v.country,state:v.state,birthTime:v.birthTime||''}}
 function renderBalls(el,r,game){
   el.innerHTML='';
   r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
@@ -781,6 +806,7 @@ $('genBtn').addEventListener('click',function(){
   lastResult={name:v.name,nums:r.nums,specials:r.specials,label:r.label,r:r,game:v.game};
   $('result').scrollIntoView({behavior:'smooth',block:'start'});
   try{localStorage.setItem('dh_uses',(+localStorage.getItem('dh_uses')||0)+1)}catch(e){}
+  afterGenerate(v);
   renderCalendar();
 });
 $('dreamBtn').addEventListener('click',function(){
@@ -915,6 +941,52 @@ $('state').addEventListener('change',function(){buildGames();if(calSel)showCalDa
 $('game').addEventListener('change',function(){syncEntryOptions();if(calSel)showCalDay(calSel)});
 buildCountries();
 buildGames();
+/* Remember-me (opt-in, phone-only localStorage; never sent anywhere) */
+const PROFILE_KEY='dailyhuat-profile', DISMISS_KEY='dailyhuat-remember-dismissed';
+let optinDismissedSession=false;
+function loadProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY));return (p&&p.birth)?p:null}catch(e){return null}}
+function saveProfile(v){try{localStorage.setItem(PROFILE_KEY,JSON.stringify({name:v.name,birth:v.birth,birthTime:v.birthTime||'',country:v.country,state:v.state,game:v.game,system:v.systemN}))}catch(e){}}
+function afterGenerate(v){
+  if(loadProfile()){saveProfile(v);return} /* changed fields update saved profile on next generation */
+  if(optinDismissedSession)return;
+  try{if(localStorage.getItem(DISMISS_KEY)===sgtToday())return}catch(e){}
+  $('optinCard').classList.add('show');
+}
+function applyProfile(p){
+  $('name').value=p.name||'';$('birth').value=p.birth||'';$('birthTime').value=p.birthTime||'';
+  if(p.country){$('country').value=p.country;$('stateWrap').style.display=(p.country==='us')?'':'none'}
+  if(p.state)$('state').value=p.state;
+  buildGames();
+  if(p.game){const sel=$('game');for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===p.game){sel.selectedIndex=i;break}}syncEntryOptions()}
+  if(p.system!==undefined&&p.system!==null){const ss=$('system');for(let i=0;i<ss.options.length;i++){if(ss.options[i].value===String(p.system)){ss.selectedIndex=i;break}}}
+  $('rememberBar').classList.add('show');
+  $('rememberNote').textContent='Welcome back, '+(p.name||'Friend')+' — remembered on this phone only.';
+}
+$('rememberYes').addEventListener('click',function(){
+  const v=formVals();saveProfile(v);
+  $('optinCard').classList.remove('show');
+  applyProfile(loadProfile());
+  $('rememberNote').textContent='Remembered on this phone only — one tap tomorrow. Nothing was sent to us.';
+});
+$('rememberNo').addEventListener('click',function(){
+  optinDismissedSession=true;
+  try{localStorage.setItem(DISMISS_KEY,sgtToday())}catch(e){}
+  $('optinCard').classList.remove('show');
+});
+$('oneTapBtn').addEventListener('click',function(){$('genBtn').click()});
+$('changeDetailsBtn').addEventListener('click',function(){$('name').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('name').focus()},450)});
+$('forgetBtn').addEventListener('click',function(){
+  try{localStorage.removeItem(PROFILE_KEY)}catch(e){}
+  $('rememberBar').classList.remove('show');
+  $('optinCard').classList.remove('show');
+  const n=$('rememberNote');n.textContent='';
+  const bar=$('rememberBar');bar.classList.add('show');
+  $('oneTapBtn').style.display='none';
+  document.querySelector('.remember-links').style.display='none';
+  n.textContent='Forgotten — your details are deleted from this phone.';
+  setTimeout(function(){bar.classList.remove('show');$('oneTapBtn').style.display='';document.querySelector('.remember-links').style.display=''},4000);
+});
+(function(){const p=loadProfile();if(p)applyProfile(p)})();
 document.querySelector('.cta').addEventListener('click',function(){setTimeout(function(){$('name').focus()},450)});
 $('system').addEventListener('change',function(){if(calSel)showCalDay(calSel)});
 $('copyBtn').addEventListener('click',function(){if(lastResult)copyText(entryCopyText(lastResult.r,lastResult.game),this)});
