@@ -103,6 +103,16 @@ input:focus,select:focus{outline:3px solid var(--amber);border-color:var(--amber
 .pay-btn{width:100%;margin-top:16px;background:var(--amber);color:var(--plum);font-weight:800;font-size:17px;padding:15px;border:none;border-radius:999px;cursor:pointer}
 .pay-note{font-size:13px;color:#D9C6E8;margin-top:10px;text-align:center}
 .story p{margin-bottom:12px}
+.usp{text-align:center}
+.usp h2{font-size:24px;line-height:1.3}
+.usp .lead{max-width:560px;margin-left:auto;margin-right:auto}
+.usp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.usp-grid div{background:#FFF6E9;border:1.5px solid #F0DFC4;border-radius:14px;padding:14px 10px}
+.usp-grid b{display:block;color:var(--red);font-size:16px;margin-bottom:4px}
+.usp-grid span{color:#5A4666;font-size:14px;line-height:1.45}
+.usp p{max-width:600px;margin:0 auto 12px;color:#5A4666}
+.usp .honest{background:#FFF6E9;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;color:var(--plum);font-weight:600;margin-bottom:0}
+@media (max-width:560px){.usp-grid{grid-template-columns:1fr}.usp-grid div{padding:12px 14px}}
 .huat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .huat-grid div{background:#FFF6E9;border:1.5px solid #F0DFC4;border-radius:14px;padding:12px 14px;text-align:center}
 .huat-grid b{display:block;font-size:17px;color:var(--red)}
@@ -189,7 +199,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     </div>
     <label for="name">Your name (or a nickname)</label>
     <input id="name" type="text" placeholder="e.g. Mei Ling" autocomplete="name">
-    <p class="help">A nickname is fine — the letters of your name become one of your numbers.</p>
+    <p class="help">A nickname is fine — your name in any language works, and it becomes one of your numbers.</p>
     <label for="birth">Your birthdate</label>
     <input id="birth" type="date">
     <p class="help">Only used to make your numbers — stored on this phone only if you tap Remember me; never sent to us.</p>
@@ -234,6 +244,19 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
     </div>
     <p class="also-try">Also try: <a href="#dreamSection">Dream numbers ↓</a> · <a href="#calendarSection">Your lucky calendar ↓</a></p>
+  </section>
+
+  <section class="card usp" id="howMade">
+    <h2><span class="star">✦</span> Made from you, not from thin air.</h2>
+    <p class="lead">Quick Pick gives you the machine's numbers. Daily Huat starts with yours.</p>
+    <div class="usp-grid">
+      <div><b>Your name</b><span>becomes a number</span></div>
+      <div><b>Your birthdate</b><span>anchors your set</span></div>
+      <div><b>Your birth time</b><span>makes it even more personal</span></div>
+    </div>
+    <p>Each morning, today's date turns those anchors into today's numbers — plus your lucky colour to wear or carry. Same you, same day, same numbers. Tomorrow, a fresh set.</p>
+    <p>Built for your local game, too: System entries, Roll, real ticket costs and combinations shown — 46 games checked against official rules.</p>
+    <p class="honest">We'll never promise a win — nobody honestly can. What we promise: numbers that feel like yours, ready in one tap, every day. For fun only; odds don't change.</p>
   </section>
 
   <section class="card install-card" id="installCard">
@@ -371,7 +394,7 @@ function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt
 function rng(seed){let a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function digitalRoot(n){while(n>9){n=String(n).split('').reduce((a,c)=>a+ +c,0)}return n}
 function lifePath(dstr){return digitalRoot(dstr.replace(/-/g,'').split('').reduce((a,c)=>a+ +c,0))}
-function nameNumber(name){const map={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};let s=0;for(const ch of name.toLowerCase()){if(map[ch])s+=map[ch]}return s?digitalRoot(s):7}
+function nameNumber(name){const map={a:1,b:2,c:3,d:4,e:5,f:6,g:7,h:8,i:9,j:1,k:2,l:3,m:4,n:5,o:6,p:7,q:8,r:9,s:1,t:2,u:3,v:4,w:5,x:6,y:7,z:8};const clean=String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let s=0;for(const ch of clean){if(map[ch])s+=map[ch];else if(/\p{L}/u.test(ch))s+=ch.codePointAt(0)%9+1}return s?digitalRoot(s):7}
 const ZODIAC=[['Rat',[2,3]],['Ox',[1,9]],['Tiger',[1,3,4]],['Rabbit',[3,4,6]],['Dragon',[1,6,7]],['Snake',[2,8,9]],['Horse',[2,3,7]],['Goat',[2,7]],['Monkey',[4,9]],['Rooster',[5,7,8]],['Dog',[3,4,9]],['Pig',[2,5,8]]];
 function zodiac(year){return ZODIAC[((year-4)%12+12)%12]}
 function pick(rand,count,max,anchors){
