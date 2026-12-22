@@ -176,7 +176,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <img class="logo" src="assets/lockup.jpg" alt="Daily Huat — Every Day Is a Chance to HUAT!">
     <img class="mascot" src="assets/mascot-hero.jpg" alt="Cai Shen, the God of Wealth, laughing with a gold ingot">
   </div>
-  <p class="sub">Free personal lucky numbers for your local lottery game — no sign-up, nothing to pay. For fun only: numbers are random and don't change your odds.</p>
+  <p class="sub">Free personal lucky numbers for your local lottery game — no sign-up, nothing to pay. For fun only: draws are random and your odds don't change.</p>
   <a class="cta" href="#generator">Get today's numbers ✦</a>
   <div class="huat-strip">
     <span><b>H</b> Hope</span><span><b>U</b> Universe</span><span><b>A</b> Abundance</span><span><b>T</b> Timing</span>
@@ -270,7 +270,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
   <section class="card" id="dreamSection">
     <span class="badge">Premium preview — free during launch</span>
     <h2><span class="star">✦</span> Dreamt something last night?</h2>
-    <p class="lead">Turn it into numbers. Type a word or two from your dream — a snake, a wedding, flying over water — and we'll blend old dream folklore with your own numbers. First fill in your name and birthdate at the top — your dream numbers use them too.</p>
+    <p class="lead">Turn it into numbers. Type a word or two from your dream — a snake, a wedding, flying over water — and we'll blend old dream folklore with your own numbers. First fill in your name and birthdate <a href="#generator">at the top</a> — your dream numbers use them too.</p>
     <label for="dream">What did you dream about?</label>
     <input id="dream" type="text" placeholder="e.g. flying over the sea with a gold fish" autocomplete="off">
     <p class="err" id="dreamErr" role="alert"></p>
@@ -297,7 +297,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <h2><span class="star">✦</span> Your lucky calendar</h2>
     <p class="lead">Gold days are your personal lucky days — days whose number lines up with your birthdate. Tap any day to see the numbers and lucky colour that day holds for you.</p>
     <div id="calPrompt">
-      <p class="lead" style="margin-bottom:0">First fill in your name and birthdate at the top, then tap below — your calendar is made from them.</p>
+      <p class="lead" style="margin-bottom:0">First fill in your name and birthdate <a href="#generator">at the top</a>, then tap below — your calendar is made from them.</p>
       <button class="gen-btn" id="calBtn" type="button">Show my lucky calendar ✦</button>
     </div>
     <div id="calWrap" style="display:none">
@@ -326,7 +326,8 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <li>Your personal numbers every morning — all your games, one card</li>
       <li>Dream numbers: turn last night's dream into today's set — <b>live now as a free launch preview</b></li>
       <li>Your lucky calendar: zodiac days, personal lucky days — <b>live now as a free launch preview</b></li>
-      <li>Beautiful shareable luck cards for family &amp; friends</li>
+      <li>Your Full Personal Set: name + birthdate + birth time + last night's dream, combined into one set</li>
+      <li>Family profiles — a personal set for everyone you love</li>
     </ul>
     <button class="pay-btn" id="payBtn" type="button">Count me in when it opens ✦</button>
     <p class="pay-note" id="payNote">Premium is not on sale yet. Dream numbers and the lucky calendar above are free during launch — tap to tell us you'd join Premium. No payment, no card, nothing charged.</p>
@@ -367,7 +368,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <details><summary>What do System entries and “R” mean?</summary><p>System 6 is one set of 6 numbers.</p><p>System entries let you choose extra numbers.</p><p>Every set of 6 inside them is one combination.</p><p>System 7 = 7 combinations. System 12 = 924 combinations.</p><p>Some games sell these officially: Singapore, Malaysia, the Philippines, Australia, Canada and China do.</p><p>Others, like UK Lotto and most US state games, sell each combination as its own ticket.</p><p>The result text tells you which kind your game is.</p><p>Official caps differ by game. The dropdown only offers what each game allows.</p><p>System Roll gives you 5 numbers + R.</p><p>R stands for every other number — so you cover one combination for each possible 6th number.</p><p>After generating, tap “See your combinations” to view every set.</p></details>
     <details><summary>Which games are supported?</summary><p>Pick your country (and your state in the USA) and we'll show your local games — from TOTO and 4D to Powerball, EuroMillions, Oz Lotto and more. “Other / Global” lists every format we support.</p></details>
     <details><summary>Are you affiliated with the lottery operators?</summary><p>No. Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p></details>
-    <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery and extra games.</p></details>
+    <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery, your Full Personal Set (name, birthdate, birth time and dream combined) and family profiles.</p></details>
     <details><summary>Can I install Daily Huat as an app?</summary><p>Yes — tap "Install Daily Huat" when it appears, or use your browser's "Add to Home Screen". Your numbers work offline too.</p></details>
   </section>
 
@@ -1048,6 +1049,7 @@ $('dreamShareBtn').addEventListener('click',function(){saveLuckCard(lastDream)})
 $('payBtn').addEventListener('click',function(){
   try{localStorage.setItem('dh_premium_intent','1')}catch(e){}
   $('payNote').textContent='Thank you! ✦ Counted. Leave your email just below and we will email you first when Premium opens. Nothing charged.';
+  document.querySelector('.waitlist').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('email').focus({preventScroll:true})},600);
   this.textContent='Counted ✦ Thank you';
 });
 $('waitForm').addEventListener('submit',function(e){
