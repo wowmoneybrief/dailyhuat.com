@@ -1129,6 +1129,7 @@ $('forgetBtn').addEventListener('click',function(){
   $('country').value='sg';$('state').value='all';$('stateWrap').style.display='none';buildGames();$('game').selectedIndex=0;syncEntryOptions();$('system').selectedIndex=0;
   const dreamInput=$('dream');if(dreamInput)dreamInput.value='';
   $('dreamResult').classList.remove('show');
+  calSel=null;var cw=$('calWrap');if(cw)cw.style.display='none';var cp=$('calPrompt');if(cp)cp.style.display='';var cd=$('calDetail');if(cd)cd.innerHTML='';
   var tg=$('rememberToggle');if(tg)tg.checked=false;
   var tw=$('rememberToggleWrap');if(tw)tw.style.display='';
   $('result').classList.remove('show');
