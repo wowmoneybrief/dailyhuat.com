@@ -229,7 +229,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     </div>
     <p class="birth-status" id="birthStatus" role="status"></p>
     <p class="err" id="birthDateErr" role="alert"></p>
-    <p class="help">Used only to make your numbers on this phone. Nothing is sent to us. After your numbers appear, tap Remember me if you want this phone to remember it.</p>
+    <p class="help">Used only to make your numbers on this phone. Nothing is sent to us. Tick “Remember me on this phone” below if you want this phone to remember it for tomorrow.</p>
     <label id="birthTimeLabel">Time of birth (optional)</label>
     <div class="time-row" role="group" aria-labelledby="birthTimeLabel">
       <select id="birthHour" aria-label="Birth hour"><option value="">Hour</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
@@ -1080,11 +1080,17 @@ buildCountries();
 buildGames();
 /* Remember-me (opt-in, phone-only localStorage; never sent anywhere) */
 const PROFILE_KEY='dailyhuat-profile', DISMISS_KEY='dailyhuat-remember-dismissed';
-let optinDismissedSession=false;
+let optinDismissedSession=false, editingProfile=false;
 function loadProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY));return (p&&p.birth)?p:null}catch(e){return null}}
 function saveProfile(v){try{localStorage.setItem(PROFILE_KEY,JSON.stringify({name:v.name,birth:v.birth,birthTime:v.birthTime||'',country:v.country,state:v.state,game:v.game,system:v.systemN}))}catch(e){}}
 function afterGenerate(v){
-  if(loadProfile()){saveProfile(v);return} /* changed fields update saved profile on next generation */
+  const saved=loadProfile();
+  if(saved){
+    const samePerson=(saved.name||'').trim().toLowerCase()===(v.name||'').trim().toLowerCase()&&saved.birth===v.birth;
+    if(samePerson||editingProfile){saveProfile(v);editingProfile=false;$('rememberNote').textContent='Remembered on this phone only — one tap tomorrow. Nothing was sent to us.'}
+    else{$('rememberNote').textContent='Made for '+(v.name||'your guest')+' — your remembered details for '+(saved.name||'you')+' are unchanged. Use Change details if you meant to replace them.'}
+    return;
+  }
   var tg=$('rememberToggle');
   if(tg&&tg.checked){saveProfile(v);applyProfile(loadProfile());$('rememberNote').textContent='Remembered on this phone only — one tap tomorrow. Nothing was sent to us.';return}
   if(optinDismissedSession)return;
@@ -1115,10 +1121,14 @@ $('rememberNo').addEventListener('click',function(){
   $('optinCard').classList.remove('show');
 });
 $('oneTapBtn').addEventListener('click',function(){$('genBtn').click()});
-$('changeDetailsBtn').addEventListener('click',function(){$('name').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('name').focus()},450)});
+$('changeDetailsBtn').addEventListener('click',function(){editingProfile=true;$('rememberNote').textContent='Change your details below, then tap Make my numbers — this phone will remember the new ones.';$('name').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('name').focus()},450)});
 $('forgetBtn').addEventListener('click',function(){
-  try{localStorage.removeItem(PROFILE_KEY)}catch(e){}
+  try{localStorage.removeItem(PROFILE_KEY);localStorage.removeItem(DISMISS_KEY)}catch(e){}
+  editingProfile=false;optinDismissedSession=false;lastResult=null;lastDream=null;
   $('name').value='';applyBirthDate('');applyBirthTime('');
+  $('country').value='sg';$('state').value='all';$('stateWrap').style.display='none';buildGames();$('game').selectedIndex=0;syncEntryOptions();$('system').selectedIndex=0;
+  const dreamInput=$('dream');if(dreamInput)dreamInput.value='';
+  $('dreamResult').classList.remove('show');
   var tg=$('rememberToggle');if(tg)tg.checked=false;
   var tw=$('rememberToggleWrap');if(tw)tw.style.display='';
   $('result').classList.remove('show');
