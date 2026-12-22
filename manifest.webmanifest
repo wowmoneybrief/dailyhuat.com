@@ -1,7 +1,7 @@
 {
   "name": "Daily Huat",
   "short_name": "Daily Huat",
-  "description": "Your lucky numbers, made personal from your birthdate, zodiac and name — a small morning ritual for fun. Entertainment only.",
+  "description": "Free personal lucky numbers for your local lottery game, made from your birthdate, zodiac and name. No sign-up, nothing to pay. Entertainment only — numbers are random and don't change your odds.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

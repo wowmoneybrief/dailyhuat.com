@@ -1,4 +1,4 @@
-const CACHE = 'dailyhuat-v2-2026-12-21';
+const CACHE = 'dailyhuat-v3-2026-12-22';
 const CORE = [
   './',
   'index.html',

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Huat — Every Day Is a Chance to HUAT!</title>
-<meta name="description" content="Your lucky numbers, made personal from your birthdate, zodiac and name — a small morning ritual for fun. Entertainment only.">
+<meta name="description" content="Free personal lucky numbers for your local lottery game, made from your birthdate, zodiac and name. No sign-up, nothing to pay. Entertainment only — numbers are random and don't change your odds.">
 <link rel="icon" href="assets/app-icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2B1B3D">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <link rel="canonical" href="https://dailyhuat.com/">
 <meta property="og:title" content="Daily Huat — Every Day Is a Chance to HUAT!">
-<meta property="og:description" content="Your lucky numbers, made personal from your birthdate, zodiac and name — a small morning ritual for fun. Entertainment only.">
+<meta property="og:description" content="Free personal lucky numbers for your local lottery game, made from your birthdate, zodiac and name. No sign-up, nothing to pay. Entertainment only — numbers are random and don't change your odds.">
 <meta property="og:image" content="https://dailyhuat.com/assets/social-cover.jpg">
 <meta property="og:url" content="https://dailyhuat.com/">
 <meta property="og:type" content="website">
@@ -154,7 +154,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <img class="logo" src="assets/lockup.jpg" alt="Daily Huat — Every Day Is a Chance to HUAT!">
     <img class="mascot" src="assets/mascot-hero.jpg" alt="Cai Shen, the God of Wealth, laughing with a gold ingot">
   </div>
-  <p class="sub">Your lucky numbers, made personal — from your birthdate, your zodiac and your name. A small morning ritual, just for fun.</p>
+  <p class="sub">Free personal lucky numbers for your local lottery game — no sign-up, nothing to pay. For fun only: numbers are random and don't change your odds.</p>
   <a class="cta" href="#generator">Get today's numbers ✦</a>
   <div class="huat-strip">
     <span><b>H</b> Hope</span><span><b>U</b> Universe</span><span><b>A</b> Abundance</span><span><b>T</b> Timing</span>
@@ -163,10 +163,11 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 <main>
   <section class="card" id="generator">
     <h2><span class="star">✦</span> Today's numbers, made for you</h2>
-    <p class="lead">Answer 3 quick things and we'll make today's numbers from your birthdate, your zodiac sign and your name.</p>
+    <p class="lead">Fill in 5 quick boxes — your name, birthdate, country, game, and how many numbers on your ticket. (Picking a USA game? Add your state too.) We'll make today's numbers from your birthdate, your zodiac sign and your name.</p>
+    <p class="lead" style="text-align:center">✦ Every set also comes with today's lucky colour — wear or carry it, just for fun.</p>
     <div class="steps">
       <div class="step"><b>1</b>Your name &amp; birthday</div>
-      <div class="step"><b>2</b>Country &amp; game</div>
+      <div class="step"><b>2</b>Country, game &amp; ticket size</div>
       <div class="step"><b>3</b>Get today's numbers</div>
     </div>
     <label for="name">Your name (or a nickname)</label>
@@ -188,7 +189,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <select id="game"></select>
     <p class="help">Not sure? The first game listed is your country's most popular — start there.</p>
     <div id="systemWrap">
-      <label for="system">How many numbers?</label>
+      <label for="system">How many numbers on your ticket?</label>
       <select id="system"></select>
       <p class="help" id="systemHelp"></p>
     </div>
@@ -221,7 +222,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
   <section class="card" id="dreamSection">
     <span class="badge">Premium preview — free during launch</span>
     <h2><span class="star">✦</span> Dreamt something last night?</h2>
-    <p class="lead">Turn it into numbers. Type a word or two from your dream — a snake, a wedding, flying over water — and we'll blend old dream folklore with your own numbers.</p>
+    <p class="lead">Turn it into numbers. Type a word or two from your dream — a snake, a wedding, flying over water — and we'll blend old dream folklore with your own numbers. First fill in your name and birthdate at the top — your dream numbers use them too.</p>
     <label for="dream">What did you dream about?</label>
     <input id="dream" type="text" placeholder="e.g. flying over the sea with a gold fish" autocomplete="off">
     <p class="err" id="dreamErr" role="alert"></p>
@@ -239,16 +240,16 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       </div>
       <div id="dreamCombosWrap"></div>
       <div class="why" id="dreamWhy"></div>
-      <p class="tiny">Dream numbers are folklore fun — draws are random. Same dream, same day = same set. Uses your name, birthdate, country, game and how-many-numbers choice from above.</p>
+      <p class="tiny">Dream numbers are folklore fun — draws are random. Same dream, same day = same set. Uses your name, birthdate, country, game and how-many-numbers-on-your-ticket choice from above.</p>
     </div>
   </section>
 
   <section class="card" id="calendarSection">
     <span class="badge">Premium preview — free during launch</span>
     <h2><span class="star">✦</span> Your lucky calendar</h2>
-    <p class="lead">Gold days are your personal power days — days whose number lines up with your birthdate. Tap any day to see the numbers and lucky color that day holds for you.</p>
+    <p class="lead">Gold days are your personal lucky days — days whose number lines up with your birthdate. Tap any day to see the numbers and lucky colour that day holds for you.</p>
     <div id="calPrompt">
-      <p class="lead" style="margin-bottom:0">Add your name and birthdate above, then tap below — your calendar is made from them.</p>
+      <p class="lead" style="margin-bottom:0">First fill in your name and birthdate at the top, then tap below — your calendar is made from them.</p>
       <button class="gen-btn" id="calBtn" type="button">Show my lucky calendar ✦</button>
     </div>
     <div id="calWrap" style="display:none">
@@ -259,12 +260,12 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
-        <span><span class="sw2"></span>Gold = your power day</span>
+        <span><span class="sw2"></span>Gold = your lucky day</span>
         <span><span class="dot2"></span>Red dot = favourable for your zodiac sign</span>
       </div>
       <div class="cal-detail" id="calDetail"></div>
     </div>
-    <p class="tiny">Your power days come from your birthdate woven with each date — a gentle planning ritual. For entertainment only; draws are random.</p>
+    <p class="tiny">Your lucky days come from your birthdate woven with each date — a gentle planning ritual. For entertainment only; draws are random.</p>
     <p class="err" id="calErr" role="alert"></p>
   </section>
 
@@ -276,7 +277,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <ul>
       <li>Your personal numbers every morning — all your games, one card</li>
       <li>Dream numbers: turn last night's dream into today's set — <b>live now as a free launch preview</b></li>
-      <li>Your lucky calendar: zodiac days, personal power days — <b>live now as a free launch preview</b></li>
+      <li>Your lucky calendar: zodiac days, personal lucky days — <b>live now as a free launch preview</b></li>
       <li>Beautiful shareable luck cards for family &amp; friends</li>
     </ul>
     <button class="pay-btn" id="payBtn" type="button">Count me in when it opens ✦</button>
@@ -285,17 +286,17 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 
   <section class="card waitlist">
     <h2><span class="star">✦</span> Be first to huat</h2>
-    <p class="lead">Premium opens soon. Leave your email and we'll send your first morning numbers on launch day — free.</p>
+    <p class="lead">Daily Huat is live and free to use now. Leave your email and we'll tell you first when Premium opens. No payment, no card.</p>
     <form id="waitForm">
       <label for="email" style="margin-top:0">Your email</label>
       <div class="row">
         <input id="email" type="email" placeholder="you@example.com" required>
-        <button type="submit">Join the waitlist</button>
+        <button type="submit">Email me first</button>
       </div>
     </form>
-    <div class="ok-msg" id="okMsg">You're in! ✦ Watch your inbox — your first Daily Huat morning is coming.</div>
+    <div class="ok-msg" id="okMsg">You're in! ✦ We'll email you first when Premium opens.</div>
     <p class="err" id="waitErr" role="alert"></p>
-    <p class="tiny">One launch email, then your daily numbers only if you ask. No spam, unsubscribe anytime.</p>
+    <p class="tiny">One email when Premium opens, plus occasional Daily Huat news. No spam, unsubscribe anytime.</p>
   </section>
 
   <section class="card story">
@@ -315,7 +316,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
     <details><summary>Do these numbers improve my chances?</summary><p>No — and we'll always say so plainly. Lottery draws are random; no numbers are luckier than others. Daily Huat is a feel-good ritual that makes <i>your</i> numbers personal, for fun.</p></details>
     <details><summary>How are my numbers made?</summary><p>We blend three traditions: your life-path number (one number worked out from your birthdate), your Chinese zodiac sign's lucky numbers, and your name number (from the letters of your name) — then mix them with today's date so each morning brings a fresh set.</p></details>
     <details><summary>What do I do with my numbers?</summary><p>Tap “Copy my numbers” and use them on your ticket, save the picture to share with family, or just enjoy the morning ritual. Daily Huat doesn't sell tickets — it only makes your numbers personal.</p></details>
-    <details><summary>What do System entries and “R” mean?</summary><p>System 6 is one set of 6 numbers. System entries let you choose extra numbers; every set of 6 inside them is one combination (System 7 = 7 combinations, System 12 = 924). Some games sell these officially (Singapore, Malaysia, the Philippines, Australia, Canada and China do); others, like UK Lotto and most US state games, sell each combination as its own ticket — the result text tells you which. Official caps differ by game, and the dropdown only offers what each game allows. System Roll gives you 5 numbers + R — R stands for every other number, so you cover one combination for each possible 6th number. After generating, tap “See your combinations” to view every set.</p></details>
+    <details><summary>What do System entries and “R” mean?</summary><p>System 6 is one set of 6 numbers.</p><p>System entries let you choose extra numbers.</p><p>Every set of 6 inside them is one combination.</p><p>System 7 = 7 combinations. System 12 = 924 combinations.</p><p>Some games sell these officially: Singapore, Malaysia, the Philippines, Australia, Canada and China do.</p><p>Others, like UK Lotto and most US state games, sell each combination as its own ticket.</p><p>The result text tells you which kind your game is.</p><p>Official caps differ by game. The dropdown only offers what each game allows.</p><p>System Roll gives you 5 numbers + R.</p><p>R stands for every other number — so you cover one combination for each possible 6th number.</p><p>After generating, tap “See your combinations” to view every set.</p></details>
     <details><summary>Which games are supported?</summary><p>Pick your country (and your state in the USA) and we'll show your local games — from TOTO and 4D to Powerball, EuroMillions, Oz Lotto and more. “Other / Global” lists every format we support.</p></details>
     <details><summary>Are you affiliated with the lottery operators?</summary><p>No. Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p></details>
     <details><summary>Is Daily Huat free?</summary><p>Yes — your daily numbers are free, and dream numbers plus the lucky calendar are free during launch as a Premium preview. Premium (US$4.99/month, coming soon) will add morning delivery and extra games.</p></details>
@@ -323,7 +324,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
   </section>
 
 <section class="card" style="text-align:center">
-  <h2><span class="star">✦</span> A little luck, every day</h2>
+  <h2><span class="star">✦</span> Every Day Is a Chance to HUAT!</h2>
   <p class="lead">Luck wears many faces. Ours waves hello, swims toward you, saves with you — and wishes with you.</p>
   <div class="feel-grid">
     <figure><img src="assets/feel-cat.jpg" alt="Lucky cat waving in your luck"><figcaption>Welcome<span>A friend waving you in at the door.</span></figcaption></figure>
@@ -336,6 +337,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
 <footer>
   <p class="disc">Daily Huat is for entertainment only. Lottery numbers are random — no prediction, no promises. Play responsibly. 18+.</p>
   <p>Game names (such as TOTO, Powerball and EuroMillions) belong to their respective operators. Daily Huat is an independent entertainment tool and is not affiliated with or endorsed by any lottery operator. We do not sell tickets.</p>
+  <p>Questions? Email us at <a href="mailto:hello@dailyhuat.com" style="color:var(--amber)">hello@dailyhuat.com</a></p>
   <p>© 2026 Daily Huat · dailyhuat.com · Every Day Is a Chance to HUAT!</p>
 </footer>
 <script>
@@ -660,11 +662,11 @@ function entryCopyText(r,game){
 function combosCopyText(combos){return combos.map(c=>c.join(', ')).join('\n')}
 const WHY_TEMPLATES=[
 function(c){return 'Your life-path number is <b>'+c.lp+'</b> (from your birthdate) and your name number is <b>'+c.nn+'</b> (from the letters of your name), with Year of the <b>'+c.animal+'</b> luck ('+c.zl+') woven in. '+c.mid+' Fingers crossed! ✦'},
-function(c){return 'A '+c.day+' blend, '+c.name+': life-path <b>'+c.lp+'</b>, name number <b>'+c.nn+'</b>, and '+c.animal+' luck ('+c.zl+'), stirred with today\'s date. '+c.mid+' Your lucky color today is '+c.color+' — wear a splash of it, just for fun. ✦'},
+function(c){return 'A '+c.day+' blend, '+c.name+': life-path <b>'+c.lp+'</b>, name number <b>'+c.nn+'</b>, and '+c.animal+' luck ('+c.zl+'), stirred with today\'s date. '+c.mid+' Your lucky colour today is '+c.color+' — wear a splash of it, just for fun. ✦'},
 function(c){return 'Think of it as three threads: your birthdate gives life-path <b>'+c.lp+'</b>, your name gives <b>'+c.nn+'</b>, and the Year of the <b>'+c.animal+'</b> adds '+c.zl+'. '+c.mid+' ✦'},
 function(c){return 'Made for '+c.name+' this '+c.day+': we wove your life-path <b>'+c.lp+'</b> and name number <b>'+c.nn+'</b> together with '+c.animal+' luck ('+c.zl+'). '+c.mid+' Pair it with '+c.color+' for a little extra huat — entertainment only, draws are random. ✦'},
 function(c){return 'Your numbers carry your fingerprints: life-path <b>'+c.lp+'</b> from your birthdate, name number <b>'+c.nn+'</b> from your name, and the <b>'+c.animal+'</b>\'s lucky '+c.zl+'. '+c.mid+' ✦'},
-function(c){return 'Fresh for '+c.day+', '+c.name+' — life-path <b>'+c.lp+'</b>, name number <b>'+c.nn+'</b> and Year of the <b>'+c.animal+'</b> luck ('+c.zl+') mixed with today\'s date. '+c.mid+' Today\'s lucky color: '+c.color+'. ✦'},
+function(c){return 'Fresh for '+c.day+', '+c.name+' — life-path <b>'+c.lp+'</b>, name number <b>'+c.nn+'</b> and Year of the <b>'+c.animal+'</b> luck ('+c.zl+') mixed with today\'s date. '+c.mid+' Today\'s lucky colour: '+c.color+'. ✦'},
 function(c){return 'From your birthdate comes life-path <b>'+c.lp+'</b>; from your name, <b>'+c.nn+'</b>; from the Year of the <b>'+c.animal+'</b>, '+c.zl+'. '+c.mid+' A small morning ritual, just for fun. ✦'}
 ];
 function explain(r,name,birth,dateStr,game,systemN,opts){
@@ -712,7 +714,7 @@ function renderBalls(el,r,game){
   r.nums.forEach(n=>{const d=document.createElement('div');d.className='ball'+(game==='4d'?' fourd':'');d.textContent=n;el.appendChild(d)});
   r.specials.forEach(n=>{const d=document.createElement('div');d.className='ball special';d.textContent=n;el.appendChild(d)});if(r.specials.length){const c=document.createElement('div');c.className='special-note';c.textContent=(r.specials[0]==='R')?('R stands for every other number (1–'+((GAMES[game]&&GAMES[game].pool)||49)+') — one combination for each'):(r.specialName+': '+r.specials.join(' · '));el.appendChild(c)}
 }
-function colorHTML(c){return '<span class="sw" style="background:'+c[1]+'"></span> Today\'s lucky color: '+c[0]+' — '+c[2]+'<span class="color-why">Wear or carry it today for a little extra huat — just for fun.</span>'}
+function colorHTML(c){return '<span class="sw" style="background:'+c[1]+'"></span> Today\'s lucky colour: '+c[0]+' — '+c[2]+'<span class="color-why">Wear or carry it today for a little extra huat — just for fun.</span>'}
 function copyText(text,btn){
   const done=function(){if(btn){const old=btn.textContent;btn.textContent='Copied! ✦';setTimeout(function(){btn.textContent=old},1600)}};
   const fallback=function(){
@@ -838,7 +840,7 @@ function showCalDay(ds){
   const isPower=(pd===r.lp||pd===8||pd===9), isZod=r.zlucky.indexOf(pd)>=0;
   const nice=new Date(Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10))).toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   let tags='<span class="tag">Personal day '+pd+'</span>';
-  if(isPower)tags+='<span class="tag gold">✦ Power day</span>';
+  if(isPower)tags+='<span class="tag gold">✦ Lucky day</span>';
   if(isZod)tags+='<span class="tag">Year of the '+r.animal+' favourable</span>';
   $('calDetail').innerHTML='<div class="for" style="font-weight:700;color:var(--plum)">'+v.name+' — '+nice+'</div><div class="cal-tags">'+tags+'</div><div class="balls" id="calBalls"></div><div class="luckycolor">'+colorHTML(r.color)+'</div>'+(r.combos?'<div class="combos">'+r.combos+'</div>':'')+'<div id="calCombosWrap"></div><div class="result-actions"><button class="copy-btn" id="calCopyBtn" type="button">Copy these numbers</button><button class="share-btn" id="calShareBtn" type="button">Save as a picture</button></div><p class="tiny">'+r.label+' · These are the exact numbers the generator gives for that day.</p>';
   renderBalls($('calBalls'),r,v.game);
@@ -941,7 +943,7 @@ $('shareBtn').addEventListener('click',function(){saveLuckCard(lastResult)});
 $('dreamShareBtn').addEventListener('click',function(){saveLuckCard(lastDream)});
 $('payBtn').addEventListener('click',function(){
   try{localStorage.setItem('dh_premium_intent','1')}catch(e){}
-  $('payNote').textContent='Thank you! ✦ Counted. Join the waitlist just below and we will email you first when Premium opens. Nothing charged.';
+  $('payNote').textContent='Thank you! ✦ Counted. Leave your email just below and we will email you first when Premium opens. Nothing charged.';
   this.textContent='Counted ✦ Thank you';
 });
 $('waitForm').addEventListener('submit',function(e){
@@ -951,8 +953,8 @@ $('waitForm').addEventListener('submit',function(e){
   fetch('https://dailyhuat-waitlist.wowmoneybrief.workers.dev/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})})
     .then(r=>r.json()).then(d=>{
       if(d&&d.ok){$('okMsg').classList.add('show');btn.textContent='Joined ✦';}
-      else{btn.disabled=false;btn.textContent='Join the waitlist';showErr('waitErr','Please check that email address and try again.');}
-    }).catch(()=>{btn.disabled=false;btn.textContent='Join the waitlist';showErr('waitErr','Something went wrong — please try again in a moment.');});
+      else{btn.disabled=false;btn.textContent='Email me first';showErr('waitErr','Please check that email address and try again.');}
+    }).catch(()=>{btn.disabled=false;btn.textContent='Email me first';showErr('waitErr','Something went wrong — please try again in a moment.');});
 });
 let deferredInstall=null;
 function installDismissed(){try{return localStorage.getItem('dh_install_dismissed')==='1'}catch(e){return false}}
