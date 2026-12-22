@@ -259,6 +259,7 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
       <select id="system"></select>
       <p class="help" id="systemHelp"></p>
     </div>
+    <label id="rememberToggleWrap" style="display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-weight:600;cursor:pointer"><input type="checkbox" id="rememberToggle" style="width:22px;height:22px;accent-color:#B91C2E"> Remember me on this phone <span style="font-weight:400;font-size:14px">(one tap tomorrow — details stay on this phone only)</span></label>
     <button class="gen-btn" id="genBtn" type="button">Make my numbers ✦</button>
     <div class="result" id="result">
       <div class="for" id="resultFor"></div>
@@ -270,13 +271,13 @@ footer .disc{max-width:620px;margin:0 auto 10px;color:var(--cream);font-weight:6
         <button class="copy-btn" id="copyBtn" type="button">Copy my numbers</button>
         <button class="share-btn" id="shareBtn" type="button">Save as a picture</button>
       </div>
-      <div id="combosWrap"></div>
-      <div class="why" id="why"></div>
       <div class="optin-card" id="optinCard">
         <h3>Remember on this phone?</h3>
         <p>Next time, one tap gets your numbers — no typing. Your details stay on this phone only. Nothing is sent to us.</p>
         <div class="optin-btns"><button class="optin-yes" id="rememberYes" type="button">Remember me</button><button class="optin-no" id="rememberNo" type="button">Not now</button></div>
       </div>
+      <div id="combosWrap"></div>
+      <div class="why" id="why"></div>
       <p class="tiny">Same you, same day = same numbers. Come back tomorrow for a fresh set. For entertainment only — numbers are random and do not change your odds.</p>
     </div>
     <p class="also-try">Also try: <a href="#dreamSection">Dream numbers ↓</a> · <a href="#calendarSection">Your lucky calendar ↓</a></p>
@@ -1084,9 +1085,12 @@ function loadProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY))
 function saveProfile(v){try{localStorage.setItem(PROFILE_KEY,JSON.stringify({name:v.name,birth:v.birth,birthTime:v.birthTime||'',country:v.country,state:v.state,game:v.game,system:v.systemN}))}catch(e){}}
 function afterGenerate(v){
   if(loadProfile()){saveProfile(v);return} /* changed fields update saved profile on next generation */
+  var tg=$('rememberToggle');
+  if(tg&&tg.checked){saveProfile(v);applyProfile(loadProfile());$('rememberNote').textContent='Remembered on this phone only — one tap tomorrow. Nothing was sent to us.';return}
   if(optinDismissedSession)return;
   try{if(localStorage.getItem(DISMISS_KEY)===sgtToday())return}catch(e){}
   $('optinCard').classList.add('show');
+  setTimeout(function(){$('optinCard').scrollIntoView({behavior:'smooth',block:'center'})},900);
 }
 function applyProfile(p){
   $('name').value=p.name||'';applyBirthDate(p.birth||'');applyBirthTime(p.birthTime||'');
@@ -1096,6 +1100,7 @@ function applyProfile(p){
   if(p.game){const sel=$('game');for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===p.game){sel.selectedIndex=i;break}}syncEntryOptions()}
   if(p.system!==undefined&&p.system!==null){const ss=$('system');for(let i=0;i<ss.options.length;i++){if(ss.options[i].value===String(p.system)){ss.selectedIndex=i;break}}}
   $('rememberBar').classList.add('show');
+  var tw=$('rememberToggleWrap');if(tw)tw.style.display='none';
   $('rememberNote').textContent='Welcome back, '+(p.name||'Friend')+' — remembered on this phone only.';
 }
 $('rememberYes').addEventListener('click',function(){
