@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>送上祝福 — Daily Huat 每日发 大利发</title>
+<meta name="description" content="免费祝福卡，愿你平安喜乐。选一张，用 WhatsApp 送给家人朋友。不用注册。">
+<link rel="icon" href="../../assets/app-icon-512.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#2B1B3D">
+<link rel="canonical" href="https://dailyhuat.com/ch2/blessing/">
+<meta property="og:title" content="送上祝福 — Daily Huat 每日发 大利发">
+<meta property="og:description" content="免费祝福卡，愿你平安喜乐。选一张，用 WhatsApp 送给家人朋友。不用注册。">
+<meta property="og:image" content="https://dailyhuat.com/assets/social-cover.jpg">
+<meta property="og:url" content="https://dailyhuat.com/ch2/blessing/">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;background:#FFF6E9;color:#2B1B3D;line-height:1.55}
+.wrap{max-width:560px;margin:auto;padding:20px 16px 40px}h1{font-size:30px;margin:6px 0;text-align:center}
+.sub{text-align:center;color:#5a4a6a;margin:0 0 14px}h2{font-size:22px;margin:28px 0 10px}
+#preview{text-align:center}#big{width:100%;max-width:340px;height:auto;border-radius:16px;border:2px solid #E8B54D;background:#fff}
+#selLabel{font-weight:800;margin:10px 0 2px}.hint{color:#5a4a6a;font-size:14px;margin:4px 0 12px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share{background:#B91C2E;color:#fff;border:none;font-weight:800;font-size:17px;padding:14px 22px;border-radius:999px;cursor:pointer}
+.save{background:#fff;color:#2B1B3D;border:2px solid #E8B54D;font-weight:700;font-size:16px;padding:12px 20px;border-radius:999px;cursor:pointer}
+#msg{display:none;text-align:center;color:#166534;font-weight:700;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border:2px solid #E8B54D;border-radius:16px;padding:8px;cursor:pointer;font:inherit;color:inherit}
+.tile.sel{border-color:#B91C2E;box-shadow:0 0 0 2px #B91C2E inset}
+.tile .thumb{width:100%;height:auto;border-radius:10px;display:block}
+.tile span{display:block;font-weight:700;margin-top:8px;font-size:15px}
+.pass{background:#2B1B3D;color:#FFF6E9;border-radius:18px;padding:18px}.pass b{color:#F7B32B}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tier{background:#fff;color:#2B1B3D;border-radius:14px;padding:14px;text-align:center}
+.tier .price{font-size:26px;font-weight:800;color:#B91C2E}
+ol{line-height:1.7;padding-left:22px}.note{font-size:14px;color:#5a4a6a}
+.back{display:block;text-align:center;font-weight:800;color:#B91C2E;text-decoration:none;margin-top:26px;font-size:17px}
+footer{text-align:center;margin-top:26px;color:#5a4a6a;font-size:14px}.gold{color:#b8860b;font-weight:700;letter-spacing:4px;font-size:18px}
+@media(max-width:360px){h1{font-size:26px}.grid{gap:8px}.share{font-size:16px;padding:13px 18px}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>送上祝福 🧧</h1>
+<p class="sub">选一张卡，用 WhatsApp 送给家人朋友。免费，不用注册，满满的心意。</p>
+<section id="preview">
+<canvas id="big" width="1080" height="1350" aria-label="Blessing card preview"></canvas>
+<div id="selLabel"></div>
+<p class="hint">点一张卡，再分享。可以发给一个人，也可以发给很多人。</p>
+<div class="actions">
+<button class="share" id="shareBtn" type="button">用 WhatsApp 分享 🧧</button>
+<button class="save" id="saveBtn" type="button">保存图片</button>
+</div>
+<p id="msg" role="status"></p>
+</section>
+<h2>选你的祝福</h2>
+<div class="grid" id="grid"></div>
+<h2>做成你自己的</h2>
+<div class="pass">
+<p><b>祝福通行证</b>——干净的卡，<b>没有 DailyHUAT.com</b>，有你的名字（锁定），每张卡加上收卡人的名字。</p>
+<div class="tiers">
+<div class="tier"><div class="price">US$7.99</div>100 张卡</div>
+<div class="tier"><div class="price">US$12.99</div>200 张卡</div>
+</div>
+<p>用到 <b>2027 年 2 月 28 日</b>——包括农历新年和情人节。<b>即将推出</b>——今天不用付款。</p>
+</div>
+<h2>怎么用</h2>
+<ol><li>选一张祝福卡</li><li>点 WhatsApp 分享</li><li>送给家人朋友</li><li>他们也可以回送祝福</li></ol>
+<p class="note">免费卡永远免费，卡上有 DailyHUAT.com。付费通行证会去掉 DailyHUAT.com，并加上名字。</p>
+<a class="back" href="../">← 回到我的幸运号码</a>
+<footer><div class="gold">大 利 发</div><b>DailyHUAT.com</b><br>Every Day Is a Chance to HUAT!</footer>
+</div>
+<script>
+const CARDS=[{"id": "cny-bilingual", "kicker": "HAPPY CHINESE NEW YEAR", "zh": "祝您新年快乐，万事如意！", "en": "Wishing you a Happy Chinese New Year and may everything go as you wish!", "label": "新年快乐"}, {"id": "cny-gongxi", "kicker": "HAPPY CHINESE NEW YEAR", "zh": "恭喜发财，马到成功，龙马精神！", "en": "Gong Xi Fa Cai! May the new year bring you health, wealth and happiness.", "label": "恭喜发财"}, {"id": "prosperity", "kicker": "WISHING YOU PROSPERITY", "zh": "财源广进，福星高照，日日有余，年年有余。", "en": "May abundance flow your way, and every day bring new blessings.", "label": "财源广进"}, {"id": "health", "kicker": "WISHING YOU GOOD HEALTH", "zh": "身体健康，平安顺遂，笑口常开，福寿安康。", "en": "May you stay strong and healthy, with peace and joy every day.", "label": "健康平安"}, {"id": "family", "kicker": "FAMILY HARMONY", "zh": "阖家安康，其乐融融，家和万事兴。", "en": "May your home be filled with love, laughter and togetherness.", "label": "阖家幸福"}, {"id": "career", "kicker": "WISHING YOU SUCCESS", "zh": "事业蒸蒸日上，步步高升，前程似锦。", "en": "May your hard work bear fruit, and new doors open for you.", "label": "事业有成"}, {"id": "studies", "kicker": "WISHING YOU BRIGHT STUDIES", "zh": "学业进步，金榜题名，前途无量。", "en": "May you learn with joy, and shine in all you do.", "label": "学业有成"}, {"id": "safe-travels", "kicker": "WISHING YOU SAFE TRAVELS", "zh": "一路平安，顺风顺水，平安归来。", "en": "May every journey be smooth, and you return home safe and happy.", "label": "出入平安"}, {"id": "new-baby", "kicker": "WELCOME, LITTLE ONE", "zh": "宝宝健康可爱，茁壮成长，福气满满。", "en": "May your baby grow up healthy, happy and surrounded by love.", "label": "喜迎宝宝"}, {"id": "birthday", "kicker": "HAPPY BIRTHDAY", "zh": "生日快乐，福星高照，岁岁平安，年年如意。", "en": "May your year be filled with health, happiness and good fortune.", "label": "生辰快乐"}];
+const LANG='ch2',SHARE_URL='https://dailyhuat.com/ch2/blessing/?src=blessing',SHARE_TEXT='送上祝福，愿你平安喜乐 🧧 免费送上祝福：',MASCOT='../../assets/mascot-hero.jpg';
+const COPIED='图片已保存。链接已复制——可以粘贴到任何地方。',SAVED='图片已保存。';
+function count(p){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,event:true})}catch(e){}}
+try{if(new URLSearchParams(location.search).get('src')==='blessing')count('blessing-landing-'+LANG)}catch(e){}
+let selected=0,mascotImg=null;
+function loadMascot(){if(mascotImg)return Promise.resolve(mascotImg);return new Promise(r=>{const i=new Image();i.onload=()=>{mascotImg=i;r(i)};i.onerror=()=>r(null);i.src=MASCOT})}
+function rr(x,a,b,w,h,rad){x.beginPath();x.moveTo(a+rad,b);x.arcTo(a+w,b,a+w,b+h,rad);x.arcTo(a+w,b+h,a,b+h,rad);x.arcTo(a,b+h,a,b,rad);x.arcTo(a,b,a+w,b,rad);x.closePath()}
+function balanced(x,text,maxW){const words=text.split(' ');if(x.measureText(text).width<=maxW)return[text];
+ const n=words.length,INF=1e18,dp=Array(n+1).fill(INF),nxt=Array(n+1).fill(n);dp[n]=0;
+ for(let i=n-1;i>=0;i--)for(let j=i+1;j<=n;j++){const line=words.slice(i,j).join(' '),w=x.measureText(line).width;
+  if(w>maxW)break;const cost=(j<n?(maxW-w)*(maxW-w):0)+dp[j];if(cost<dp[i]){dp[i]=cost;nxt[i]=j}}
+ const lines=[];let i=0;while(i<n){const j=nxt[i];lines.push(words.slice(i,j).join(' '));i=j}return lines}
+function fit(x,text,start,maxW,maxLines,weight,family,wrap){
+ let s=start;while(s>20){x.font=weight+' '+s+'px '+family;const lines=wrap?balanced(x,text,maxW):[text];
+  if(lines.length<=maxLines&&lines.every(l=>x.measureText(l).width<=maxW))return{size:s,lines};s-=2}
+ throw new Error('no fit '+text)}
+function drawCard(card,img,scale){
+ scale=scale||1;const W=1080,H=1350,c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;
+ const x=c.getContext('2d');x.scale(scale,scale);const boxes=[];
+ x.fillStyle='#FFF6E9';x.fillRect(0,0,W,H);
+ x.fillStyle='#B91C2E';x.fillRect(0,0,W,26);x.fillRect(0,H-26,W,26);
+ x.fillStyle='#F7B32B';x.fillRect(0,26,W,6);x.fillRect(0,H-32,W,6);
+ // Cai Shen banner, no watermark
+ x.save();rr(x,72,64,936,420,36);x.clip();
+ if(img&&img.naturalWidth){const s=Math.max(936/img.naturalWidth,420/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;
+  x.drawImage(img,72+(936-dw)/2,64+(420-dh)/2,dw,dh)}else{x.fillStyle='#F7B32B';x.fillRect(72,64,936,420)}
+ x.restore();x.lineWidth=4;x.strokeStyle='#B8860B';rr(x,72,64,936,420,36);x.stroke();
+ boxes.push(['banner',72,64,1008,484]);
+ x.textAlign='center';x.textBaseline='alphabetic';
+ function centre(y,text,size,weight,family,fill,label){x.font=weight+' '+size+'px '+family;x.fillStyle=fill;
+  const w=x.measureText(text).width;x.fillText(text,W/2,y);boxes.push([label,(W-w)/2,y-size,(W+w)/2,y]);return w}
+ let y=516;
+ x.font='bold 34px sans-serif';centre(y+34,card.kicker,34,'bold','sans-serif','#B91C2E','kicker');y+=58;
+ let zhLines,zhSize;
+ if(card.zh.length>16){const parts=card.zh.split(/(?<=，)/).filter(Boolean);let best=null;
+  for(let k=1;k<parts.length;k++){const a=parts.slice(0,k).join(''),b=parts.slice(k).join('');
+   if(!best||Math.abs(a.length-b.length)<best[0])best=[Math.abs(a.length-b.length),a,b]}
+  zhSize=58;zhLines=[best[1],best[2]];x.font='bold '+zhSize+'px sans-serif';
+  console.assert(zhLines.every(l=>x.measureText(l).width<=880),'zh overflow '+card.id);
+ }else{const f=fit(x,card.zh,72,880,2,'bold','sans-serif',false);zhSize=f.size;zhLines=f.lines}
+ zhLines.forEach(l=>{centre(y+zhSize,l,zhSize,'bold','sans-serif','#2B1B3D','zh');y+=Math.round(zhSize*1.28)});
+ y+=14;
+ const fe=fit(x,card.en,44,840,3,'normal','sans-serif',true);
+ fe.lines.forEach(l=>{centre(y+fe.size,l,fe.size,'normal','sans-serif','#6E647D','en');y+=Math.round(fe.size*1.32)});
+ y+=30;
+ // bubble — Chinese only, locked
+ const t='你发我发大家发，天天旺来天天发！';x.font='bold 38px sans-serif';
+ const pw=x.measureText(t).width,padX=44,pillH=78,pillW=pw+padX*2,px=(W-pillW)/2;
+ x.fillStyle='#FFF3CD';rr(x,px,y,pillW,pillH,pillH/2);x.fill();
+ x.lineWidth=3;x.strokeStyle='#B8860B';rr(x,px,y,pillW,pillH,pillH/2);x.stroke();
+ x.fillStyle='#2B1B3D';x.textBaseline='middle';x.fillText(t,W/2,y+pillH/2+2);x.textBaseline='alphabetic';
+ boxes.push(['pill',px,y,px+pillW,y+pillH]);y+=pillH+44;
+ // 大利发 gold above domain
+ x.font='bold 58px "Noto Serif SC","Songti SC",serif';const lw=x.measureText('大 利 发').width,cy=y+30;
+ x.strokeStyle='#B8860B';x.lineWidth=3;x.beginPath();
+ x.moveTo(120,cy);x.lineTo((W-lw)/2-36,cy);x.moveTo((W+lw)/2+36,cy);x.lineTo(960,cy);x.stroke();
+ x.fillStyle='#B8860B';[118,962].forEach(pxx=>{x.beginPath();x.arc(pxx,cy,6,0,7);x.fill()});
+ centre(y+58,'大 利 发',58,'bold','"Noto Serif SC","Songti SC",serif','#B8860B','dlf');y+=84;
+ centre(y+76,'DailyHUAT.com',76,'bold','sans-serif','#B91C2E','domain');y+=102;
+ centre(y+36,'Every Day Is a Chance to HUAT!',36,'bold','sans-serif','#2B1B3D','tagline');y+=58;
+ // geometry assertions
+ console.assert(y<=H-48,'card overflow '+card.id+' '+y);
+ boxes.forEach(b=>{console.assert(b[1]>=48&&b[3]<=W-48,'margin '+card.id+' '+b[0]);
+  console.assert(Math.abs((b[1]+b[3])/2-W/2)<=2,'centre '+card.id+' '+b[0])});
+ for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];
+  if(a[0]==='pill'||b[0]==='pill')continue;
+  console.assert(!(a[1]<b[3]&&b[1]<a[3]&&a[2]<b[4]&&b[2]<a[4]),'overlap '+card.id+' '+a[0]+'/'+b[0])}
+ c.__bottom=y;return c}
+function blobOf(card){return loadMascot().then(img=>new Promise(r=>drawCard(card,img,1).toBlob(r,'image/png')))}
+function download(blob,id){const a=document.createElement('a');a.download='daily-huat-blessing-'+id+'.png';
+ a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function msg(t){const m=document.getElementById('msg');m.textContent=t;m.style.display=t?'block':'none'}
+async function shareCard(){const card=CARDS[selected];count('blessing-tap-'+LANG+'-'+card.id);
+ const blob=await blobOf(card);const file=new File([blob],'daily-huat-blessing-'+card.id+'.png',{type:'image/png'});
+ const text=SHARE_TEXT+' '+SHARE_URL;
+ if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+  try{await navigator.share({files:[file],title:'Daily Huat',text:text,url:SHARE_URL});count('blessing-done-'+LANG+'-'+card.id)}catch(e){}
+ }else if(navigator.share){
+  try{await navigator.share({title:'Daily Huat',text:text,url:SHARE_URL});count('blessing-done-'+LANG+'-'+card.id)}
+  catch(e){download(blob,card.id);msg(SAVED)}
+ }else{download(blob,card.id);
+  if(navigator.clipboard&&navigator.clipboard.writeText){try{await navigator.clipboard.writeText(text);msg(COPIED)}catch(e){msg(SAVED)}}
+  else msg(SAVED)}}
+async function saveCard(){const card=CARDS[selected];count('blessing-save-'+LANG+'-'+card.id);
+ download(await blobOf(card),card.id);msg(SAVED)}
+function select(i,scroll){selected=i;document.querySelectorAll('.tile').forEach((t,j)=>t.classList.toggle('sel',j===i));
+ document.getElementById('selLabel').textContent=CARDS[i].label;msg('');
+ loadMascot().then(img=>{const big=document.getElementById('big');const c=drawCard(CARDS[i],img,1);
+  big.width=c.width;big.height=c.height;big.getContext('2d').drawImage(c,0,0)});
+ if(scroll)document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'})}
+loadMascot().then(img=>{
+ const grid=document.getElementById('grid');
+ CARDS.forEach((card,i)=>{const b=document.createElement('button');b.className='tile';b.type='button';
+  b.setAttribute('aria-label',card.label);const c=drawCard(card,img,0.5);c.className='thumb';b.appendChild(c);
+  const s=document.createElement('span');s.textContent=card.label;b.appendChild(s);
+  b.addEventListener('click',()=>{count('blessing-select-'+LANG+'-'+card.id);select(i,true)});grid.appendChild(b)});
+ select(0,false)});
+document.getElementById('shareBtn').addEventListener('click',shareCard);
+document.getElementById('saveBtn').addEventListener('click',saveCard);
+window.__blessingTest=async function(){const img=await loadMascot();return CARDS.map(card=>{
+ const c=drawCard(card,img,1);return{id:card.id,bottom:c.__bottom,w:c.width,h:c.height}})};
+</script>
+<script data-goatcounter="https://dailyhuat.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
