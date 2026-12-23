@@ -1,4 +1,4 @@
-const CACHE = 'dailyhuat-v23-2026-12-24-blessing-digital';
+const CACHE = 'dailyhuat-v24-2026-12-24-blessing-digital2';
 const CORE = [
   './',
   'index.html',
