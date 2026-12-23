@@ -1,7 +1,10 @@
-const CACHE = 'dailyhuat-v13-2026-12-23-share';
+const CACHE = 'dailyhuat-v14-2026-12-24-blessing';
 const CORE = [
   './',
   'index.html',
+  'blessing/',
+  'ch1/blessing/',
+  'ch2/blessing/',
   'manifest.webmanifest',
   'assets/app-icon-192.png',
   'assets/app-icon-512.png',
@@ -38,10 +41,10 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('index.html', copy));
+          caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match('index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.match(req).then((r) => r || caches.match('index.html')))
     );
     return;
   }
