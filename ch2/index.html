@@ -273,7 +273,7 @@ body{background:#FFF3E0}.card{border-top:4px solid #B91C2E}.lead{line-height:1.7
       <p class="use-line">把这些号码用在你的票上——或者就享受今天的小仪式。</p>
       <div class="result-actions">
         <button class="copy-btn" id="copyBtn" type="button">复制我的号码</button>
-        <button class="share-btn" id="shareBtn" type="button">保存为图片</button>
+        <button class="share-btn" id="shareLuckBtn" type="button" style="background:#B91C2E;color:#fff">分享我的好运 🧧</button><button class="share-btn" id="shareBtn" type="button">保存为图片</button></div><label style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:14px;cursor:pointer"><input type="checkbox" id="shareNameToggle" style="width:20px;height:20px;accent-color:#B91C2E"> 在卡上显示我的名字</label><div style="display:none">
       </div>
       <div class="optin-card" id="optinCard">
         <h3>在这部手机上记住吗？</h3>
@@ -305,7 +305,7 @@ body{background:#FFF3E0}.card{border-top:4px solid #B91C2E}.lead{line-height:1.7
       <p class="use-line">把这些号码用在你的票上——或者就享受今天的小仪式。</p>
       <div class="result-actions">
         <button class="copy-btn" id="dreamCopyBtn" type="button">复制我的号码</button>
-        <button class="share-btn" id="dreamShareBtn" type="button">保存为图片</button>
+        <button class="share-btn" id="dreamShareLuckBtn" type="button" style="background:#B91C2E;color:#fff">分享我的好运 🧧</button><button class="share-btn" id="dreamShareBtn" type="button">保存为图片</button></div><label style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:14px;cursor:pointer"><input type="checkbox" id="dreamShareNameToggle" style="width:20px;height:20px;accent-color:#B91C2E"> 在卡上显示我的名字</label><div style="display:none">
       </div>
       <div id="dreamCombosWrap"></div>
       <div class="why" id="dreamWhy"></div>
@@ -1156,28 +1156,173 @@ document.querySelector('.cta').addEventListener('click',function(){setTimeout(fu
 $('system').addEventListener('change',function(){if(calSel)showCalDay(calSel)});
 $('copyBtn').addEventListener('click',function(){if(lastResult)copyText(entryCopyText(lastResult.r,lastResult.game),this)});
 $('dreamCopyBtn').addEventListener('click',function(){if(lastDream)copyText(entryCopyText(lastDream.r,lastDream.game),this)});
-function saveLuckCard(res){
-  if(!res)return;
-  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
-  x.fillStyle='#2B1B3D';x.fillRect(0,0,1080,1350);
-  x.fillStyle='#F7B32B';x.font='bold 64px sans-serif';x.textAlign='center';x.fillText('Daily Huat 每日发 ✦',540,150);
-  let _t=res.name+' 的 '+res.label+' 号码';let _fs=44;x.font='bold '+_fs+'px sans-serif';while(x.measureText(_t).width>920&&_fs>24){_fs-=2;x.font='bold '+_fs+'px sans-serif'}x.fillStyle='#FFF6E9';x.fillText(_t,540,240);
-  x.font='32px sans-serif';x.fillStyle='#E8B54D';x.fillText(new Date().toLocaleDateString('zh-CN',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),540,300);
-  const all=[...res.nums,...res.specials];
-  const perRow=all.length>10?6:(all.length>7?Math.ceil(all.length/2):all.length);
-  const rows=Math.ceil(all.length/perRow);
-  const bw=Math.min(120,Math.floor((1080-80-(perRow-1)*18)/perRow));const gap=18;
-  const rowH=bw+30;const startY=rows>1?470:560;
-  all.forEach((n,i)=>{const special=i>=res.nums.length;const row=Math.floor(i/perRow);const col=i%perRow;const inRow=Math.min(perRow,all.length-row*perRow);const total=inRow*bw+(inRow-1)*gap;const sx=(1080-total)/2+col*(bw+gap);const cy=startY+row*rowH;
-    x.beginPath();x.arc(sx+bw/2,cy,bw/2,0,7);x.fillStyle=special?'#B91C2E':'#FFF6E9';x.fill();x.lineWidth=8;x.strokeStyle='#F7B32B';x.stroke();x.fillStyle=special?'#fff':'#2B1B3D';x.font='bold '+Math.round(bw*0.47)+'px sans-serif';x.fillText(n,sx+bw/2,cy+bw*0.17)});
-  x.fillStyle='#FFF6E9';x.font='bold 40px sans-serif';x.fillText('每一天都是发财的好机会！',540,820);
-  x.font='30px sans-serif';x.fillStyle='#E8B54D';x.fillText('希望 · 宇宙 · 丰盛 · 时机',540,880);
-  x.font='28px sans-serif';x.fillStyle='#D9C6E8';x.fillText('dailyhuat.com',540,1180);
-  x.font='24px sans-serif';x.fillText('纯属娱乐。号码是随机的。理性参与。18+。',540,1240);
-  const a=document.createElement('a');a.download='daily-huat-luck-card.png';a.href=c.toDataURL('image/png');a.click();
+
+/* ===== Share my luck card v3 (James approved 23 Dec 2026) ===== */
+const DH_SHARE = {lang:'ch2',locale:'zh-SG',mascotSrc:'../assets/mascot-hero.jpg',
+  title:'今日运势 · 专属号码',nameTitle:function(n){return n+'的今日运势 · 专属号码'},
+  colourLabel:'今日旺色：',cta:'为家人测一测 — 免费，用名字+生日生成',
+  tagline:'每一天都是发财的好机会！',honesty:'纯属娱乐 — 开奖随机，不改变中奖机会',
+  shareText:'我今天的幸运号码 🧧 免费测你的 — 纯属娱乐！',
+  shareUrl:'https://dailyhuat.com/ch2/?src=share'};
+function dhCount(path){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,event:true})}catch(e){}}
+(function(){try{if(new URLSearchParams(location.search).get('src')==='share')dhCount('share-landing-'+DH_SHARE.lang)}catch(e){}})();
+function dhRows(n){
+  if(n<=6)return[n];
+  if(n===7)return[4,3]; if(n===8)return[4,4]; if(n===9)return[5,4];
+  if(n===10)return[5,5]; if(n===11)return[6,5]; if(n===12)return[6,6];
+  const rows=[];let left=n;while(left>6){rows.push(6);left-=6}rows.push(left);return rows;
 }
-$('shareBtn').addEventListener('click',function(){saveLuckCard(lastResult)});
-$('dreamShareBtn').addEventListener('click',function(){saveLuckCard(lastDream)});
+function dhLayout(n){
+  const twoRows=dhRows(n).length>1;
+  const boxes={};
+  boxes.mascot={x:70,y:48,w:940,h:twoRows?262:360};
+  boxes.title={x:60,y:boxes.mascot.y+boxes.mascot.h+(twoRows?24:34),w:960,h:78};
+  boxes.date={x:60,y:boxes.title.y+boxes.title.h+6,w:960,h:52};
+  const ballD=twoRows?128:146, gap=twoRows?22:26;
+  boxes.balls={x:60,y:boxes.date.y+boxes.date.h+(twoRows?18:26),w:960,h:dhRows(n).length*ballD+(dhRows(n).length-1)*gap};
+  boxes.chip={x:240,y:boxes.balls.y+boxes.balls.h+(twoRows?26:34),w:600,h:84};
+  boxes.cta={x:60,y:boxes.chip.y+boxes.chip.h+(twoRows?22:30),w:960,h:50};
+  boxes.dalifa={x:60,y:boxes.cta.y+boxes.cta.h+(twoRows?14:22),w:960,h:76};
+  boxes.domain={x:60,y:boxes.dalifa.y+boxes.dalifa.h+8,w:960,h:92};
+  boxes.tagline={x:60,y:boxes.domain.y+boxes.domain.h+4,w:960,h:52};
+  boxes.honesty={x:60,y:boxes.tagline.y+boxes.tagline.h+8,w:960,h:44};
+  // geometry assertions: no overlap, inside card, chip fully clear
+  const order=['mascot','title','date','balls','chip','cta','dalifa','domain','tagline','honesty'];
+  for(let i=0;i<order.length;i++){const b=boxes[order[i]];
+    console.assert(b.x>=0&&b.x+b.w<=1080&&b.y>=0&&b.y+b.h<=1350,'share-card box out of card: '+order[i]);
+    if(i>0){const p=boxes[order[i-1]];console.assert(b.y>=p.y+p.h,'share-card overlap: '+order[i-1]+'/'+order[i]);}}
+  console.assert(boxes.honesty.y+boxes.honesty.h<=1350-40,'share-card bottom margin');
+  return {boxes:boxes,ballD:ballD,gap:gap};
+}
+window.__dhShareLayout=dhLayout;
+function dhRoundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function dhFitFont(x,text,maxW,px,weight,family){let s=px;x.font=weight+' '+s+'px '+family;while(x.measureText(text).width>maxW&&s>20){s-=2;x.font=weight+' '+s+'px '+family}return s}
+const DH_BALL_COLORS=['#B91C2E','#2563EB','#7C3AED','#B91C2E','#16A34A','#EA8600'];
+function dhDrawCard(res,showName,img){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const specials=(res.specials||[]).filter(s=>s!=='R');
+  const all=[...res.nums,...specials];
+  const L=dhLayout(all.length),B=L.boxes;
+  x.fillStyle='#FFF6E9';x.fillRect(0,0,1080,1350);
+  x.fillStyle='#B91C2E';x.fillRect(0,0,1080,26);x.fillRect(0,1324,1080,26);
+  x.fillStyle='#E8B54D';x.fillRect(0,26,1080,7);x.fillRect(0,1317,1080,7);
+  // mascot
+  x.save();dhRoundRect(x,B.mascot.x,B.mascot.y,B.mascot.w,B.mascot.h,36);x.clip();
+  if(img&&img.complete&&img.naturalWidth){
+    const scale=Math.max(B.mascot.w/img.naturalWidth,B.mascot.h/img.naturalHeight);
+    const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+    x.drawImage(img,B.mascot.x+(B.mascot.w-dw)/2,B.mascot.y+(B.mascot.h-dh)/2,dw,dh);
+  }else{x.fillStyle='#F7B32B';x.fillRect(B.mascot.x,B.mascot.y,B.mascot.w,B.mascot.h)}
+  x.restore();
+  x.lineWidth=6;x.strokeStyle='#E8B54D';dhRoundRect(x,B.mascot.x,B.mascot.y,B.mascot.w,B.mascot.h,36);x.stroke();
+  x.textAlign='center';x.textBaseline='middle';
+  // title (name only if opt-in)
+  const title=(showName&&res.name)?DH_SHARE.nameTitle(res.name):DH_SHARE.title;
+  dhFitFont(x,title,940,72,'bold','sans-serif');x.fillStyle='#2B1B3D';
+  x.fillText(title,540,B.title.y+B.title.h/2);
+  // date + game label
+  const dateStr=new Date().toLocaleDateString(DH_SHARE.locale,{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  dhFitFont(x,dateStr+' · '+res.label,940,42,'normal','sans-serif');x.fillStyle='#6B5B7B';
+  x.fillText(dateStr+' · '+res.label,540,B.date.y+B.date.h/2);
+  // balls, balanced rows
+  const rows=dhRows(all.length);let idx=0;
+  rows.forEach(function(count,row){
+    const total=count*L.ballD+(count-1)*L.gap;
+    const sx=(1080-total)/2, cy=B.balls.y+row*(L.ballD+L.gap)+L.ballD/2;
+    for(let col=0;col<count;col++){
+      const cx=sx+col*(L.ballD+L.gap)+L.ballD/2, r=L.ballD/2;
+      x.beginPath();x.arc(cx+5,cy+7,r,0,7);x.fillStyle='rgba(43,27,61,.18)';x.fill();
+      x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=DH_BALL_COLORS[idx%DH_BALL_COLORS.length];x.fill();
+      x.beginPath();x.arc(cx,cy,r*0.62,0,7);x.fillStyle='#FFFFFF';x.fill();
+      x.beginPath();x.arc(cx-r*0.42,cy-r*0.48,r*0.20,0,7);x.fillStyle='rgba(255,255,255,.45)';x.fill();
+      dhFitFont(x,String(all[idx]),r*1.05,Math.round(L.ballD*0.44),'bold','sans-serif');
+      x.fillStyle='#2B1B3D';x.fillText(String(all[idx]),cx,cy+3);
+      idx++;
+    }
+  });
+  // lucky colour chip — full pill, asserted clear above/below
+  const color=(res.r&&res.r.color)||['Gold','#E8B54D'];
+  const chipText=DH_SHARE.colourLabel+color[0];
+  dhFitFont(x,chipText,470,46,'bold','sans-serif');
+  const tw=x.measureText(chipText).width;
+  const chipW=Math.min(720,tw+150), chipX=(1080-chipW)/2;
+  x.fillStyle='#FFF1CF';dhRoundRect(x,chipX,B.chip.y,chipW,B.chip.h,42);x.fill();
+  x.lineWidth=4;x.strokeStyle='#E8B54D';dhRoundRect(x,chipX,B.chip.y,chipW,B.chip.h,42);x.stroke();
+  x.beginPath();x.arc(chipX+58,B.chip.y+B.chip.h/2,27,0,7);x.fillStyle=color[1];x.fill();
+  x.lineWidth=3;x.strokeStyle='#C9932B';x.stroke();
+  x.fillStyle='#2B1B3D';x.textAlign='left';
+  x.fillText(chipText,chipX+104,B.chip.y+B.chip.h/2+2);
+  x.textAlign='center';
+  // CTA
+  dhFitFont(x,DH_SHARE.cta,960,40,'normal','sans-serif');x.fillStyle='#6B5B7B';
+  x.fillText(DH_SHARE.cta,540,B.cta.y+B.cta.h/2);
+  // 大利发 integrated above domain, gold rules with end dots
+  x.strokeStyle='#C9932B';x.lineWidth=3;
+  x.beginPath();x.moveTo(150,B.dalifa.y+B.dalifa.h/2);x.lineTo(370,B.dalifa.y+B.dalifa.h/2);x.stroke();
+  x.beginPath();x.moveTo(710,B.dalifa.y+B.dalifa.h/2);x.lineTo(930,B.dalifa.y+B.dalifa.h/2);x.stroke();
+  x.fillStyle='#C9932B';
+  [150,930].forEach(function(px){x.beginPath();x.arc(px,B.dalifa.y+B.dalifa.h/2,7,0,7);x.fill()});
+  x.font='bold 64px "Noto Serif SC","Songti SC",serif';x.fillStyle='#9A6B14';
+  x.fillText('大 利 发',540,B.dalifa.y+B.dalifa.h/2+2);
+  // domain + tagline + honesty
+  dhFitFont(x,'DailyHUAT.com',940,88,'bold','sans-serif');x.fillStyle='#B91C2E';
+  x.fillText('DailyHUAT.com',540,B.domain.y+B.domain.h/2);
+  dhFitFont(x,DH_SHARE.tagline,960,42,'bold','sans-serif');x.fillStyle='#2B1B3D';
+  x.fillText(DH_SHARE.tagline,540,B.tagline.y+B.tagline.h/2);
+  dhFitFont(x,DH_SHARE.honesty,960,34,'normal','sans-serif');x.fillStyle='#6B5B7B';
+  x.fillText(DH_SHARE.honesty,540,B.honesty.y+B.honesty.h/2);
+  return c;
+}
+let dhMascotImg=null;
+function dhLoadMascot(){
+  if(dhMascotImg)return Promise.resolve(dhMascotImg);
+  return new Promise(function(resolve){
+    const img=new Image();
+    img.onload=function(){dhMascotImg=img;resolve(img)};
+    img.onerror=function(){resolve(null)};
+    img.src=DH_SHARE.mascotSrc;
+  });
+}
+function dhCardBlob(res,showName){
+  return dhLoadMascot().then(function(img){
+    return new Promise(function(resolve){
+      dhDrawCard(res,showName,img).toBlob(function(b){resolve(b)},'image/png');
+    });
+  });
+}
+window.__dhCardBlob=dhCardBlob;
+function dhDownload(blob){
+  const a=document.createElement('a');a.download='daily-huat-luck-card.png';
+  a.href=URL.createObjectURL(blob);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+function saveLuckCard(res,showName){
+  if(!res)return;
+  dhCardBlob(res,!!showName).then(dhDownload);
+}
+function shareLuckCard(res,showName){
+  if(!res)return;
+  dhCount('share-tap-'+DH_SHARE.lang);
+  dhCardBlob(res,!!showName).then(function(blob){
+    const file=new File([blob],'daily-huat-luck-card.png',{type:'image/png'});
+    const payload={files:[file],title:'Daily Huat',text:DH_SHARE.shareText,url:DH_SHARE.shareUrl};
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      navigator.share(payload).then(function(){dhCount('share-done-'+DH_SHARE.lang)}).catch(function(){});
+    }else if(navigator.share){
+      navigator.share({title:'Daily Huat',text:DH_SHARE.shareText,url:DH_SHARE.shareUrl})
+        .then(function(){dhCount('share-done-'+DH_SHARE.lang)}).catch(function(){dhDownload(blob)});
+    }else{
+      dhDownload(blob);
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(DH_SHARE.shareText+' '+DH_SHARE.shareUrl).catch(function(){});
+    }
+  });
+}
+
+$('shareBtn').addEventListener('click',function(){saveLuckCard(lastResult,$('shareNameToggle').checked)});
+$('dreamShareBtn').addEventListener('click',function(){saveLuckCard(lastDream,$('dreamShareNameToggle').checked)});
+$('shareLuckBtn').addEventListener('click',function(){shareLuckCard(lastResult,$('shareNameToggle').checked)});
+$('dreamShareLuckBtn').addEventListener('click',function(){shareLuckCard(lastDream,$('dreamShareNameToggle').checked)});
+
 $('waitForm').addEventListener('submit',function(e){
   e.preventDefault();
   const em=$('email').value.trim();if(!em)return;
