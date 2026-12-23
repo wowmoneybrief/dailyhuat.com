@@ -129,7 +129,7 @@ function drawCard(card,img,scale){
  x.moveTo(120,cy);x.lineTo((W-lw)/2-36,cy);x.moveTo((W+lw)/2+36,cy);x.lineTo(960,cy);x.stroke();
  x.fillStyle='#B8860B';[118,962].forEach(pxx=>{x.beginPath();x.arc(pxx,cy,6,0,7);x.fill()});
  centre(y+58,'大 利 发',58,'bold','"Noto Serif SC","Songti SC",serif','#B8860B','dlf');y+=84;
- centre(y+76,'DailyHUAT.com',76,'bold','sans-serif','#B91C2E','domain');y+=102;
+ const fd=fit(x,'DailyHUAT.com/ch1/blessing',76,920,1,'bold','sans-serif',false);centre(y+76,fd.lines[0],fd.size,'bold','sans-serif','#B91C2E','domain');y+=102;
  centre(y+36,'Every Day Is a Chance to HUAT!',36,'bold','sans-serif','#2B1B3D','tagline');y+=58;
  // geometry assertions
  console.assert(y<=H-48,'card overflow '+card.id+' '+y);
