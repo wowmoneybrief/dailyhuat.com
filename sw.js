@@ -1,4 +1,4 @@
-const CACHE = 'dailyhuat-v15-2026-12-24-blessing-footer';
+const CACHE = 'dailyhuat-v16-2026-12-24-blessing-sample';
 const CORE = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ const CORE = [
   'assets/icon-maskable-512.png',
   'assets/lockup.jpg',
   'assets/mascot-hero.jpg',
+  'assets/blessing-paid-sample.jpg',
   'assets/social-cover.jpg',
   'assets/feel-cat.jpg',
   'assets/feel-koi.jpg',
